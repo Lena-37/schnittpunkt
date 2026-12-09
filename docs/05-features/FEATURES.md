@@ -1,0 +1,27 @@
+# FEATURES · Salon-Buchung
+
+Stand: 09.12.2026 · **Noch nichts gebaut.** Die Spalte „Status“ ändern wir, sobald ein Feature wirklich läuft. Auf der Landingpage steht nur, was hier auf „fertig“ steht.
+
+| Nr. | Feature | Wichtig? | Status |
+|---|---|---|---|
+| F1 | Konto und Salon anlegen | Kern | geplant |
+| F2 | Leistungen eintragen | Kern | geplant |
+| F3 | Öffnungszeiten festlegen | Kern | geplant |
+| F4 | Öffentlicher Buchungslink | Kern | geplant |
+| F5 | Kundin bucht freie Zeit | Kern | geplant |
+| F6 | Buchung erscheint sofort im Kalender | Kern | geplant |
+| F7 | Bestätigungs-Mail mit Absage-Link | wichtig | geplant |
+| F8 | Buchung absagen oder verschieben | wichtig | geplant |
+| F9 | Mehrere Mitarbeitende | später | geplant |
+| F10 | Erinnerung am Vortag | später | geplant |
+
+## Die zwei wichtigsten Zahlen für den Wochenbericht
+Der Wochenbericht (Prompt 18) zählt aus der Datenbank:
+1. **Neue Salons (Konten)** pro Woche
+2. **Neue Buchungen** pro Woche
+
+## Drei Ereignisse für PostHog (Prompt 15)
+Sie zeigen, ob die App wirklich genutzt wird. Ohne Namen und E-Mails:
+1. `salon_angelegt`: Eine Inhaberin hat ihren Salon erstellt.
+2. `leistung_angelegt`: Eine Inhaberin hat die erste Leistung eingetragen.
+3. `buchung_erstellt`: Eine Kundin hat gebucht.
