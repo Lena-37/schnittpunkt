@@ -20,9 +20,9 @@ const inter = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Schnittpunkt: Kundinnen buchen selbst, du schneidest",
+  title: "Schnittpunkt: Buchungen für kleine Salons",
   description:
-    "Schnittpunkt ist eine Beispiel-App für Friseurinnen, die allein im Salon stehen: Leistungen eintragen, Link teilen, Buchungen erscheinen sofort im Kalender.",
+    "Schnittpunkt ist ein Übungsprojekt: eine Buchungs-App für Friseurinnen, die allein im Salon stehen. In Arbeit.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

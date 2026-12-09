@@ -12,7 +12,7 @@ const schritte = [
     text: "Dein eigener Buchungslink für Instagram, WhatsApp oder den Spiegel im Salon.",
   },
   {
-    titel: "Buchungen erscheinen sofort",
+    titel: "Sofort im Kalender",
     text: "Jede neue Buchung steht direkt in deinem Tageskalender.",
   },
 ];
@@ -33,6 +33,9 @@ export function SoGehts() {
         </h2>
         <p className="mt-6 max-w-[62ch] text-base text-muted">
           Leistungen eintragen, Link teilen, Buchungen erscheinen sofort.
+        </p>
+        <p className="mt-4 max-w-[62ch] text-base text-muted">
+          Noch in Arbeit: So soll es werden, gebaut ist es noch nicht.
         </p>
 
         <Erscheinen className="schritte mt-12 grid gap-6 md:grid-cols-3">

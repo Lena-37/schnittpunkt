@@ -36,10 +36,15 @@ export function Hero() {
               Kundinnen buchen selbst, du schneidest.
             </p>
 
-            {/* Der Zielort (Demo-Buchung) existiert noch nicht; bis dahin springt der Knopf zum Anker. */}
+            {/* Der Beispielsalon (Demo-Buchung, F5) existiert noch nicht. Sobald er läuft:
+                Knopf wieder "Beispielsalon ausprobieren" mit Ziel /beispielsalon und den Hinweis entfernen. */}
             <Button asChild className="mt-8 self-start">
-              <a href="#beispielsalon">Beispielsalon ausprobieren</a>
+              <a href="#so-gehts">So geht’s ansehen</a>
             </Button>
+
+            <p className="mt-6 max-w-[36ch] text-base text-muted">
+              Noch in Arbeit: ein Übungsprojekt, buchen kann man noch nicht.
+            </p>
           </div>
 
           {/* Platz für ein echtes Bild der App. Am Handy unten angeschnitten, ab 1024 px ganz. */}

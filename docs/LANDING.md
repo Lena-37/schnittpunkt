@@ -62,6 +62,22 @@ Ruhig und edel: kühles Silbergrau, Pink nur am Knopf, viel Luft, wenig Text. De
 
 *Warum der Satz geteilt ist:* Beide Sätze zusammen ergaben als Überschrift auf dem Handy acht Zeilen und einen Hero von fast 1000 px. Geteilt passt der Hero in einen Bildschirm.
 
+## Text-Prüfung (Prompt 10, 09.12.2026)
+Maßstab: `FEATURES.md` (alle Features „geplant“, also darf die Seite nichts als fertig versprechen). Zahlen und Kundenstimmen: keine auf der Seite.
+
+| Stelle | Vorher | Nachher | Grund |
+|---|---|---|---|
+| Hero-Knopf | Beispielsalon ausprobieren | So geht’s ansehen (Ziel `#so-gehts`) | Der Beispielsalon (F5) existiert noch nicht. |
+| Hero, unter dem Knopf | – | Noch in Arbeit: ein Übungsprojekt, buchen kann man noch nicht. | Versprechen „Kundinnen buchen selbst“ ist noch nicht gedeckt. |
+| So geht’s, unter dem Satz | – | Noch in Arbeit: So soll es werden, gebaut ist es noch nicht. | Gleicher Grund. |
+| Schritt 3, Titel | Buchungen erscheinen sofort | Sofort im Kalender | kürzer, gleiche Aussage |
+| Seitentitel | Schnittpunkt: Kundinnen buchen selbst, du schneidest | Schnittpunkt: Buchungen für kleine Salons | Versprechen im Tab-Titel noch nicht gedeckt. |
+| Beschreibung (Suchmaschinen) | …Buchungen erscheinen sofort im Kalender. | Schnittpunkt ist ein Übungsprojekt … In Arbeit. | Gleicher Grund. |
+
+Unverändert: Hero-Überschrift (ohne „wenn du es willst“ geht der Kern verloren).
+
+**Rückbau:** Sobald F4 bis F6 laufen, kommt der Knopf „Beispielsalon ausprobieren“ (Ziel `/beispielsalon`) zurück, beide „Noch in Arbeit“-Hinweise und die Beschreibung werden wieder angepasst. Die Stelle im Code ist in `hero.tsx` kommentiert.
+
 ## Bausteine (Prompt 6, eingebaut am 09.12.2026)
 | Name | Link zur Doku | Lizenz | Wo im Projekt |
 |---|---|---|---|
