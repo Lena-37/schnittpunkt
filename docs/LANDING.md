@@ -44,8 +44,23 @@ Ruhig und edel: kühles Silbergrau, Pink nur am Knopf, viel Luft, wenig Text. De
 
 ---
 
-## Hero-Wahl (Prompt 4, noch offen)
-Richtung A (ruhig und edel) / B (mutig, sehr große Schrift) / C (Bewegungsidee): *wird nach dem Vergleich eingetragen, mit Grund.*
+## Hero-Wahl (Prompt 4, entschieden am 09.12.2026)
+**Gewählt: Richtung A, ruhig und edel.** Vergleich: `03-design/landing-hero.html` (Artefakt „Schnittpunkt Hero“).
+
+**Grund:**
+- Passt zum gewählten Gefühl „ruhig und edel“ und trägt das Versprechen „Ruhe“ am deutlichsten.
+- Folgt `DESIGN-LANDING.md` ohne Ausnahme: Überschrift 40 bis 88 px, Riffelglas nur im Hero, Hintergrund still. B hätte die Größe über 88 px geschoben, C hätte eine zweite Bewegung gebracht.
+- Das Pink bleibt allein beim Knopf, der Knopf fällt dadurch am stärksten auf.
+
+**Aufbau des Hero (Handy, 760 px hoch):**
+1. Logo „Schnittpunkt.“
+2. Für wen: „Für Friseurinnen, die allein im Salon stehen.“
+3. Überschrift (erster Satz des Versprechens): „Dein Telefon darf klingeln, wenn du es willst.“
+4. Zeile darunter (zweiter Satz): „Kundinnen buchen selbst, du schneidest.“
+5. Knopf: „Beispielsalon ausprobieren“
+6. Platz für ein echtes Bild der App (angeschnitten am unteren Rand)
+
+*Warum der Satz geteilt ist:* Beide Sätze zusammen ergaben als Überschrift auf dem Handy acht Zeilen und einen Hero von fast 1000 px. Geteilt passt der Hero in einen Bildschirm.
 
 ## Bausteine (Prompt 6, noch offen)
 Hier trägst du den Baustein ein, den ich einbauen soll. Format: Name, Link zur Doku, Lizenz.

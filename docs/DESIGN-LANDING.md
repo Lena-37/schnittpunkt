@@ -57,8 +57,10 @@ Hier darf die Landingpage von der App abweichen. Die Grenzen stehen dabei, damit
 | Maximale Breite | **18ch**, linksbündig | Inspektor |
 | Gewicht | Sora **700**, Farbe = Textfarbe | Inspektor |
 | Zeilenumbruch | `text-wrap: balance` | Inspektor |
-| Inhalt | genau der Satz aus `LANDING.md`: „Dein Telefon darf klingeln, wenn du es willst. Kundinnen buchen selbst, du schneidest.“ | Textvergleich |
-| Darunter | **ein** Satz in 20 px, gedämpfte Farbe, danach der Knopf | Sichtprüfung |
+| Inhalt | der **erste** Satz des Versprechens aus `LANDING.md`: „Dein Telefon darf klingeln, wenn du es willst.“ | Textvergleich |
+| Darunter | der **zweite** Satz „Kundinnen buchen selbst, du schneidest.“ in 20 px, gedämpfte Farbe, danach der Knopf | Sichtprüfung |
+| Über der Überschrift | „Für Friseurinnen, die allein im Salon stehen.“ in 16 px, gedämpfte Farbe | Sichtprüfung |
+| Gesamthöhe Hero am Handy | Der Knopf endet innerhalb der ersten **740 px** (360×740) | Inspektor |
 
 Die App nutzt höchstens 32 px. Alle anderen Überschriften der Landingpage bleiben bei **32 px**, damit nur der Hero laut ist.
 
