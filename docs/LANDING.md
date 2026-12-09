@@ -62,6 +62,17 @@ Ruhig und edel: kühles Silbergrau, Pink nur am Knopf, viel Luft, wenig Text. De
 
 *Warum der Satz geteilt ist:* Beide Sätze zusammen ergaben als Überschrift auf dem Handy acht Zeilen und einen Hero von fast 1000 px. Geteilt passt der Hero in einen Bildschirm.
 
-## Bausteine (Prompt 6, noch offen)
-Hier trägst du den Baustein ein, den ich einbauen soll. Format: Name, Link zur Doku, Lizenz.
-- *(noch leer)*
+## Bausteine (Prompt 6, eingebaut am 09.12.2026)
+| Name | Link zur Doku | Lizenz | Wo im Projekt |
+|---|---|---|---|
+| **Button** aus shadcn/ui | https://ui.shadcn.com/docs/components/button | MIT (Copyright 2023 shadcn) | `components/ui/button.tsx`, Hilfsfunktion `lib/utils.ts` |
+
+**Warum dieser Baustein:** Du hattest keinen eingetragen, ich habe ihn gewählt. Der Knopf kommt auf der Seite mehrfach vor (Hero, Beispielsalon, später Buchung), und er zeigt am schnellsten, ob ein Baustein zu unserem Design passt.
+
+**Installiert mit:** `npx shadcn@latest add button` (dafür habe ich vorher `components.json` angelegt).
+
+**Code vorher gelesen:** Er lädt nichts von fremden Servern. Keine Adressen, keine Schriften, keine Skripte, nur Stil-Klassen. Beim Test auf der Seite: null externe Anfragen.
+
+**Neue Pakete (alle Teil des Bausteins):** `radix-ui`, `class-variance-authority`, `clsx`, `tailwind-merge`.
+
+**Angepasst an DESIGN-LANDING.md:** 48 px hoch, ganz rund, Pink nur beim Hauptknopf (Variante `default`), Zweitknopf als Umriss (`secondary`), Fokusring aus `globals.css`. Die Standard-Farben und -Größen von shadcn sind entfernt.

@@ -1,6 +1,7 @@
 // Hero der Landingpage, Richtung A "ruhig und edel" (docs/LANDING.md, docs/DESIGN-LANDING.md).
 // Alle Texte stammen aus docs/LANDING.md. Keine Bewegung im Hero.
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
 
 export function Hero() {
   return (
@@ -36,12 +37,9 @@ export function Hero() {
             </p>
 
             {/* Der Zielort (Demo-Buchung) existiert noch nicht; bis dahin springt der Knopf zum Anker. */}
-            <a
-              href="#beispielsalon"
-              className="mt-8 inline-flex min-h-12 items-center justify-center self-start rounded-full bg-accent px-6 text-base font-semibold whitespace-nowrap text-accent-ink transition-[filter] duration-150 hover:brightness-110 motion-reduce:transition-none"
-            >
-              Beispielsalon ausprobieren
-            </a>
+            <Button asChild className="mt-8 self-start">
+              <a href="#beispielsalon">Beispielsalon ausprobieren</a>
+            </Button>
           </div>
 
           {/* Platz für ein echtes Bild der App. Am Handy unten angeschnitten, ab 1024 px ganz. */}
