@@ -26,6 +26,9 @@ export const metadata: Metadata = {
   description:
     "Schnittpunkt ist ein Übungsprojekt: Terminbuchung für Friseurinnen, die allein im Salon stehen. Noch in Arbeit, buchen kann man noch nicht.",
   alternates: { canonical: "/" },
+  // Bestätigung der Inhaberschaft für die Google Search Console (öffentlich, kein Geheimnis).
+  // Nicht entfernen, sonst verliert die Search Console die Bestätigung.
+  verification: { google: "xFr9M-lRgb4T4nbfT6zH-wF_7XNkuUsvDe7CabgYgE8" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
