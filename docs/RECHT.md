@@ -20,6 +20,7 @@ Pro Dienst: Zweck, Land, AVV. „offen“ heißt: noch zu prüfen und abzuschlie
 | Vercel | Hosting | offen | offen |
 | Resend | Bestätigungs-Mails | offen | offen |
 | PostHog (EU Cloud) | Nutzungszahlen, cookieless (siehe unten) | Daten in Frankfurt (Deutschland); Anbieter ist eine US-Firma | offen: selbst unterschreiben unter app.posthog.com/legal → „+ New“ → „Data Processing Agreement“ |
+| UptimeRobot | Ausfall-Alarm: ruft die Live-Adresse alle 5 Minuten auf, mailt Lena bei Ausfall. Es fließen nur die öffentliche Adresse und Lenas Alarm-Mail-Adresse, keine Daten von Nutzerinnen | Anbieter UptimeRobot s. r. o., Bratislava (Slowakei, EU). Wo die Daten liegen, nennt der Anbieter nicht eindeutig | DPA ist laut Anbieter automatisch Teil der Nutzungsbedingungen (Abschnitt 2.2 des DPA, Stand 12/2026); eine gegengezeichnete Kopie nur auf Anfrage. Konto noch nicht angelegt |
 | Cloudflare R2 | Dateien (z. B. Fotos), erst wenn die App Dateien speichert; noch nicht in Benutzung | Bucket mit EU-Jurisdiktion (`--jurisdiction eu`): Objekte werden laut Cloudflare nur in der EU gespeichert. Anbieter ist eine US-Firma (siehe unten) | Cloudflare-DPA (Version 6.4, Stand 04/2026) mit EU-Standardvertragsklauseln und Data Privacy Framework. Ob er bei Self-Serve automatisch gilt, ist offen: vor dem Konto bei Cloudflare klären bzw. im Dashboard nachsehen |
 
 ## PostHog im Detail (eingebaut am 09.12.2026)
