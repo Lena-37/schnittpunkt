@@ -9,7 +9,7 @@ Stand: 09.12.2026 · Grundlage: `02-referenzen/landing/LANDING-REFERENZEN.md`. J
 | Fläche | `#FFFFFF` | `#1D1F26` | Karten, Eingabefelder |
 | Text | `#1A1B22` | `#ECEDF2` | Fließtext |
 | Gedämpfter Text | `#5A5D6B` | `#A4A7B5` | Hinweise (mind. 4,5:1 Kontrast) |
-| Akzent | `#D6338A` | `#F06BB0` | Buchungsknopf, aktive Auswahl |
+| Akzent | `#C72A7D` | `#F06BB0` | Buchungsknopf, aktive Auswahl |
 | Akzent-Text | `#FFFFFF` | `#14151A` | Schrift auf dem Akzent |
 | Zweit-Akzent | `#7A4FD6` | `#A98BEB` | Hervorhebungen, Links |
 | Erfolg | `#2E7D5B` | `#5BC49A` | „Gebucht“ |
@@ -32,7 +32,7 @@ Regel: Der Akzent kommt nur auf **einen** Hauptknopf pro Bildschirm. Der Rest bl
 - Abstände nur in Vielfachen von 4 px
 
 ## Logo
-- Wortmarke „Schnittpunkt“ in Sora 700, Akzentpunkt (`#D6338A`) hinter dem Wort
+- Wortmarke „Schnittpunkt“ in Sora 700, Akzentpunkt (`#C72A7D`) hinter dem Wort
 - Mindesthöhe 24 px, Schutzabstand = Höhe des Punktes
 - Kein Bildzeichen, die Wortmarke reicht für die Beispiel-App
 
