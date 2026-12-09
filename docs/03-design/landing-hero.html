@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Schnittpunkt Hero</title>
+<meta name="claude:search" content="Drei Entwürfe für den ersten Bildschirm einer Landingpage für eine Salon-Buchungs-App namens Schnittpunkt, nebeneinander zum Vergleichen: ruhig und edel, mutig mit sehr großer Schrift, und mit einer Bewegungsidee. Jede Variante hat Überschrift, einen Satz für wen, einen Knopf und einen Platzhalter für ein App-Bild. Kühles Silbergrau mit Riffelglas-Streifen und Pink als Akzent.">
+<style>
+/* VOICE  ruhig und edel, Friseursalon, Handy zuerst
+   IDEA   Riffelglas, wie ein Salonspiegel: senkrechte Streifen über kühlem Silbergrau
+   PICTURE Hero mit Überschrift und Platzhalter für ein App-Bild; drei Richtungen nebeneinander
+   COLOUR Silbergrau #F3F4F7 / #14151A, Pink #C72A7D nur am Knopf, Violett #7A4FD6 als Zweit-Akzent
+   TYPE   Sora 700 (Überschrift) + Inter 400/600 (Text), selbst gehostet
+   LAYOUT drei Rahmen im Raster, auf schmalen Bildschirmen untereinander */
+@font-face{font-family:Sora;font-weight:700;font-display:swap;src:url(fonts/sora-700.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(fonts/inter-400.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(fonts/inter-600.woff2) format("woff2")}
+:root{color-scheme:light dark;--pbg:light-dark(#e6e7ec,#0c0d11);--pink:#C72A7D;--violet:#7A4FD6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--pbg);color:light-dark(#1A1B22,#ECEDF2);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.page{max-width:1480px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px)}
+.page>h1{font:700 clamp(24px,3vw,32px)/1.1 Sora,Inter,sans-serif;margin:0 0 8px}
+.page>p{margin:0 0 28px;max-width:70ch;color:light-dark(#5A5D6B,#A4A7B5)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px;align-items:start}
+.opt h2{display:flex;align-items:center;gap:10px;font:600 16px Inter,sans-serif;margin:0 0 4px}
+.opt h2 b{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--violet);color:#fff;font:700 15px Sora,sans-serif}
+.opt .how{margin:0 0 12px;font-size:14px;color:light-dark(#5A5D6B,#A4A7B5);min-height:3em}
+/* Rahmen = ein Handy-Hero */
+.frame{container-type:inline-size;position:relative;overflow:hidden;border-radius:24px;height:760px;display:flex;flex-direction:column;padding:24px 32px 0;box-shadow:0 0 0 1px rgb(0 0 0/.08),0 24px 60px rgb(0 0 0/.12)}
+.frame>*{position:relative;z-index:1}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font:700 20px/1 Sora,sans-serif;letter-spacing:-.01em}.logo i{display:inline-block;width:.32em;height:.32em;border-radius:50%;background:var(--pink);margin-left:.12em}
+.who{margin:0;font-size:16px}
+h3.h{font-family:Sora,Inter,sans-serif;font-weight:700;margin:0;text-wrap:balance}
+.lead{margin:16px 0 0;font-size:20px;line-height:1.35;max-width:24ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;border:0;font:600 16px Inter,sans-serif;text-decoration:none;cursor:pointer;background:var(--pink);color:#fff;align-self:flex-start;white-space:nowrap;transition:filter .15s}
+.btn:hover{filter:brightness(1.08)}.btn:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+/* Platz für App-Bild */
+.ph{margin:auto 0 0;align-self:center;width:min(70%,240px);aspect-ratio:9/12;border-radius:28px 28px 0 0;border:2px dashed;display:grid;align-content:center;justify-items:center;gap:14px;padding:20px;text-align:center;font-size:14px;font-weight:600}
+.ph span{display:block;width:70%;height:10px;border-radius:99px;opacity:.35;background:currentColor}
+.ph span:nth-child(2){width:52%}.ph span:nth-child(3){width:62%}
+/* Riffelglas */
+.glass{background-image:repeating-linear-gradient(90deg,rgb(255 255 255/.5) 0 12px,rgb(0 0 0/.03) 12px 24px),radial-gradient(120% 70% at 85% 0%,rgb(122 79 214/.16),transparent 60%),linear-gradient(170deg,#F3F4F7,#E9E8F1)}
+.dark.glass{background-image:repeating-linear-gradient(90deg,rgb(255 255 255/.035) 0 12px,rgb(0 0 0/.1) 12px 24px),radial-gradient(110% 60% at 10% 100%,rgb(240 107 176/.16),transparent 60%),linear-gradient(170deg,#1D1F26,#14151A)}
+/* A ruhig und edel */
+.a{color:#1A1B22;gap:0}
+.a .who{color:#5A5D6B;margin-top:clamp(40px,12cqi,72px)}
+.a h3.h{font-size:clamp(2.5rem,9cqi,5.5rem);line-height:1.05;max-width:18ch;margin-top:16px}
+.a .lead{color:#5A5D6B}
+.a .btn{margin-top:32px}
+.a .ph{margin-top:40px;color:#5A5D6B;border-color:rgb(26 27 34/.28);background:rgb(255 255 255/.55)}
+/* B mutig */
+.b{color:#ECEDF2}
+.b .who{color:#A4A7B5;margin-top:20px;order:3}
+.b h3.h{font-size:clamp(3.25rem,19cqi,7rem);line-height:.98;letter-spacing:-.025em;margin-top:40px;max-width:11ch}
+.b .lead{color:#ECEDF2}
+.b .btn{background:#F06BB0;color:#14151A;margin-top:24px;order:4}
+.b .ph{margin-top:32px;order:5;width:min(80%,280px);color:#A4A7B5;border-color:rgb(236 237 242/.3);background:rgb(255 255 255/.05)}
+/* C Bewegung: Lichtstreifen wie auf Riffelglas */
+.c{color:#1A1B22}
+.c .who{color:#5A5D6B;margin-top:clamp(40px,12cqi,72px)}
+.c h3.h{font-size:clamp(2.5rem,9cqi,5.5rem);line-height:1.05;max-width:18ch;margin-top:16px}
+.c .lead{color:#5A5D6B}
+.c .btn{margin-top:32px}
+.c .ph{margin-top:40px;color:#5A5D6B;border-color:rgb(26 27 34/.28);background:rgb(255 255 255/.55)}
+.c::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(100deg,transparent 38%,rgb(255 255 255/.55) 50%,transparent 62%);transform:translateX(-100%)}
+@media(prefers-reduced-motion:no-preference){.c::after{animation:glint 9s ease-in-out infinite}@keyframes glint{0%,15%{transform:translateX(-100%)}70%,100%{transform:translateX(100%)}}}
+.note{margin:28px 0 0;padding:14px 16px;border-radius:14px;background:light-dark(#fff,#1D1F26);font-size:14px;color:light-dark(#5A5D6B,#A4A7B5)}
+.note b{color:light-dark(#1A1B22,#ECEDF2)}
+@media(max-width:600px){.frame{height:720px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>Hero: drei Richtungen für Schnittpunkt</h1>
+  <p>So sieht der erste Bildschirm aus, ohne Scrollen, auf dem Handy (Rahmenhöhe 760 px). Alle Texte stammen aus <b>LANDING.md</b>. Das gestrichelte Feld ist der Platz für ein echtes Bild der App. Der erste Satz des Versprechens ist die Überschrift, der zweite steht als Zeile darunter, damit auf dem Handy nicht acht Zeilen Überschrift entstehen.</p>
+  <div class="grid">
+
+    <section class="opt" aria-labelledby="ta">
+      <h2 id="ta"><b>A</b>Ruhig und edel</h2>
+      <p class="how">Heller Grund mit Riffelglas, Überschrift 40 px, viel Luft. Keine Bewegung.</p>
+      <div class="frame glass a">
+        <div class="top"><span class="logo">Schnittpunkt<i></i></span></div>
+        <p class="who">Für Friseurinnen, die allein im Salon stehen.</p>
+        <h3 class="h">Dein Telefon darf klingeln, wenn du es willst.</h3>
+        <p class="lead">Kundinnen buchen selbst, du schneidest.</p>
+        <a class="btn" href="#a">Beispielsalon ausprobieren</a>
+        <div class="ph" role="img" aria-label="Platz für ein Bild der App"><span></span><span></span><span></span>Platz für ein Bild der App</div>
+      </div>
+    </section>
+
+    <section class="opt" aria-labelledby="tb">
+      <h2 id="tb"><b>B</b>Mutig, sehr große Schrift</h2>
+      <p class="how">Dunkler Grund, Überschrift 65 px am Handy und bis 112 px am Desktop. Das ist größer als die 88 px in DESIGN-LANDING.md; bei Wahl passen wir das Dokument an.</p>
+      <div class="frame glass dark b">
+        <div class="top"><span class="logo">Schnittpunkt<i></i></span></div>
+        <h3 class="h">Dein Telefon darf klingeln, wenn du es willst.</h3>
+        <p class="lead">Kundinnen buchen selbst, du schneidest.</p>
+        <p class="who">Für Friseurinnen, die allein im Salon stehen.</p>
+        <a class="btn" href="#b">Beispielsalon ausprobieren</a>
+        <div class="ph" role="img" aria-label="Platz für ein Bild der App"><span></span><span></span><span></span>Platz für ein Bild der App</div>
+      </div>
+    </section>
+
+    <section class="opt" aria-labelledby="tc">
+      <h2 id="tc"><b>C</b>Mit einer Bewegungsidee</h2>
+      <p class="how">Wie A, dazu wandert alle 9 Sekunden ein Lichtstreifen über das Riffelglas. Bei „Bewegung reduzieren“ steht er still.</p>
+      <div class="frame glass c">
+        <div class="top"><span class="logo">Schnittpunkt<i></i></span></div>
+        <p class="who">Für Friseurinnen, die allein im Salon stehen.</p>
+        <h3 class="h">Dein Telefon darf klingeln, wenn du es willst.</h3>
+        <p class="lead">Kundinnen buchen selbst, du schneidest.</p>
+        <a class="btn" href="#c">Beispielsalon ausprobieren</a>
+        <div class="ph" role="img" aria-label="Platz für ein Bild der App"><span></span><span></span><span></span>Platz für ein Bild der App</div>
+      </div>
+    </section>
+
+  </div>
+  <p class="note"><b>Zur Bewegung in C:</b> In DESIGN-LANDING.md ist der Hintergrund bewusst still, und die einzige Bewegung ist das Erscheinen der drei Schritte. Wählst du C, ändern wir das Dokument und lassen dafür eine der beiden Bewegungen weg. Es soll bei <b>einer</b> Bewegung bleiben. Prüfen kannst du es in Chrome: F12, dann Strg+Umschalt+P, „Show Rendering“, bei „prefers-reduced-motion“ den Wert „reduce“ wählen.</p>
+</div>
+</body>
+</html>
