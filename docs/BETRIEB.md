@@ -20,4 +20,7 @@ Ein zweiter, kurzer Monitor auf `…/testalarm-404` (diese Seite gibt es nicht, 
 Protokoll: siehe Abschnitt unten, wird nach dem Test ausgefüllt.
 
 ## Protokoll
-- 09.12.2026: Monitor und Testalarm geplant, noch nicht ausgeführt.
+- 09.12.2026: Konto bei UptimeRobot angelegt (Anmeldung über das Handy, die Sicherheitsabfrage am Laptop ging nicht).
+- 09.12.2026: Erster Monitor hatte einen Tippfehler in Name und Adresse (`schnittstelle` statt `schnittpunkt`, `http` statt `https`). Von Lena korrigiert auf `https://schnittpunkt-swart.vercel.app`. Nicht von Claude nachgeprüft, weil kein Zugang zum Konto: bei Gelegenheit einmal in der Monitor-Liste ansehen.
+- 09.12.2026: Testalarm ausgelöst mit `…/testalarm-404`. Status wurde „Down“, die Alarm-Mail kam bei Lena an. Der Alarm funktioniert.
+- Offen: Test-Monitor `TESTALARM` von Lena löschen (Stand: noch nicht bestätigt).
