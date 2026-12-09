@@ -96,8 +96,9 @@ Der Hintergrund des Hero erinnert an Riffelglas, wie ein Salonspiegel. Er entste
 | Ablauf | Schritt 1, dann 2, dann 3, **120 ms** Versatz | Zeitlupe in DevTools |
 | Dauer pro Schritt | **600 ms**, Kurve `cubic-bezier(0.2, 0.8, 0.2, 1)` | CSS-Durchsicht |
 | Bewegungsweg | von **16 px** tiefer nach 0 | CSS-Durchsicht |
-| Deckkraft | von **0,6** nach 1, nie darunter | CSS-Durchsicht |
-| Text immer lesbar | Auch bei Deckkraft 0,6 bleibt der Kontrast **≥ 4,5:1**; kein Schritt startet unsichtbar | Kontrast-Prüfer im Zeitlupenbild |
+| Deckkraft | Die weiße **Kartenfläche** blendet von **0,6** nach 1, nie darunter. Der **Text hat immer 1,0** (geändert am 09.12.2026: grauer Text käme bei 0,6 nur auf etwa 2,7:1 und würde die 4,5:1-Regel brechen) | CSS-Durchsicht |
+| Text immer lesbar | Der Kontrast bleibt in jedem Moment **≥ 4,5:1**; kein Schritt startet unsichtbar | Kontrast-Prüfer im Zeitlupenbild |
+| Umsetzung | Kleine eigene Komponente `erscheinen.tsx` (`IntersectionObserver`, Schwelle 0,3 auf der Schrittliste) und CSS in `globals.css`; kein zusätzliches Paket | Dateiliste |
 | Läuft nur einmal | Beim Zurückscrollen springt nichts zurück | Scrollen |
 | **Bewegung reduzieren** | `@media (prefers-reduced-motion: reduce)` setzt Versatz 0, Deckkraft 1 und Dauer 0: **alles steht sofort da** | siehe unten |
 | Ohne JavaScript | Alle drei Schritte stehen sichtbar da | Skript in DevTools abschalten |

@@ -51,6 +51,42 @@ button:focus-visible {
   outline-offset: 2px;
 }
 
+/* Die eine Bewegung: Schritte von "So geht's" erscheinen nacheinander (docs/DESIGN-LANDING.md, Teil 2, Punkt 4).
+   Grundzustand = fertig sichtbar (ohne JavaScript, bei "Bewegung reduzieren").
+   Der Text hat IMMER volle Deckkraft; nur die weiße Kartenfläche blendet von 0,6 auf 1. */
+.schritt::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 1.5rem;
+  background: var(--surface);
+}
+
+.schritte[data-anim="start"] .schritt {
+  transform: translateY(16px);
+}
+.schritte[data-anim="start"] .schritt::before {
+  opacity: 0.6;
+}
+
+.schritte[data-anim="laeuft"] .schritt,
+.schritte[data-anim="laeuft"] .schritt::before {
+  transition-property: transform, opacity;
+  transition-duration: 600ms;
+  transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(var(--i) * 120ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .schritte .schritt,
+  .schritte .schritt::before {
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+}
+
 /* Riffelglas nur im Hero: senkrechte Streifen, 24 px breit, höchstens 5 % Helligkeitsunterschied.
    Rein CSS, bewegt sich nie (docs/DESIGN-LANDING.md, Teil 2, Punkt 3). */
 .hero-glass {

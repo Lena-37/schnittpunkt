@@ -1,5 +1,6 @@
 // Abschnitt 3 der Landingpage: "So geht's" (docs/LANDING.md, docs/DESIGN-LANDING.md).
-// Texte stammen aus docs/LANDING.md. Das sanfte Erscheinen der Schritte kommt in Prompt 8.
+// Texte stammen aus docs/LANDING.md. Das sanfte Erscheinen steht in erscheinen.tsx und globals.css.
+import { Erscheinen } from "./erscheinen";
 
 const schritte = [
   {
@@ -34,11 +35,12 @@ export function SoGehts() {
           Leistungen eintragen, Link teilen, Buchungen erscheinen sofort.
         </p>
 
-        <ol className="mt-12 grid gap-6 md:grid-cols-3">
+        <Erscheinen className="schritte mt-12 grid gap-6 md:grid-cols-3">
           {schritte.map((schritt, i) => (
             <li
               key={schritt.titel}
-              className="flex flex-col rounded-3xl bg-surface p-6 sm:p-8"
+              style={{ "--i": i } as React.CSSProperties}
+              className="schritt relative isolate flex flex-col p-6 sm:p-8"
             >
               <span
                 aria-hidden="true"
@@ -54,7 +56,7 @@ export function SoGehts() {
               </p>
             </li>
           ))}
-        </ol>
+        </Erscheinen>
       </div>
     </section>
   );
