@@ -1,0 +1,52 @@
+# LANDING · Schnittpunkt
+
+Stand: 09.12.2026 · Entstanden im Interview (Prompt 2). Grundlage: `01-idee/IDEE.md`, `SPEC.md`, `FEATURES.md`, `LANDING-REFERENZEN.md`.
+
+> **Ehrlichkeits-Regel:** Auf der Seite steht nur, was die App heute wirklich kann. Die App ist noch nicht gebaut. Jeder Satz unten gilt deshalb als **Ziel für Version 1**. Vor dem Veröffentlichen wird jeder Satz gegen `FEATURES.md` geprüft: Steht das Feature dort nicht auf „fertig“, fliegt der Satz raus. Keine erfundenen Zahlen, keine Kundenstimmen.
+
+## Konzeptsatz
+**Schnittpunkt nimmt dir das Telefon aus der Hand, damit du bei der Kundin bleibst, die gerade vor dir sitzt.**
+
+## Versprechen (Überschrift im Hero)
+**Dein Telefon darf klingeln, wenn du es willst. Kundinnen buchen selbst, du schneidest.**
+
+## Für wen
+Inhaberinnen von Ein-Personen-Salons, die alles selbst machen und beim Schneiden ständig unterbrochen werden. Der Satz dazu im Hero: *„Für Friseurinnen, die allein im Salon stehen.“*
+
+## Der eine Knopf
+**„Beispielsalon ausprobieren“** führt zu einer Demo-Buchung ohne Konto. Der Knopf kommt im Hero und am Ende der Seite vor, sonst nirgends. Sobald die Anmeldung läuft, wird er gegen „Meinen Salon anlegen“ getauscht.
+
+## Gefühl
+Ruhig und edel: kühles Silbergrau, Pink nur am Knopf, viel Luft, wenig Text. Details stehen in `DESIGN-LANDING.md`.
+
+---
+
+## Die fünf Abschnitte (je ein Satz)
+
+| Nr. | Abschnitt | Der eine Satz | Stützt sich auf |
+|---|---|---|---|
+| 1 | **Hero** | Dein Telefon darf klingeln, wenn du es willst: Kundinnen buchen selbst, du schneidest. | F4, F5 |
+| 2 | **Das Problem** | Das Telefon klingelt mitten im Haarschnitt, und Termine landen auf Zetteln, in WhatsApp und im Kopf. | IDEE.md |
+| 3 | **So geht’s** | Leistungen eintragen, Link teilen, Buchungen erscheinen sofort. | F2, F4, F6 |
+| 4 | **Beispielsalon** | Buch selbst einen Termin, genau so, wie deine Kundinnen es tun würden. | F5, F7 |
+| 5 | **Ehrlich gesagt** | Schnittpunkt nimmt keine Provision, kein Geld für dich an und ist keine Kasse: bezahlt wird im Salon. | IDEE.md („bewusst nicht“) |
+
+### Die drei Schritte in Abschnitt 3
+1. **Leistungen eintragen:** Name, Dauer und Preis, zum Beispiel Damenschnitt, 45 Minuten.
+2. **Link teilen:** Dein eigener Buchungslink für Instagram, WhatsApp oder den Spiegel im Salon.
+3. **Buchungen erscheinen sofort:** Jede neue Buchung steht direkt in deinem Tageskalender.
+
+## Was bewusst NICHT auf die Seite kommt
+- Keine Zahlen wie „X Salons nutzen uns“, keine Bewertungen, keine Kundenstimmen.
+- Kein Preis, solange es keinen gibt.
+- Keine Versprechen zu Online-Bezahlung, Erinnerungen am Vortag oder mehreren Mitarbeitenden (F9, F10 sind „später“).
+- Kein Satz wie „mehr Kundinnen“: Die App nimmt Buchungen entgegen, sie bringt keine.
+
+---
+
+## Hero-Wahl (Prompt 4, noch offen)
+Richtung A (ruhig und edel) / B (mutig, sehr große Schrift) / C (Bewegungsidee): *wird nach dem Vergleich eingetragen, mit Grund.*
+
+## Bausteine (Prompt 6, noch offen)
+Hier trägst du den Baustein ein, den ich einbauen soll. Format: Name, Link zur Doku, Lizenz.
+- *(noch leer)*
