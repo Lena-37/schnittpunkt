@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import { siteUrl } from "@/lib/site";
 
 // Schriften selbst gehostet (keine Anfrage an Google), siehe docs/DESIGN.md
 const sora = localFont({
@@ -20,9 +21,11 @@ const inter = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Schnittpunkt: Buchungen für kleine Salons",
+  metadataBase: new URL(siteUrl),
+  title: "Schnittpunkt: Terminbuchung für Friseurinnen",
   description:
-    "Schnittpunkt ist ein Übungsprojekt: eine Buchungs-App für Friseurinnen, die allein im Salon stehen. In Arbeit.",
+    "Schnittpunkt ist ein Übungsprojekt: Terminbuchung für Friseurinnen, die allein im Salon stehen. Noch in Arbeit, buchen kann man noch nicht.",
+  alternates: { canonical: "/" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
