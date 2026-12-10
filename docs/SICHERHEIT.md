@@ -14,7 +14,7 @@ Stand: 10.12.2026 · Schnittpunkt ist heute nur eine Landingpage mit Impressum u
 | 1 | Die Live-Seite schickte keine Sicherheits-Header (kein Schutz gegen Einbetten in fremde Seiten, kein `nosniff`, keine Referrer- und Berechtigungs-Regel) | **Behoben** am 10.12.2026 in `next.config.ts` (lokal getestet, noch nicht live) |
 | 2 | Keine Content-Security-Policy (CSP) | offen, siehe TASKS.md |
 | 3 | Vercel läuft im Hobby-Tarif: der Vercel-AVV gilt dort nicht, und Hobby ist nur für nicht kommerzielle Nutzung erlaubt | offen, siehe TASKS.md |
-| 4 | Convex-Sicherheits-Check (Prompt 21) noch nicht möglich | offen, sobald Convex existiert |
+| 4 | Convex-Sicherheits-Check (Prompt 21) | Convex ist seit 10.12.2026 angelegt (EU), Schema und Sicherheits-Hilfen (`convex/lib/auth.ts`) stehen, aber es gibt noch keine Funktionen. Der Check läuft, sobald die ersten Funktionen existieren |
 | 5 | Impressum und Datenschutz sind noch Entwürfe, nicht aus einem Generator | offen, siehe TASKS.md |
 
 ## Test zu Fund 1 (10.12.2026, lokal)

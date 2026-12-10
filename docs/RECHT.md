@@ -16,7 +16,7 @@ Pro Dienst: Zweck, Land, AVV. „offen“ heißt: noch zu prüfen und abzuschlie
 
 | Dienst | Zweck | Land | AVV |
 |---|---|---|---|
-| Convex | Datenbank und Backend | offen (Region prüfen, EU wählen) | offen |
+| Convex | Datenbank und Backend (angelegt am 10.12.2026, noch ohne Daten, die Seite spricht noch nicht mit Convex) | EU: Irland (`aws-eu-west-1`), Projekt `schnittpunkt`. Region ist nach dem Anlegen nicht änderbar. Anbieter-Sitz noch nicht geprüft | AVV als Download unter https://www.convex.dev/legal/dpa. Ob er automatisch gilt oder unterschrieben werden muss: offen, vor dem ersten echten Datensatz klären |
 | Vercel | Hosting | offen (Vercel Inc., USA) | offen. Stand 10.12.2026: Projekt läuft im Hobby-Tarif. Der Vercel-AVV (vercel.com/legal/dpa) gilt laut Text nur für Pro und Enterprise, mit EU-Standardvertragsklauseln. Hobby ist laut Nutzungsbedingungen nur für private, nicht kommerzielle Nutzung erlaubt. Vor echten Kundinnen oder bezahlter Nutzung: Wechsel auf Pro (dann gilt der AVV automatisch) oder anderen Host. Entscheidung offen |
 | Resend | Bestätigungs-Mails | offen | offen |
 | PostHog (EU Cloud) | Nutzungszahlen, cookieless (siehe unten) | Daten in Frankfurt (Deutschland); Anbieter ist eine US-Firma | offen: selbst unterschreiben unter app.posthog.com/legal → „+ New“ → „Data Processing Agreement“ |
