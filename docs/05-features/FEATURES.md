@@ -9,9 +9,9 @@ Stand: 10.12.2026 · **F1 ist lokal gebaut, alles andere noch nicht.** Die Spalt
 | F3 | Öffnungszeiten festlegen | Kern | lokal fertig, nicht live (pro Wochentag ein Zeitfenster oder geschlossen, 23 Sicherheitstests bestanden) |
 | F4 | Öffentlicher Buchungslink | Kern | lokal fertig, nicht live (Buchungsseite unter /<kürzel> ohne Anmeldung, Buchen mit Doppelbuchungsschutz, 36 Tests bestanden). Es fehlen: Bestätigungs-Mail (F7), Kalender (F6) und die Seite hinter dem persönlichen Link |
 | F5 | Kundin bucht freie Zeit | Kern | lokal fertig, nicht live (Buchungsseite unter /<kürzel> ohne Anmeldung, Buchen mit Doppelbuchungsschutz, 36 Tests bestanden). Es fehlen: Bestätigungs-Mail (F7), Kalender (F6) und die Seite hinter dem persönlichen Link |
-| F6 | Buchung erscheint sofort im Kalender | Kern | lokal fertig, nicht live (Tagesansicht auf /app, Tag davor/danach, 13 Sicherheitstests bestanden). Es fehlt die Markierung „verschoben“ (kommt mit F8) |
+| F6 | Buchung erscheint sofort im Kalender | Kern | lokal fertig, nicht live (Tagesansicht auf /app, Tag davor/danach, 13 Sicherheitstests bestanden). Die Markierung „verschoben“ ist mit F8 dazugekommen |
 | F7 | Bestätigungs-Mail mit Absage-Link | wichtig | geplant |
-| F8 | Buchung absagen oder verschieben | wichtig | geplant |
+| F8 | Buchung absagen oder verschieben | wichtig | Verschieben durch die Kundin: lokal fertig, nicht live (alle 9 Prüfsätze im Browser erfüllt, 29 + 8 Rechte- und Frist-Tests bestanden, Markierung im Kalender). Es fehlen: Absagen, Bestätigungs-Mail (F7) |
 | F9 | Mehrere Mitarbeitende | später | geplant |
 | F10 | Erinnerung am Vortag | später | geplant |
 

@@ -12,7 +12,7 @@ import { dauerText, euro, heute, langesDatum, plusTage, uhrzeit } from "../../_c
 const feld = "min-h-12 w-full rounded-xl border border-ink/30 bg-white px-4 text-base";
 
 const FEHLERTEXTE: Record<string, string> = {
-  ZEIT_VERGEBEN: "Diese Zeit ist leider gerade vergeben. Bitte wähle eine andere.",
+  ZEIT_VERGEBEN: "Diese Zeit ist leider schon vergeben. Bitte wähle eine andere.",
   FRIST_VORBEI: "Weniger als 24 Stunden vor dem Termin geht das Verschieben nicht mehr online. Bitte ruf im Salon an.",
   LINK_UNGUELTIG: "Zu diesem Link gibt es keinen Termin mehr. Bitte ruf im Salon an.",
   NICHT_GEFUNDEN: "Diese Leistung gibt es nicht mehr. Bitte lade die Seite neu.",
@@ -114,6 +114,9 @@ function Verschieben({
   );
   // Eine gewählte Zeit, die inzwischen weg ist (jemand war schneller), gilt nicht mehr.
   const zeitGueltig = startsAt !== null && zeiten?.includes(startsAt);
+  // Verschwindet die gewählte Zeit, während die Kundin noch überlegt, sagt die Seite es ausdrücklich.
+  const zeitWeg = startsAt !== null && zeiten !== undefined && !zeiten.includes(startsAt);
+  const anzeigeFehler = fehler ?? (zeitWeg ? FEHLERTEXTE.ZEIT_VERGEBEN : null);
   const neueLeistung = termin.leistungen.find((l) => l._id === serviceId);
 
   return (
@@ -235,9 +238,9 @@ function Verschieben({
             {sendet ? "Wird verschoben …" : "Neuen Termin bestätigen"}
           </Button>
         </div>
-      ) : fehler ? (
+      ) : anzeigeFehler ? (
         <p role="alert" className="font-semibold">
-          {fehler}
+          {anzeigeFehler}
         </p>
       ) : null}
     </form>

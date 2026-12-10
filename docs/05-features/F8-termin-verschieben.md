@@ -1,6 +1,6 @@
 ---
 feature: F8 Termin verschieben (Teil von „Buchung absagen oder verschieben“)
-status: geplant
+status: gebaut
 stand: 10.12.2026
 ---
 
@@ -45,3 +45,24 @@ Voraussetzung: Es gibt noch keine Buchungen. Deshalb zuerst der kleinste Unterba
 - **5 [ERLEDIGT lokal 10.12.2026] Kalender-Markierung:** Die Inhaberin sieht „verschoben“.
 - **6 Prüfung und Sicherheits-Check:** alle „Fertig, wenn“-Sätze im Browser, zwei Testpersonen und Skill `convex-authz`.
 - Der Mail-Versand der Bestätigung (F7) ist nicht Teil davon: Zum Prüfen zeigt die Bestätigungsseite den Link an. Echte Mails gehen erst, wenn eine eigene Absender-Domain bei Resend eingerichtet ist.
+
+## Abschlussprüfung (10.12.2026, lokal, Dev-Projekt, Stripe-Sandbox unberührt)
+Alle neun Sätze im Browser geprüft (Handy 360 px und Laptop), dazu Rechte-Tests mit zwei Testpersonen und der Skill convex-authz. Status: **gebaut, lokal, noch nicht live** (nichts gepusht).
+
+| # | Satz | Ergebnis | Beleg |
+|---|------|----------|-------|
+| 1 | Link öffnen, eigener Termin, keine Daten anderer | erfüllt (Link von der Bestätigungsseite, nicht aus einer Mail, siehe unten) | Seite zeigt Leistung, Datum, Uhrzeit, Salon und den eigenen Namen. Der Text enthält nichts von „TEST Nahe“ oder anderen Buchungen. |
+| 2 | Über 24 Std. verschieben, darunter nur Anruf-Hinweis | erfüllt | Termin am 14.12. 10:00: Formular mit „bis Sonntag, 13.12., 10:00 Uhr“. Termin heute 16:00: „Bitte ruf im Salon an …“, kein Formular, kein Knopf. |
+| 3 | Andere Leistung, nur passende freie Zeiten | erfüllt | Bei „Färben“ (90 Min.) ist 16:30 die letzte Zeit, 16:45 wird nicht angeboten. |
+| 4 | Neue Zeit gespeichert, alte Zeit wieder frei und buchbar | erfüllt | Termin steht als Färben, Dienstag 13:00. Die alte Zeit (Montag 10:00) wurde wieder angeboten, eine andere Person hat sie gebucht, ein zweiter Versuch auf dieselbe Zeit wurde abgelehnt. |
+| 5 | Inhaberin sieht neue Zeit mit Markierung „verschoben“ | erfüllt | Kalender Mittwoch 15:00: „verschoben“ mit Zeitpunkt. Montag zeigt an der alten Zeit nur die andere Person. |
+| 6 | Gleichzeitig dieselbe Zeit: nur eine bekommt sie, die andere sieht „schon vergeben“ | erfüllt | Backend: 2 gleichzeitige Aufrufe, genau einer gewinnt, am Ende liegt nur eine Buchung dort. Browser: Wird die gewählte Zeit von jemand anderem gebucht, steht dort „Diese Zeit ist leider schon vergeben. Bitte wähle eine andere.“ und der Bestätigen-Knopf verschwindet. |
+| 7 | Falscher, erfundener oder abgesagter Link: nur „Link ungültig“ | erfüllt | Erfundener 64-stelliger Link und „abc“: beide „Link ungültig“. Abgesagter Link ist im Backend getestet (gleiche Antwort), im Browser nicht, weil die Inhaberin noch nicht absagen kann. |
+| 8 | Mehrmals verschieben bis zur Frist | erfüllt | Derselbe Termin wurde zweimal verschoben, die Frist wanderte jeweils mit. |
+| 9 | Handy 360 px ohne seitliches Scrollen, Knöpfe mindestens 48 px | erfüllt | Gemessen: kein seitliches Scrollen, kleinstes Element im Formular 48 px hoch, Bestätigen-Knopf 48 px. |
+
+**Bewusste Abweichung bei Satz 1:** Es geht keine Bestätigungs-Mail raus (F7 nicht gebaut). Die Kundin bekommt den persönlichen Link auf der Bestätigungsseite und muss ihn selbst speichern. Echte Mails gehen erst mit einer eigenen Absender-Domain bei Resend.
+
+**Bei der Prüfung gefunden und behoben:** Wenn jemand eine Zeit wegschnappte, solange die Kundin noch überlegte, verschwand ihre Auswahl ohne Hinweis. Jetzt steht dort die Meldung aus Satz 6. Der Text lautet jetzt genau wie in der Notiz „schon vergeben“.
+
+**Offen:** keine Benachrichtigung der Inhaberin (so entschieden), keine Mail an die Kundin, Absagen durch die Kundin oder Inhaberin gibt es noch nicht (F8 Teil „absagen“).
