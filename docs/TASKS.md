@@ -7,7 +7,12 @@ Stand: 10.12.2026 · Aus den Funden in SICHERHEIT.md und RECHT.md.
 - [ ] **Convex-Sicherheits-Check (Prompt 21):** sobald `convex/` existiert, mit dem Skill `convex-authz` prüfen. Danach den wichtigsten Fund beheben (Prompt 22).
 
 ## Convex (Grundlage steht seit 10.12.2026)
-- [ ] **Anmeldung einrichten** (Convex Auth, E-Mail-Link). Danach funktionieren `requireIdentity` und Co. in `convex/lib/auth.ts` echt.
+- [x] **Anmeldung, Backend** (Convex Auth, E-Mail-Link, Resend) steht seit 10.12.2026 im Dev-Projekt. Mails kommen mit der Test-Absenderadresse `onboarding@resend.dev`.
+- [ ] **Anmeldung, Seiten:** Anmeldeseite, `/sign-in-with-link`, geschützte Seite `/app`, Verbindung der Seite mit Convex (Next.js, serverseitig). Danach funktionieren `requireIdentity` und Co. in `convex/lib/auth.ts` echt.
+- [ ] **Eigene Domain** für Resend kaufen und bestätigen, bevor echte Salons sich anmelden (die Test-Absenderadresse stellt nur an Lenas eigene Adresse zu). Danach `SENDER_EMAIL` ändern.
+- [ ] **Beim Produktions-Deployment** `RESEND_API_KEY`, `SENDER_EMAIL`, `SENDER_NAME` und `SITE_URL` neu setzen (jedes Deployment hat eigene Einstellungen).
+- [ ] **Resend-AVV klären** (Resend ist US-Anbieter, die Mail-Adressen der Nutzerinnen gehen dorthin) und in RECHT.md eintragen.
+- [ ] **Browser-Speicher der Anmeldung messen** (Cookies, `localStorage`, `sessionStorage` nach Anmeldung und während des Links) und Datenschutzerklärung und Wächter anpassen.
 - [ ] **Erste Funktionen bauen** (F1 Salon anlegen, F2 Leistungen) und dabei immer die Hilfen aus `convex/lib/auth.ts` benutzen. Danach den Sicherheits-Check (Prompt 21) laufen lassen.
 - [ ] **Produktions-Deployment in der EU anlegen**, bevor echte Daten kommen: `npx convex deployment create` mit Typ prod und Region `eu`. Die Region lässt sich später nicht ändern.
 - [ ] **Buchungs-Spam-Schutz** (höchstens 5 Versuche pro Kontakt und Stunde) bei der Buchungsfunktion einbauen.
@@ -29,3 +34,9 @@ Stand: 10.12.2026 · Aus den Funden in SICHERHEIT.md und RECHT.md.
 
 ## Produkt
 - [ ] **Preis testen:** 19 Euro im Monat (PREIS.md) mit zwei bis drei echten Salons besprechen.
+
+## Vor dem Live-Gang der Anmeldung (Stand 10.12.2026)
+- [ ] **Nicht pushen, bevor das erledigt ist:** `/anmelden` und `/app` brauchen bei Vercel die Einstellung `NEXT_PUBLIC_CONVEX_URL`. Ohne sie bricht die Anmeldeseite auf der Live-Seite ab.
+- [ ] **Datenschutzerklärung anpassen** (Konto-Seiten: Cookie und Browser-Speicher, Convex in Irland, Resend in den USA, E-Mail-Adresse der Nutzerinnen). Text und Messwerte: `docs/RECHT.md`, Abschnitt „Messung der Anmeldung“.
+- [ ] **Datenschutz-Wächter** auf die Konto-Seiten abstimmen (er prüft nur eigenen Code, nicht das Verhalten der Anmelde-Bibliothek).
+- [ ] **Entscheiden:** Soll die Anmeldung schon auf die Live-Seite, solange Resend nur an Lenas Adresse zustellt (Test-Absender, keine eigene Domain)?

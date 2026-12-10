@@ -5,6 +5,10 @@ import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
 
 export default defineSchema({
+  // Benutzerinnen (Inhaberinnen und Mitarbeitende mit Konto). Für Convex Auth, bewusst ohne Felder:
+  // keine Namen und keine E-Mail-Adressen hier, die Anmeldedaten verwaltet die Auth-Komponente.
+  users: defineTable({}),
+
   // Ein Salon gehört genau einer Inhaberin. Der Slug ist der öffentliche Buchungslink (/<slug>).
   salons: defineTable({
     name: v.string(),

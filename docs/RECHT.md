@@ -76,3 +76,12 @@ Pro Dienst: Zweck, Land, AVV. „offen“ heißt: noch zu prüfen und abzuschlie
 - **Gesundheitsdaten:** keine vorgesehen.
 - **Daten von Kindern:** nicht gezielt vorgesehen. Unsicher: Eine Kundin könnte für ein Kind buchen (z. B. Kinderhaarschnitt) und dessen Vornamen eintragen. Das ist nicht ausgeschlossen und zu prüfen.
 - Keine Rechtsberatung.
+
+### Messung der Anmeldung (10.12.2026, lokal, Chrome-Fenster der App)
+Gemessen mit `document.cookie`, `localStorage` und `sessionStorage`. Nur die Konto-Seiten (`/anmelden`, `/sign-in-with-link`, `/app`) sind betroffen, die öffentlichen Seiten bleiben ohne Cookie und ohne Speicher.
+- **Vor dem Anmelden:** nichts.
+- **Nach dem Anfordern des Links:** `localStorage` enthält `__convexAuthEmailMagicLinkSecret_…` (Geheimnis für genau diesen Vorgang, damit der Link nur in diesem Browser funktioniert).
+- **Nach der Anmeldung:** `localStorage` enthält `__convexAuthJWT_…` (kurzlebiger Zugangsschlüssel), das Geheimnis ist weg. Der langlebige Erneuerungsschlüssel liegt laut Convex-Doku in einem `httpOnly`-Cookie. Der Name des Cookies ist nicht gemessen, weil JavaScript es nicht sehen darf (in den Browser-Entwicklerwerkzeugen nachsehen).
+- **Nach dem Abmelden:** `localStorage` leer, `/app` leitet auf `/anmelden` um. Ob das Cookie dabei auch entfernt wird, ist nicht gemessen.
+- **Einordnung (keine Rechtsberatung):** Das ist für die gewünschte Anmeldung technisch notwendig und braucht nach meiner Einschätzung keine Einwilligung (§ 25 Abs. 2 TDDDG). Es muss aber in der Datenschutzerklärung stehen, sobald die Anmeldung live ist. Unsicher: ob jemand mit Datenschutz-Erfahrung das genauso sieht.
+- **Mail-Versand:** Die E-Mail-Adresse geht an Resend (USA, Test-Absenderadresse `onboarding@resend.dev`) und an Convex (Irland). AVV mit Resend noch offen.

@@ -1,0 +1,23 @@
+// Komponenten für die Anmeldung (Convex Auth, E-Mail-Link) und den Mailversand (Resend).
+// Die Werte unter "env" stehen in den Einstellungen des Convex-Projekts, nie im Code:
+// RESEND_API_KEY (geheim), SENDER_EMAIL, SENDER_NAME, SITE_URL.
+import { defineApp } from "convex/server";
+import { v } from "convex/values";
+import auth from "@convex-dev/auth/convex.config.js";
+import authEmail from "@convex-dev/auth/components/email/convex.config.js";
+import resend from "@convex-dev/resend/convex.config.js";
+
+const app = defineApp({
+  env: {
+    RESEND_API_KEY: v.string(),
+    SENDER_EMAIL: v.string(),
+    SENDER_NAME: v.optional(v.string()),
+    SITE_URL: v.optional(v.string()),
+  },
+});
+
+app.use(auth);
+app.use(authEmail);
+app.use(resend);
+
+export default app;
