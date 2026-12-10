@@ -56,3 +56,6 @@ Stand: 10.12.2026 · Aus den Funden in SICHERHEIT.md und RECHT.md.
 - [ ] AGB, Widerruf-Zustimmung und Preis auf der Landingpage (siehe Prüfung in RECHT.md).
 - [ ] Datenschutzerklärung und RECHT.md um Stripe ergänzen, AVV.
 - [ ] Live-URL: Convex Production anlegen, Variablen dort und bei Vercel setzen (`NEXT_PUBLIC_CONVEX_URL`), Webhook-Adresse der Production eintragen.
+
+- [x] Preisabschnitt (Variante B) auf der Landingpage gebaut (10.12.2026, lokal): `app/_components/preis.tsx`, Knopf „Abo starten“ führt über `/app` zur Testkasse. Noch zu prüfen: Handy und Laptop durch Lena.
+- [ ] Preisangabe klären: mit oder ohne Umsatzsteuer (Brutto/Netto), Kleinunternehmerregelung, dann Text anpassen.
