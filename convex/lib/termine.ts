@@ -7,6 +7,14 @@ export const RASTER_MINUTEN = 15;
 export const VORLAUF_MS = 60 * 60 * 1000; // frühestens 1 Stunde im Voraus
 export const MAX_TAGE_VORAUS = 60;
 
+// Eine Kundin darf ihren Termin bis 24 Stunden vor Beginn selbst verschieben, danach nur per Anruf.
+// Dieselbe Regel gilt beim Anzeigen und beim Speichern (Entscheidung von Lena, 10.12.2026).
+export const VERSCHIEBEN_FRIST_MS = 24 * 60 * 60 * 1000;
+
+export function kannVerschieben(startsAt: number, jetztMs: number) {
+  return startsAt - jetztMs >= VERSCHIEBEN_FRIST_MS;
+}
+
 type Ctx = QueryCtx | MutationCtx;
 
 // Ist das Datum heute oder bis zu 60 Tage später (in Berlin)?

@@ -58,9 +58,21 @@ function Inhalt({ schluessel }: { schluessel: string }) {
         <p>{termin.adresse}</p>
         <p className="mt-2">Gebucht auf den Namen {termin.name}</p>
       </div>
-      <p className="mt-4 max-w-[62ch] text-base">
-        Hinweis: Das Verschieben dieses Termins wird gerade erst gebaut und geht hier noch nicht.
-      </p>
+      {termin.verschiebbar ? (
+        <>
+          <p className="mt-4 max-w-[62ch]">
+            Du kannst diesen Termin bis {langesDatum(termin.verschiebbarBis)}, {uhrzeit(termin.verschiebbarBis)} Uhr
+            selbst verschieben.
+          </p>
+          <p className="mt-2 max-w-[62ch] text-base">
+            Hinweis: Das Verschieben selbst wird gerade erst gebaut und geht hier noch nicht.
+          </p>
+        </>
+      ) : (
+        <p className="mt-4 max-w-[62ch] font-semibold" role="note">
+          Bitte ruf im Salon an. Weniger als 24 Stunden vor dem Termin geht das Verschieben nicht mehr online.
+        </p>
+      )}
     </>
   );
 }

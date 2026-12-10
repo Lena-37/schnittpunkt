@@ -7,6 +7,7 @@
 //   über fremde Links herausfinden kann.
 import { v } from "convex/values";
 import { query } from "./_generated/server";
+import { kannVerschieben, VERSCHIEBEN_FRIST_MS } from "./lib/termine";
 
 const SCHLUESSEL = /^[0-9a-f]{64}$/;
 
@@ -21,6 +22,9 @@ export const ansehen = query({
       name: v.string(),
       startsAt: v.number(),
       endsAt: v.number(),
+      // Ob die Kundin noch selbst verschieben darf, entscheidet das Backend (24-Stunden-Frist).
+      verschiebbar: v.boolean(),
+      verschiebbarBis: v.number(),
     }),
   ),
   handler: async (ctx, args) => {
@@ -32,7 +36,8 @@ export const ansehen = query({
       .query("bookings")
       .withIndex("by_cancel_token", (q) => q.eq("cancelToken", args.schluessel))
       .first();
-    if (buchung === null || buchung.status === "abgesagt" || buchung.endsAt < Date.now()) {
+    const jetzt = Date.now();
+    if (buchung === null || buchung.status === "abgesagt" || buchung.endsAt < jetzt) {
       return null;
     }
     const salon = await ctx.db.get(buchung.salonId);
@@ -47,6 +52,8 @@ export const ansehen = query({
       name: buchung.customerName,
       startsAt: buchung.startsAt,
       endsAt: buchung.endsAt,
+      verschiebbar: kannVerschieben(buchung.startsAt, jetzt),
+      verschiebbarBis: buchung.startsAt - VERSCHIEBEN_FRIST_MS,
     };
   },
 });

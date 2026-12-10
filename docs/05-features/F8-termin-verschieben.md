@@ -39,7 +39,7 @@ Voraussetzung: Es gibt noch keine Buchungen. Deshalb zuerst der kleinste Unterba
 - **0c Buchungsseite und Buchen (F4, F5): ERLEDIGT lokal (10.12.2026).** Unter `/<kürzel>` wählt eine Kundin Leistung und freie Zeit, trägt Name und Kontakt ein und bucht. Danach sieht sie eine Bestätigung mit ihrem persönlichen Link.
 - **0d Kalender (F6): ERLEDIGT lokal (10.12.2026).** Inhaberin sieht die Buchung in ihrem Tageskalender.
 - **1 Link öffnen: ERLEDIGT lokal (10.12.2026).** Der persönliche Link zeigt den eigenen Termin. Falscher Link zeigt „Link ungültig“.
-- **2 Frist:** Innerhalb von 24 Stunden steht der Hinweis „Bitte ruf an“ statt des Knopfs.
+- **2 Frist: ERLEDIGT lokal (10.12.2026).** Innerhalb von 24 Stunden steht der Hinweis „Bitte ruf an“ statt des Knopfs.
 - **3 Neue Zeit wählen:** Leistung und freie Zeiten, die zur Dauer passen.
 - **4 Verschieben speichern:** Der Termin wechselt, die alte Zeit wird frei, doppelte Buchung wird verhindert.
 - **5 Kalender-Markierung:** Die Inhaberin sieht „verschoben“.

@@ -44,6 +44,7 @@ Stand: 10.12.2026 · Aus den Funden in SICHERHEIT.md und RECHT.md.
 - [ ] **Nicht pushen, bevor das erledigt ist:** `/anmelden` und `/app` brauchen bei Vercel die Einstellung `NEXT_PUBLIC_CONVEX_URL`. Ohne sie bricht die Anmeldeseite auf der Live-Seite ab.
 - [ ] **Datenschutzerklärung anpassen** (Konto-Seiten: Cookie und Browser-Speicher, Convex in Irland, Resend in den USA, E-Mail-Adresse der Nutzerinnen). Text und Messwerte: `docs/RECHT.md`, Abschnitt „Messung der Anmeldung“.
 - [ ] **Datenschutzerklärung zusätzlich für die Buchungsseite:** Kundinnen geben Name und E-Mail oder Telefonnummer ein, beides wird in Convex gespeichert (Zweck: dieser Termin). Die Seite baut im Browser eine Verbindung zu Convex auf (ohne Cookie). Aufbewahrungsdauer festlegen und löschen können (Feature F10 ist noch nicht gebaut).
+- [ ] **Telefonnummer des Salons** in den Salon-Daten und auf der Termin-Seite (dort steht „Bitte ruf im Salon an“, aber keine Nummer).
 - [ ] **Datenschutz-Wächter** auf die Konto-Seiten abstimmen (er prüft nur eigenen Code, nicht das Verhalten der Anmelde-Bibliothek).
 - [ ] **Entscheiden:** Soll die Anmeldung schon auf die Live-Seite, solange Resend nur an Lenas Adresse zustellt (Test-Absender, keine eigene Domain)?
 

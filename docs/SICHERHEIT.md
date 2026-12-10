@@ -102,3 +102,9 @@ Die Seite `/<kürzel>` und die Funktionen in `convex/buchen.ts` sind öffentlich
 - „termin“ ist als Kürzel für Salons reserviert.
 - Im Browser: Eine Kundin bucht, öffnet den Link aus der Bestätigung und sieht ihren Termin. Ein erfundener Link zeigt „Link ungültig“. Die Test-Buchung ist wieder gelöscht.
 - **Bekannte Lücken:** Wer den Link hat, sieht Name und Termin (so gewollt, steht auf der Bestätigung). Link-Weitergabe über Chat-Programme oder Browser-Verlauf lässt sich nicht verhindern. Der Schlüssel ändert sich bei einer Verschiebung noch nicht (kommt mit Schritt 4 zu prüfen).
+
+## Test zu F8 Schritt 2: 24-Stunden-Frist (10.12.2026, Dev-Projekt, ohne Mail)
+Die Regel steht an einer Stelle (`kannVerschieben` in `convex/lib/termine.ts`) und wird im Backend entschieden. `termin:ansehen` meldet `verschiebbar` und `verschiebbarBis`. Die Seite zeigt nur das, was das Backend sagt. Beim Speichern in Schritt 4 muss dieselbe Funktion noch einmal prüfen, die Anzeige allein schützt nicht.
+- 9 Fälle gegen Test-Termine, alle bestanden: in 3 Tagen, in 25 Stunden und in 24 Stunden plus 2 Minuten sind verschiebbar. In 24 Stunden minus 2 Minuten, in 23 Stunden, in 2 Stunden und ein Termin, der schon läuft, sind es nicht. `verschiebbarBis` liegt genau 24 Stunden vor dem Termin.
+- Im Browser: Ein Termin heute um 16:00 zeigt „Bitte ruf im Salon an …“. Ein Termin am 15.12. um 14:00 zeigt „bis Montag, 14.12., 14:00 Uhr selbst verschieben“. Beide Test-Buchungen sind wieder gelöscht.
+- **Bekannte Lücken:** Es gibt noch keine Telefonnummer des Salons, „Bitte ruf an“ nennt deshalb keine Nummer (die Adresse steht darüber). Das muss vor dem Live-Gang in die Salon-Daten und auf die Seite. Der Verschieben-Knopf selbst fehlt noch (Schritt 3), die Seite sagt das ehrlich.
