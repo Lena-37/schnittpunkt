@@ -10,8 +10,11 @@
 
 import type * as abo from "../abo.js";
 import type * as auth from "../auth.js";
+import type * as buchen from "../buchen.js";
 import type * as http from "../http.js";
 import type * as lib_auth from "../lib/auth.js";
+import type * as lib_termine from "../lib/termine.js";
+import type * as lib_zeit from "../lib/zeit.js";
 import type * as openingHours from "../openingHours.js";
 import type * as salons from "../salons.js";
 import type * as services from "../services.js";
@@ -26,8 +29,11 @@ import type {
 declare const fullApi: ApiFromModules<{
   abo: typeof abo;
   auth: typeof auth;
+  buchen: typeof buchen;
   http: typeof http;
   "lib/auth": typeof lib_auth;
+  "lib/termine": typeof lib_termine;
+  "lib/zeit": typeof lib_zeit;
   openingHours: typeof openingHours;
   salons: typeof salons;
   services: typeof services;

@@ -71,3 +71,14 @@ Zwei Testpersonen mit echten Sitzungen, 23 Fälle, alle bestanden:
 - Skill-Scan: Identität aus Argument 0 Treffer. Die Funktionen nehmen keine ID als Argument, der Salon kommt aus der Anmeldung.
 - Im Browser geprüft: Vorschlag Mo bis Fr 9 bis 18 Uhr, Samstag 10 bis 14 Uhr geöffnet, gespeichert, nach dem Neuladen noch da.
 - Nicht getestet: Zeitzone und Sommerzeit (die Zeiten sind Uhrzeiten ohne Datum, das kommt bei der Berechnung freier Zeiten), Handy-Test durch Lena.
+
+## Test zu F4/F5 Buchungsseite (10.12.2026, Dev-Projekt, ohne Mail)
+Die Seite `/<kürzel>` und die Funktionen in `convex/buchen.ts` sind öffentlich, ohne Anmeldung. Deshalb gelten hier andere Regeln als bei den Konto-Funktionen. 36 Fälle gegen zwei Test-Salons, alle bestanden:
+- Antworten enthalten nur Öffentliches: Salonname, Adresse, aktive Leistungen mit Dauer und Preis, freie Zeiten. Keine Besitzerin, keine Salon-Kennung, keine Kundendaten, keine Buchungen. Die Antwort auf „buchen“ enthält nur den persönlichen Schlüssel, die Zeiten, den Leistungsnamen und den Salonnamen.
+- Eine Leistung muss zum Salon des Kürzels gehören und eingeschaltet sein. Fremde, ausgeschaltete oder erfundene Leistungs-IDs liefern keine Zeiten und lassen sich nicht buchen, ohne Absturz. Die Argumente sind Texte, keine ID-Typen, deshalb wirft eine erfundene ID keinen Systemfehler.
+- Freie Zeiten: nur innerhalb der Öffnungszeiten, 15-Minuten-Raster, die Dauer muss vor Schließung enden, frühestens in einer Stunde, höchstens 60 Tage im Voraus. Vergangenheit, geschlossene Tage, ungültige Daten (30. Februar, Text) liefern nichts.
+- Doppelbuchung: Beim Buchen wird im selben Schritt noch einmal geprüft, ob die Zeit frei ist. Gleiche Zeit, Überlappung davor und danach werden abgelehnt, direkt davor und direkt danach geht. Buchungen anderer Salons zählen nicht.
+- Eingaben: Name 2 bis 60 Zeichen, Kontakt muss wie E-Mail oder Telefonnummer aussehen. Pro Kontakt höchstens 3 kommende Termine (einfacher Spam-Schutz).
+- Persönlicher Schlüssel: 64 Zeichen aus 32 Zufallsbytes, bei jeder Buchung verschieden.
+- Im Browser (Laptop und Handy): Leistung, Tag, Uhrzeit, Angaben, Bestätigung. Danach fehlen die belegten Zeiten, am Handy kein seitliches Scrollen, ein erfundenes Kürzel zeigt „Salon nicht gefunden“. Die Test-Buchung ist wieder gelöscht.
+- **Bekannte Lücken:** Es gibt keine Begrenzung pro Gerät oder Adresse, jemand kann mit wechselnden Kontakten viele Termine blockieren (die Inhaberin kann das erst mit dem Kalender sehen und entfernen). Zeitzonen: gerechnet wird in Berlin, die Sommerzeit-Umstellung ist im Test nicht ausdrücklich geprüft. Die Seite hinter dem persönlichen Link gibt es noch nicht.

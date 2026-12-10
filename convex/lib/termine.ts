@@ -1,0 +1,70 @@
+// Freie Zeiten berechnen. Wird vom Anzeigen UND vom Buchen benutzt, damit beide dieselbe Regel anwenden.
+import type { Doc } from "../_generated/dataModel";
+import type { MutationCtx, QueryCtx } from "../_generated/server";
+import { berlinZuUtc, heuteBerlin, istEchtesDatum, plusTage, wochentag } from "./zeit";
+
+export const RASTER_MINUTEN = 15;
+export const VORLAUF_MS = 60 * 60 * 1000; // frühestens 1 Stunde im Voraus
+export const MAX_TAGE_VORAUS = 60;
+
+type Ctx = QueryCtx | MutationCtx;
+
+// Ist das Datum heute oder bis zu 60 Tage später (in Berlin)?
+export function datumErlaubt(datum: string, jetztMs: number) {
+  if (!istEchtesDatum(datum)) return false;
+  const heute = heuteBerlin(jetztMs);
+  return datum >= heute && datum <= plusTage(heute, MAX_TAGE_VORAUS);
+}
+
+// Alle möglichen Startzeiten (UTC-ms) dieses Tages, die zeitlich passen (Öffnungszeit, Dauer, Vorlauf)
+// und mit keiner bestehenden Buchung überlappen.
+export async function freieStarts(
+  ctx: Ctx,
+  salon: Doc<"salons">,
+  leistung: Doc<"services">,
+  datum: string,
+  jetztMs: number,
+): Promise<number[]> {
+  if (!datumErlaubt(datum, jetztMs)) return [];
+
+  const zeile = await ctx.db
+    .query("openingHours")
+    .withIndex("by_salon_and_weekday", (q) => q.eq("salonId", salon._id).eq("weekday", wochentag(datum)))
+    .first();
+  if (zeile === null) return [];
+
+  const dauerMs = leistung.durationMinutes * 60 * 1000;
+  const tagAnfang = berlinZuUtc(datum, 0);
+  const tagEnde = berlinZuUtc(plusTage(datum, 1), 0);
+
+  // Bestehende Buchungen der (einzigen) Mitarbeiterin, die in diesen Tag hineinreichen können.
+  const mitarbeiterin = await ctx.db
+    .query("staff")
+    .withIndex("by_salon", (q) => q.eq("salonId", salon._id))
+    .first();
+  let belegt: { von: number; bis: number }[] = [];
+  if (mitarbeiterin !== null) {
+    const buchungen = await ctx.db
+      .query("bookings")
+      .withIndex("by_staff_and_start", (q) =>
+        q
+          .eq("staffId", mitarbeiterin._id)
+          .gte("startsAt", tagAnfang - 12 * 60 * 60 * 1000)
+          .lt("startsAt", tagEnde),
+      )
+      .take(200);
+    belegt = buchungen
+      .filter((b) => b.status !== "abgesagt")
+      .map((b) => ({ von: b.startsAt, bis: b.endsAt }));
+  }
+
+  const starts: number[] = [];
+  for (let m = zeile.fromMinutes; m + leistung.durationMinutes <= zeile.toMinutes; m += RASTER_MINUTEN) {
+    const start = berlinZuUtc(datum, m);
+    const ende = start + dauerMs;
+    if (start < jetztMs + VORLAUF_MS) continue;
+    if (belegt.some((b) => b.von < ende && b.bis > start)) continue;
+    starts.push(start);
+  }
+  return starts;
+}

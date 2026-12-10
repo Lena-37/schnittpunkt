@@ -7,8 +7,8 @@ Stand: 10.12.2026 · **F1 ist lokal gebaut, alles andere noch nicht.** Die Spalt
 | F1 | Konto und Salon anlegen | Kern | lokal fertig, nicht live (Anmeldung per E-Mail-Link und Salon anlegen laufen, 11 Tests plus 15 Sicherheitstests bestanden) |
 | F2 | Leistungen eintragen | Kern | lokal fertig, nicht live (Liste, Hinzufügen, Ein-/Ausschalten, 20 Sicherheitstests bestanden) |
 | F3 | Öffnungszeiten festlegen | Kern | lokal fertig, nicht live (pro Wochentag ein Zeitfenster oder geschlossen, 23 Sicherheitstests bestanden) |
-| F4 | Öffentlicher Buchungslink | Kern | geplant |
-| F5 | Kundin bucht freie Zeit | Kern | geplant |
+| F4 | Öffentlicher Buchungslink | Kern | lokal fertig, nicht live (Buchungsseite unter /<kürzel> ohne Anmeldung, Buchen mit Doppelbuchungsschutz, 36 Tests bestanden). Es fehlen: Bestätigungs-Mail (F7), Kalender (F6) und die Seite hinter dem persönlichen Link |
+| F5 | Kundin bucht freie Zeit | Kern | lokal fertig, nicht live (Buchungsseite unter /<kürzel> ohne Anmeldung, Buchen mit Doppelbuchungsschutz, 36 Tests bestanden). Es fehlen: Bestätigungs-Mail (F7), Kalender (F6) und die Seite hinter dem persönlichen Link |
 | F6 | Buchung erscheint sofort im Kalender | Kern | geplant |
 | F7 | Bestätigungs-Mail mit Absage-Link | wichtig | geplant |
 | F8 | Buchung absagen oder verschieben | wichtig | geplant |
