@@ -57,6 +57,7 @@ export function SalonBereich() {
         </p>
         <AboBereich
           abo={salon.abo}
+          kuendigt={salon.kuendigt}
           zurueckVonKasse={
             typeof window !== "undefined" && new URLSearchParams(window.location.search).has("bezahlt")
           }

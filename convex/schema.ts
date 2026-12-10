@@ -19,6 +19,8 @@ export default defineSchema({
     aboStatus: v.optional(v.union(v.literal("aktiv"), v.literal("beendet"))),
     stripeCustomerId: v.optional(v.string()),
     stripeSubscriptionId: v.optional(v.string()),
+    // Gekündigt zum Ende des bezahlten Zeitraums (das Abo bleibt bis dahin aktiv).
+    kuendigtZumPeriodenende: v.optional(v.boolean()),
   })
     .index("by_slug", ["slug"])
     .index("by_owner", ["ownerId"])

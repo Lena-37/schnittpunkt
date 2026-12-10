@@ -13,13 +13,24 @@ const FEHLERTEXTE: Record<string, string> = {
   NICHT_EINGERICHTET: "Die Testkasse ist noch nicht eingerichtet.",
   SCHON_AKTIV: "Dein Abo ist schon aktiv.",
   KEIN_SALON: "Lege zuerst deinen Salon an.",
-  STRIPE_FEHLER: "Die Kasse ist gerade nicht erreichbar. Bitte versuch es später nochmal.",
+  KEIN_ABO: "Du hast kein aktives Abo.",
+  STRIPE_FEHLER:"Die Kasse ist gerade nicht erreichbar. Bitte versuch es später nochmal.",
 };
 
-export function AboBereich({ abo, zurueckVonKasse }: { abo: "aktiv" | "kein"; zurueckVonKasse: boolean }) {
+export function AboBereich({
+  abo,
+  kuendigt,
+  zurueckVonKasse,
+}: {
+  abo: "aktiv" | "kein";
+  kuendigt: boolean;
+  zurueckVonKasse: boolean;
+}) {
   const starten = useAction(api.abo.startCheckout);
+  const kuendigen = useAction(api.abo.kuendigen);
   const [fehler, setFehler] = useState<string | null>(null);
   const [laeuft, setLaeuft] = useState(false);
+  const [sicher, setSicher] = useState(false);
 
   return (
     <section className="space-y-4 rounded-2xl bg-white p-4" aria-labelledby="abo-titel">
@@ -30,8 +41,58 @@ export function AboBereich({ abo, zurueckVonKasse }: { abo: "aktiv" | "kein"; zu
         Testmodus, bitte nur Testkarten. Es wird kein echtes Geld abgebucht.
       </p>
       <h2 id="abo-titel">Salon-Abo</h2>
-      {abo === "aktiv" ? (
-        <p role="status">Dein Salon-Abo ist aktiv.</p>
+      {abo === "aktiv" && kuendigt ? (
+        <p role="status">
+          Dein Abo ist gekündigt. Es läuft noch bis zum Ende des bezahlten Monats, danach endet es
+          von selbst.
+        </p>
+      ) : abo === "aktiv" ? (
+        <div className="space-y-4">
+          <p role="status">Dein Salon-Abo ist aktiv.</p>
+          {fehler ? (
+            <p role="alert" className="font-semibold">
+              {fehler}
+            </p>
+          ) : null}
+          {sicher ? (
+            <div className="space-y-3">
+              <p className="font-semibold">
+                Willst du das Abo wirklich kündigen? Es läuft bis zum Ende des bezahlten Monats weiter.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <Button
+                  type="button"
+                  disabled={laeuft}
+                  onClick={async () => {
+                    setFehler(null);
+                    setLaeuft(true);
+                    try {
+                      await kuendigen({});
+                    } catch (err) {
+                      const code =
+                        err instanceof ConvexError && typeof err.data?.code === "string"
+                          ? err.data.code
+                          : "";
+                      setFehler(FEHLERTEXTE[code] ?? "Das hat nicht geklappt. Bitte versuch es nochmal.");
+                    } finally {
+                      setLaeuft(false);
+                      setSicher(false);
+                    }
+                  }}
+                >
+                  {laeuft ? "Einen Moment …" : "Ja, jetzt kündigen"}
+                </Button>
+                <Button type="button" variant="secondary" disabled={laeuft} onClick={() => setSicher(false)}>
+                  Nein, behalten
+                </Button>
+              </div>
+            </div>
+          ) : (
+            <Button type="button" variant="secondary" onClick={() => setSicher(true)}>
+              Abo kündigen
+            </Button>
+          )}
+        </div>
       ) : (
         <>
           {zurueckVonKasse ? (

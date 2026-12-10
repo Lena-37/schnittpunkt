@@ -52,6 +52,7 @@ Stand: 10.12.2026 · Aus den Funden in SICHERHEIT.md und RECHT.md.
 - [x] **Lena (erledigt 10.12.2026):** in Convex gesetzt: `STRIPE_API_KEY`, `STRIPE_PRICE_ID`, `STRIPE_WEBHOOK_SECRET`. Webhook-Adresse (Dev): `https://wooden-rook-982.eu-west-1.convex.site/stripe/webhook`, Ereignisse: `checkout.session.completed`, `invoice.paid`, `invoice.payment_failed`, `customer.subscription.deleted`.
 - [x] Preis entschieden am 10.12.2026: **19 € im Monat** (Code, Stripe-Produkt und PREIS.md stimmen überein).
 - [x] Testkauf mit Karte 4242 4242 4242 4242 im Browser: Abo wurde per Webhook aktiv (10.12.2026, lokal, Dev).
-- [ ] Kündigungs-Knopf (Stripe-Kundenportal), AGB, Widerruf-Zustimmung und Preis auf der Landingpage (siehe Prüfung in RECHT.md).
+- [x] Kündigungs-Knopf auf `/app` gebaut und getestet (10.12.2026): „Abo kündigen“ mit Rückfrage, kündigt in Stripe zum Ende des bezahlten Monats (`cancel_at_period_end`). Dafür hat der Schlüssel jetzt Subscriptions: Schreiben.
+- [ ] AGB, Widerruf-Zustimmung und Preis auf der Landingpage (siehe Prüfung in RECHT.md).
 - [ ] Datenschutzerklärung und RECHT.md um Stripe ergänzen, AVV.
 - [ ] Live-URL: Convex Production anlegen, Variablen dort und bei Vercel setzen (`NEXT_PUBLIC_CONVEX_URL`), Webhook-Adresse der Production eintragen.

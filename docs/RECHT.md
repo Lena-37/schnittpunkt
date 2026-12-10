@@ -92,7 +92,7 @@ Ergebnis: **Es gibt noch keinen Bezahlweg.** Im Code (`app/`, `components/`, `li
 | Nr. | Prüfpunkt | Ergebnis | Beleg |
 |---|---|---|---|
 | 1 | Bestell-Knopf „zahlungspflichtig bestellen“ oder ebenso eindeutig | **fehlt** | Kein Bestell-Knopf im Code. Der geplante Knopf „Salon-Abo starten“ wäre für sich **nicht** eindeutig genug und muss „zahlungspflichtig bestellen“ heißen |
-| 2 | Kündigungs-Knopf bei Abos | **fehlt** | Kein Abo, keine Kündigungsfunktion. Für Verträge im Netz mit Verbrauchern ist ein Kündigungs-Knopf Pflicht. Ob das bei reinen Salon-Kunden (Unternehmen) gilt, ist **unklar**, besser trotzdem einbauen (Stripe-Kundenportal oder eigener Knopf) |
+| 2 | Kündigungs-Knopf bei Abos | **erfüllt (Stand 10.12.2026, Sandbox)** | Knopf „Abo kündigen“ mit Rückfrage auf `/app` (`app/(konto)/app/abo-bereich.tsx`), im Test wurde das Abo zum Periodenende gekündigt. Vorher: Keine Kündigungsfunktion. Für Verträge im Netz mit Verbrauchern ist ein Kündigungs-Knopf Pflicht. Ob das bei reinen Salon-Kunden (Unternehmen) gilt, ist **unklar**, besser trotzdem einbauen (Stripe-Kundenportal oder eigener Knopf) |
 | 3 | Ausdrückliche Zustimmung zum Widerruf und Bestätigung vor dem Start | **fehlt** | Kein Ablauf vorhanden. Ob ein Widerrufsrecht besteht, hängt davon ab, ob Salons als Verbraucher oder Unternehmen kaufen: **unklar**, vor dem Start klären (AGB) |
 | 4 | Impressum, Datenschutz und Preis vor dem Kauf sichtbar | **teils** | Impressum und Datenschutz sind erfüllt: Links im Footer jeder Seite (`app/layout.tsx`), beide Seiten antworten mit 200. Der **Preis fehlt**: Die Seite nennt keinen Betrag. Der Preis ist seit 10.12.2026 festgelegt (19 € im Monat), steht aber noch nicht auf der Landingpage |
 

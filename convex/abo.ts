@@ -15,7 +15,11 @@ export const eigenerSalon = internalQuery({
   returns: v.union(
     v.null(),
     v.literal("abgemeldet"),
-    v.object({ salonId: v.id("salons"), aboStatus: v.optional(v.string()) }),
+    v.object({
+      salonId: v.id("salons"),
+      aboStatus: v.optional(v.string()),
+      subscriptionId: v.optional(v.string()),
+    }),
   ),
   handler: async (ctx) => {
     const userId = await getAuthUserId(ctx);
@@ -26,7 +30,57 @@ export const eigenerSalon = internalQuery({
       .query("salons")
       .withIndex("by_owner", (q) => q.eq("ownerId", userId))
       .first();
-    return salon === null ? null : { salonId: salon._id, aboStatus: salon.aboStatus };
+    return salon === null
+      ? null
+      : { salonId: salon._id, aboStatus: salon.aboStatus, subscriptionId: salon.stripeSubscriptionId };
+  },
+});
+
+// Merkt die Kündigung. Nur intern, wird von der Action nach erfolgreichem Stripe-Aufruf benutzt.
+export const kuendigungMerken = internalMutation({
+  args: { salonId: v.id("salons") },
+  returns: v.null(),
+  handler: async (ctx, args) => {
+    await ctx.db.patch(args.salonId, { kuendigtZumPeriodenende: true });
+    return null;
+  },
+});
+
+// Kündigt das Abo des eigenen Salons zum Ende des bezahlten Zeitraums.
+export const kuendigen = action({
+  args: {},
+  returns: v.null(),
+  handler: async (ctx): Promise<null> => {
+    const salon = await ctx.runQuery(internal.abo.eigenerSalon, {});
+    if (salon === "abgemeldet") {
+      throw new Error("Nicht angemeldet");
+    }
+    if (salon === null || salon.aboStatus !== "aktiv" || !salon.subscriptionId) {
+      throw new ConvexError({ code: "KEIN_ABO" });
+    }
+    const apiKey = env.STRIPE_API_KEY;
+    if (!apiKey) {
+      throw new ConvexError({ code: "NICHT_EINGERICHTET" });
+    }
+    const form = new URLSearchParams();
+    form.set("cancel_at_period_end", "true");
+    const antwort = await fetch(
+      `https://api.stripe.com/v1/subscriptions/${encodeURIComponent(salon.subscriptionId)}`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+        body: form.toString(),
+      },
+    );
+    if (!antwort.ok) {
+      console.error("Stripe-Kündigung fehlgeschlagen, Status", antwort.status);
+      throw new ConvexError({ code: "STRIPE_FEHLER" });
+    }
+    await ctx.runMutation(internal.abo.kuendigungMerken, { salonId: salon.salonId });
+    return null;
   },
 });
 
@@ -125,13 +179,15 @@ export const verarbeiteEreignis = internalMutation({
       if (args.bezahlt === false) return "nicht-bezahlt";
       await ctx.db.patch(salon._id, {
         aboStatus: "aktiv",
+        // Ein neuer Kauf hebt eine frühere Kündigung auf.
+        ...(args.type === "checkout.session.completed" ? { kuendigtZumPeriodenende: false } : {}),
         stripeCustomerId: args.customerId ?? salon.stripeCustomerId,
         stripeSubscriptionId: args.subscriptionId ?? salon.stripeSubscriptionId,
       });
       return "aktiv";
     }
     if (args.type === "invoice.payment_failed" || args.type === "customer.subscription.deleted") {
-      await ctx.db.patch(salon._id, { aboStatus: "beendet" });
+      await ctx.db.patch(salon._id, { aboStatus: "beendet", kuendigtZumPeriodenende: false });
       return "beendet";
     }
     return "ignoriert";
