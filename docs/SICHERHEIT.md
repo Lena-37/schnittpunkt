@@ -43,3 +43,11 @@ Selbst signierte Ereignisse gegen den Webhook, 16 Fälle, alle bestanden:
 - Skill-Scan: 0 Treffer. Öffentlich sind nur `abo:startCheckout`, `salons:create` und `salons:mine`, keine nimmt eine ID als Argument, das Abo setzt nur eine interne Funktion.
 - **Danach getestet (10.12.2026, Stripe-Sandbox, lokal):** Testkauf mit Testkarte über die App. Die Anzeige wechselte auf „Dein Salon-Abo ist aktiv“, in der Datenbank steht `aboStatus = aktiv`, und beide Ereignisse (`checkout.session.completed`, `invoice.paid`) kamen mit **echter Stripe-Signatur** an und wurden akzeptiert.
 - **Noch nicht getestet:** Abo kündigen und fehlgeschlagene Zahlung mit echten Stripe-Ereignissen, die Live-URL (Production), Handy-Ansicht.
+
+## Abschlusstest (10.12.2026, Dev-Projekt, Stripe-Sandbox): 20 von 20 bestanden
+- Rechte: Abgemeldet liefert „mine“ nichts, Anlegen, Checkout und Kündigen scheitern. Person B sieht nur den eigenen Salon und kein Abo von A. **Schwäche des Tests:** Fall „Kürzel von A“ wurde wegen „B hat schon einen Salon“ abgelehnt, nicht wegen des Kürzels. Das Kürzel-Verhalten ist aber im früheren Test (15 Fälle, oben) geprüft.
+- Webhook: ohne, mit falscher, mit alter und mit veränderter Signatur 400. Nicht bezahlt schaltet nichts frei, bezahlt nur den richtigen Salon. Doppeltes Ereignis wird ignoriert. Zahlung fehlgeschlagen, Rechnung bezahlt, Abo beendet und unbekannter Kunde verhalten sich richtig.
+- Kündigen: ohne Abo und abgemeldet abgelehnt. Mit erfundener Abo-Nummer lehnt Stripe ab (404), und die Kündigung wird **nicht** gemerkt.
+- Checkout: abgemeldet scheitert, angemeldet liefert Stripe die Adresse der Kasse.
+- Der Test hat das echte Webhook-Geheimnis gesichert und wiederhergestellt, nur „TESTLAUF“-Daten angelegt und gelöscht. Typ-Check, Build und Datenschutz-Wächter sind grün.
+- **Nicht getestet:** die Live-URL (Production), der Handy-Test durch Lena, Rückerstattungen, Umsatzsteuer.
