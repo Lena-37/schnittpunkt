@@ -40,6 +40,7 @@ const salonAntwort = v.object({
   name: v.string(),
   address: v.string(),
   slug: v.string(),
+  abo: v.union(v.literal("aktiv"), v.literal("kein")),
 });
 
 export const create = mutation({
@@ -113,6 +114,12 @@ export const mine = query({
     if (salon === null) {
       return null;
     }
-    return { _id: salon._id, name: salon.name, address: salon.address, slug: salon.slug };
+    return {
+      _id: salon._id,
+      name: salon.name,
+      address: salon.address,
+      slug: salon.slug,
+      abo: salon.aboStatus === "aktiv" ? ("aktiv" as const) : ("kein" as const),
+    };
   },
 });

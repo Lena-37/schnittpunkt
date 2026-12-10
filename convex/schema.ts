@@ -15,9 +15,20 @@ export default defineSchema({
     address: v.string(),
     slug: v.string(),
     ownerId: v.id("users"),
+    // Salon-Abo (Stripe). Wird NUR vom Webhook gesetzt (convex/abo.ts, interne Funktion), nie vom Browser.
+    aboStatus: v.optional(v.union(v.literal("aktiv"), v.literal("beendet"))),
+    stripeCustomerId: v.optional(v.string()),
+    stripeSubscriptionId: v.optional(v.string()),
   })
     .index("by_slug", ["slug"])
-    .index("by_owner", ["ownerId"]),
+    .index("by_owner", ["ownerId"])
+    .index("by_stripe_customer", ["stripeCustomerId"]),
+
+  // Schon verarbeitete Stripe-Ereignisse, damit ein doppelt gesendetes Ereignis nur einmal wirkt.
+  stripeEreignisse: defineTable({
+    eventId: v.string(),
+    type: v.string(),
+  }).index("by_event", ["eventId"]),
 
   // Mitarbeitende eines Salons. Das Konto ist optional (Mitarbeitende ohne Login sind möglich).
   staff: defineTable({

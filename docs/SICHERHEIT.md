@@ -33,3 +33,12 @@ Zwei Testpersonen mit **echten Sitzungen** (Convex-Auth-Komponente), 15 Fälle, 
 - Seite normal im Browser aufgerufen: lädt wie vorher.
 - Seite in einen `iframe` eingebettet: blockiert (leere Fläche).
 - Ein Test „abgemeldet / angemeldet mit der richtigen Rolle“ war nicht möglich, weil es noch keine Anmeldung gibt.
+
+## Test der Testkasse (10.12.2026, Dev-Projekt, ohne Stripe-Konto)
+Selbst signierte Ereignisse gegen den Webhook, 16 Fälle, alle bestanden:
+- Ohne Signatur, mit falscher Signatur, mit alter Nachricht (Wiederholungsangriff) und mit nachträglich verändertem Inhalt: Antwort 400, nichts wird freigeschaltet.
+- Gültig, aber nicht bezahlt: nicht freigeschaltet. Gültig und bezahlt: nur der richtige Salon wird aktiv, ein anderer Salon bleibt ohne Abo.
+- Dasselbe Ereignis zweimal: wird ignoriert. Zahlung fehlgeschlagen oder Abo gekündigt: beendet. Rechnung bezahlt: wieder aktiv. Unbekannter Kunde oder ungültige Salon-ID: nichts passiert, kein Absturz.
+- Checkout abgemeldet: scheitert. Angemeldet ohne Stripe-Schlüssel: sauberer Fehler „NICHT_EINGERICHTET“.
+- Skill-Scan: 0 Treffer. Öffentlich sind nur `abo:startCheckout`, `salons:create` und `salons:mine`, keine nimmt eine ID als Argument, das Abo setzt nur eine interne Funktion.
+- **Nicht getestet:** echte Stripe-Sandbox (Konto, Schlüssel und Preis stehen noch aus), die Oberfläche im Browser mit Testkarte, und dass die echte Stripe-Signatur genauso aussieht wie die selbst gebaute (Format laut Stripe-Doku umgesetzt).

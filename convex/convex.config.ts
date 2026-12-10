@@ -13,6 +13,10 @@ const app = defineApp({
     SENDER_EMAIL: v.string(),
     SENDER_NAME: v.optional(v.string()),
     SITE_URL: v.optional(v.string()),
+    // Stripe-Testkasse (Sandbox). Optional, damit die App auch ohne Stripe startet.
+    STRIPE_API_KEY: v.optional(v.string()),
+    STRIPE_WEBHOOK_SECRET: v.optional(v.string()),
+    STRIPE_PRICE_ID: v.optional(v.string()),
   },
 });
 

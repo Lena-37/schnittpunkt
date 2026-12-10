@@ -85,3 +85,15 @@ Gemessen mit `document.cookie`, `localStorage` und `sessionStorage`. Nur die Kon
 - **Nach dem Abmelden:** `localStorage` leer, `/app` leitet auf `/anmelden` um. Ob das Cookie dabei auch entfernt wird, ist nicht gemessen.
 - **Einordnung (keine Rechtsberatung):** Das ist für die gewünschte Anmeldung technisch notwendig und braucht nach meiner Einschätzung keine Einwilligung (§ 25 Abs. 2 TDDDG). Es muss aber in der Datenschutzerklärung stehen, sobald die Anmeldung live ist. Unsicher: ob jemand mit Datenschutz-Erfahrung das genauso sieht.
 - **Mail-Versand:** Die E-Mail-Adresse geht an Resend (USA, Test-Absenderadresse `onboarding@resend.dev`) und an Convex (Irland). AVV mit Resend noch offen.
+
+## Prüfung des Bezahlwegs (10.12.2026, nur geprüft, nichts geändert)
+Ergebnis: **Es gibt noch keinen Bezahlweg.** Im Code (`app/`, `components/`, `lib/`, `convex/`) kommen weder Stripe noch Checkout, Webhook, Abo, Preis oder Euro-Beträge vor. In der Convex-Umgebung stehen nur `RESEND_API_KEY`, `SENDER_EMAIL`, `SENDER_NAME`, `SITE_URL`. Die Punkte gelten damit für den **geplanten** Ablauf. Keine Rechtsberatung, vor dem Start prüfen lassen.
+
+| Nr. | Prüfpunkt | Ergebnis | Beleg |
+|---|---|---|---|
+| 1 | Bestell-Knopf „zahlungspflichtig bestellen“ oder ebenso eindeutig | **fehlt** | Kein Bestell-Knopf im Code. Der geplante Knopf „Salon-Abo starten“ wäre für sich **nicht** eindeutig genug und muss „zahlungspflichtig bestellen“ heißen |
+| 2 | Kündigungs-Knopf bei Abos | **fehlt** | Kein Abo, keine Kündigungsfunktion. Für Verträge im Netz mit Verbrauchern ist ein Kündigungs-Knopf Pflicht. Ob das bei reinen Salon-Kunden (Unternehmen) gilt, ist **unklar**, besser trotzdem einbauen (Stripe-Kundenportal oder eigener Knopf) |
+| 3 | Ausdrückliche Zustimmung zum Widerruf und Bestätigung vor dem Start | **fehlt** | Kein Ablauf vorhanden. Ob ein Widerrufsrecht besteht, hängt davon ab, ob Salons als Verbraucher oder Unternehmen kaufen: **unklar**, vor dem Start klären (AGB) |
+| 4 | Impressum, Datenschutz und Preis vor dem Kauf sichtbar | **teils** | Impressum und Datenschutz sind erfüllt: Links im Footer jeder Seite (`app/layout.tsx`), beide Seiten antworten mit 200. Der **Preis fehlt**: Die Seite nennt keinen Betrag. Außerdem widerspricht sich der Preis in den Unterlagen (19 € in `PREIS.md`, 29 € im Auftrag), ein Preis muss festgelegt werden |
+
+Offen vor dem Start: Verbraucher oder Unternehmen als Kunden klären, AGB, Preisangabe mit oder ohne Umsatzsteuer, Datenschutzerklärung um Stripe ergänzen.

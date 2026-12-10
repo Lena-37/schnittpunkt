@@ -5,6 +5,7 @@ import { ConvexError } from "convex/values";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { api } from "@/convex/_generated/api";
+import { AboBereich } from "./abo-bereich";
 
 const FEHLERTEXTE: Record<string, string> = {
   NAME_UNGUELTIG: "Der Name braucht 2 bis 80 Zeichen.",
@@ -54,6 +55,12 @@ export function SalonBereich() {
           Dein Buchungslink wird <strong>/{salon.slug}</strong> heißen. Die Buchungsseite für
           Kundinnen kommt als Nächstes, der Link funktioniert noch nicht.
         </p>
+        <AboBereich
+          abo={salon.abo}
+          zurueckVonKasse={
+            typeof window !== "undefined" && new URLSearchParams(window.location.search).has("bezahlt")
+          }
+        />
       </div>
     );
   }
