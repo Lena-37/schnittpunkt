@@ -61,3 +61,13 @@ Zwei Testpersonen mit echten Sitzungen, 20 Fälle, alle bestanden:
 - Skill-Scan: Identität aus Argument 0 Treffer. Die einzige Funktion mit ID-Argument (`services:setActive`) prüft den Besitz über den Salon der Leistung.
 - Im Browser geprüft: Leistung anlegen mit „40,50“, Fehlerhinweis bei 7 Minuten, Ein- und Ausschalten.
 - Nicht getestet: Bearbeiten und Löschen einer Leistung (gibt es noch nicht), Live-URL.
+
+## Test zu F3 Öffnungszeiten (10.12.2026, Dev-Projekt, ohne Mail)
+Zwei Testpersonen mit echten Sitzungen, 23 Fälle, alle bestanden:
+- Abgemeldet: Liste leer, Speichern scheitert.
+- Person A speichert und sieht ihre Zeiten (ohne Salon- oder Besitzerkennung). Person B sieht sie nicht, speichert eigene Zeiten, und A bleibt unverändert. „Speichern“ ersetzt immer alle Zeiten des eigenen Salons in einer Transaktion, A kann auch alle Tage schließen.
+- Ungültige Eingaben werden im Backend abgelehnt, ohne dass sich etwas ändert: Wochentag 7 oder -1, von nach oder gleich bis, bis nach 24 Uhr, negative oder nicht ganze Zeiten, nicht in 5-Minuten-Schritten, ein Tag doppelt, mehr als 7 Einträge.
+- Nach dem Abmelden liefert der alte Schlüssel nichts und kann nichts speichern.
+- Skill-Scan: Identität aus Argument 0 Treffer. Die Funktionen nehmen keine ID als Argument, der Salon kommt aus der Anmeldung.
+- Im Browser geprüft: Vorschlag Mo bis Fr 9 bis 18 Uhr, Samstag 10 bis 14 Uhr geöffnet, gespeichert, nach dem Neuladen noch da.
+- Nicht getestet: Zeitzone und Sommerzeit (die Zeiten sind Uhrzeiten ohne Datum, das kommt bei der Berechnung freier Zeiten), Handy-Test durch Lena.

@@ -12,6 +12,7 @@ import type * as abo from "../abo.js";
 import type * as auth from "../auth.js";
 import type * as http from "../http.js";
 import type * as lib_auth from "../lib/auth.js";
+import type * as openingHours from "../openingHours.js";
 import type * as salons from "../salons.js";
 import type * as services from "../services.js";
 import type * as users from "../users.js";
@@ -27,6 +28,7 @@ declare const fullApi: ApiFromModules<{
   auth: typeof auth;
   http: typeof http;
   "lib/auth": typeof lib_auth;
+  openingHours: typeof openingHours;
   salons: typeof salons;
   services: typeof services;
   users: typeof users;

@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { api } from "@/convex/_generated/api";
 import { AboBereich } from "./abo-bereich";
 import { LeistungenBereich } from "./leistungen-bereich";
+import { ZeitenBereich } from "./zeiten-bereich";
 
 const FEHLERTEXTE: Record<string, string> = {
   NAME_UNGUELTIG: "Der Name braucht 2 bis 80 Zeichen.",
@@ -64,6 +65,10 @@ export function SalonBereich() {
           }
         />
         <LeistungenBereich />
+        <section className="space-y-4" aria-labelledby="zeiten-titel">
+          <h2 id="zeiten-titel">Öffnungszeiten</h2>
+          <ZeitenBereich />
+        </section>
       </div>
     );
   }
