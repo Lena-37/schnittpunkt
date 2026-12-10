@@ -48,6 +48,7 @@ Pro Dienst: Zweck, Land, AVV. „offen“ heißt: noch zu prüfen und abzuschlie
 ## Regeln
 - Keine Namen und E-Mails an Analyse- oder Fehler-Dienste.
 - Schriften werden selbst gehostet, nicht von Google geladen.
+- **Datenschutz-Wächter** (`scripts/pruefe-datenschutz.mjs`, läuft vor jedem Build und von Hand mit `npm run pruefe`): schlägt fehl bei Cookies, `localStorage`, `sessionStorage`, `iframe`, Video, Google-Schriften, fremden Adressen oder PostHog ohne cookielose Einstellung. Erlaubte Adressen stehen oben im Skript. Ausnahme für eine Zeile: `pruefe-ok` als Kommentar dahinter, und hier begründen. Nach einer Ausnahme zuerst klären, ob ein Cookie-Banner nötig wird.
 - Buchungsdaten werden nach 12 Monaten gelöscht (Vorschlag, bitte bestätigen).
 - Jede Person kann ihre Daten einsehen und löschen lassen.
 
