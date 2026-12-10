@@ -17,7 +17,7 @@ Pro Dienst: Zweck, Land, AVV. „offen“ heißt: noch zu prüfen und abzuschlie
 | Dienst | Zweck | Land | AVV |
 |---|---|---|---|
 | Convex | Datenbank und Backend | offen (Region prüfen, EU wählen) | offen |
-| Vercel | Hosting | offen | offen |
+| Vercel | Hosting | offen (Vercel Inc., USA) | offen. Stand 10.12.2026: Projekt läuft im Hobby-Tarif. Der Vercel-AVV (vercel.com/legal/dpa) gilt laut Text nur für Pro und Enterprise, mit EU-Standardvertragsklauseln. Hobby ist laut Nutzungsbedingungen nur für private, nicht kommerzielle Nutzung erlaubt. Vor echten Kundinnen oder bezahlter Nutzung: Wechsel auf Pro (dann gilt der AVV automatisch) oder anderen Host. Entscheidung offen |
 | Resend | Bestätigungs-Mails | offen | offen |
 | PostHog (EU Cloud) | Nutzungszahlen, cookieless (siehe unten) | Daten in Frankfurt (Deutschland); Anbieter ist eine US-Firma | offen: selbst unterschreiben unter app.posthog.com/legal → „+ New“ → „Data Processing Agreement“ |
 | UptimeRobot | Ausfall-Alarm: ruft die Live-Adresse alle 5 Minuten auf, mailt Lena bei Ausfall. Es fließen nur die öffentliche Adresse und Lenas Alarm-Mail-Adresse, keine Daten von Nutzerinnen | Anbieter UptimeRobot s. r. o., Bratislava (Slowakei, EU). Wo die Daten liegen, nennt der Anbieter nicht eindeutig | DPA ist laut Anbieter automatisch Teil der Nutzungsbedingungen (Abschnitt 2.2 des DPA, Stand 12/2026); eine gegengezeichnete Kopie nur auf Anfrage. Konto angelegt am 09.12.2026 (kostenloser Tarif), Testalarm erfolgreich |
