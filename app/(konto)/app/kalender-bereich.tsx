@@ -3,6 +3,7 @@
 import { useQuery } from "convex/react";
 import { useState } from "react";
 import { api } from "@/convex/_generated/api";
+import { langesDatum as datumVonMs } from "@/app/_components/zeit-anzeige";
 
 const ZEITZONE = "Europe/Berlin";
 
@@ -72,6 +73,15 @@ export function KalenderBereich() {
                 {uhrzeit(t.startsAt)} bis {uhrzeit(t.endsAt)} Uhr · {t.leistung}
                 {t.status === "abgesagt" ? " (abgesagt)" : ""}
               </p>
+              {t.verschobenAm !== undefined && t.status !== "abgesagt" ? (
+                <p className="font-semibold">
+                  <span className="rounded-md border border-ink px-2 py-0.5 text-sm">verschoben</span>{" "}
+                  <span className="text-base font-normal">
+                    Die Kundin hat den Termin am {datumVonMs(t.verschobenAm)}, {uhrzeit(t.verschobenAm)} Uhr selbst
+                    verschoben.
+                  </span>
+                </p>
+              ) : null}
               <p>{t.customerName}</p>
               <p className="break-all">{t.customerContact}</p>
             </li>

@@ -18,6 +18,8 @@ export const tag = query({
       customerName: v.string(),
       customerContact: v.string(),
       status: v.union(v.literal("neu"), v.literal("bestaetigt"), v.literal("abgesagt")),
+      // Gesetzt, wenn die Kundin den Termin selbst verschoben hat (Zeitpunkt der Verschiebung).
+      verschobenAm: v.optional(v.number()),
     }),
   ),
   handler: async (ctx, args) => {
@@ -52,6 +54,7 @@ export const tag = query({
         customerName: b.customerName,
         customerContact: b.customerContact,
         status: b.status,
+        verschobenAm: b.verschobenAm,
       });
     }
     return aus;
