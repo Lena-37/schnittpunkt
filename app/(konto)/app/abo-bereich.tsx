@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { api } from "@/convex/_generated/api";
 
 // Der Preis steht nur hier und bei Stripe (STRIPE_PRICE_ID). Beide müssen übereinstimmen.
-const PREIS_TEXT = "29 € im Monat";
+const PREIS_TEXT = "19 € im Monat";
 
 const FEHLERTEXTE: Record<string, string> = {
   NICHT_EINGERICHTET: "Die Testkasse ist noch nicht eingerichtet.",

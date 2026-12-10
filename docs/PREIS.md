@@ -28,7 +28,7 @@ Stand: 10.12.2026 · Entwurf. **Alle Zahlen sind Annahmen**, nicht mit echten Sa
 - **Nachteil:** Die Rechnung ist etwas schwerer zu erklären. Und in Version 1 gibt es nur eine Person pro Salon (F9 „Mehrere Mitarbeitende“ ist „später“), deshalb wäre Modell B anfangs wie ein Festpreis von 9 Euro.
 
 ## Entscheidung (Lena, 10.12.2026)
-**Modell A gewählt: 19 Euro im Monat pro Salon.** Noch nicht mit echten Salons geprüft.
+**Modell A gewählt: 19 Euro im Monat pro Salon.** Noch nicht mit echten Salons geprüft. Am 10.12.2026 bestätigt (Lena), auch für die Stripe-Testkasse in der Sandbox.
 
 ## Empfehlung
 **Modell A, 19 Euro im Monat**, solange es keine mehreren Mitarbeitenden gibt. Wenn F9 gebaut ist, kann man auf Modell B umsteigen oder A um einen Aufpreis ergänzen.
