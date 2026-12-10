@@ -36,7 +36,7 @@ Stand: 10.12.2026 · Aus den Funden in SICHERHEIT.md und RECHT.md.
 - [ ] **Preis testen:** 19 Euro im Monat (PREIS.md) mit zwei bis drei echten Salons besprechen.
 
 ## F1 Salon anlegen (lokal fertig)
-- [ ] **Oberfläche mit echter Anmeldung testen:** `/app` mit dem Formular, Salon anlegen, abmelden, wieder anmelden, Salon ist noch da.
+- [x] **Oberfläche mit echter Anmeldung getestet (10.12.2026):** Formular auf `/app`, Salon angelegt, abgemeldet (`/app` leitet um), mit zweitem Link wieder angemeldet, Salon ist noch da. Test-Salon gelöscht.
 - [ ] **Mitarbeitende (F9)** später mit `requireSalonMember` in `convex/lib/auth.ts` (nutzt die Benutzer-ID, nicht die Sitzung).
 - [ ] **Jede neue Convex-Funktion** den Sicherheits-Check wiederholen lassen (Skill `convex-authz`, danach Tests mit zwei Testpersonen wie in SICHERHEIT.md beschrieben).
 
