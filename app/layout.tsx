@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { siteUrl } from "@/lib/site";
+import { Fuss } from "./_components/fuss";
 
 // Schriften selbst gehostet (keine Anfrage an Google), siehe docs/DESIGN.md
 const sora = localFont({
@@ -34,7 +35,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="de" className={`${sora.variable} ${inter.variable} antialiased`}>
-      <body className="flex min-h-svh flex-col">{children}</body>
+      <body className="flex min-h-svh flex-col">
+        <div className="flex-1">{children}</div>
+        {/* Fußzeile mit Impressum und Datenschutz auf jeder Seite, auch nach einem späteren Login */}
+        <Fuss />
+      </body>
     </html>
   );
 }
