@@ -1,24 +1,14 @@
 "use client";
 
 import { useQuery } from "convex/react";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
 import { api } from "@/convex/_generated/api";
+import type { Id } from "@/convex/_generated/dataModel";
 import { OeffentlichConvex } from "../../_components/oeffentlich-convex";
+import { dauerText, euro, heute, langesDatum, plusTage, uhrzeit } from "../../_components/zeit-anzeige";
 
-const ZEITZONE = "Europe/Berlin";
-
-function uhrzeit(ms: number) {
-  return new Date(ms).toLocaleTimeString("de-DE", { timeZone: ZEITZONE, hour: "2-digit", minute: "2-digit" });
-}
-
-function langesDatum(ms: number) {
-  return new Date(ms).toLocaleDateString("de-DE", {
-    timeZone: ZEITZONE,
-    weekday: "long",
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
-}
+const feld = "min-h-12 w-full rounded-xl border border-ink/30 bg-white px-4 text-base";
 
 export function MeinTermin({ schluessel }: { schluessel: string }) {
   return (
@@ -59,20 +49,140 @@ function Inhalt({ schluessel }: { schluessel: string }) {
         <p className="mt-2">Gebucht auf den Namen {termin.name}</p>
       </div>
       {termin.verschiebbar ? (
-        <>
-          <p className="mt-4 max-w-[62ch]">
-            Du kannst diesen Termin bis {langesDatum(termin.verschiebbarBis)}, {uhrzeit(termin.verschiebbarBis)} Uhr
-            selbst verschieben.
-          </p>
-          <p className="mt-2 max-w-[62ch] text-base">
-            Hinweis: Das Verschieben selbst wird gerade erst gebaut und geht hier noch nicht.
-          </p>
-        </>
+        <Verschieben schluessel={schluessel} termin={termin} />
       ) : (
         <p className="mt-4 max-w-[62ch] font-semibold" role="note">
           Bitte ruf im Salon an. Weniger als 24 Stunden vor dem Termin geht das Verschieben nicht mehr online.
         </p>
       )}
     </>
+  );
+}
+
+function Verschieben({
+  schluessel,
+  termin,
+}: {
+  schluessel: string;
+  termin: {
+    leistungId: Id<"services">;
+    verschiebbarBis: number;
+    leistungen: { _id: Id<"services">; name: string; durationMinutes: number; priceCents: number }[];
+  };
+}) {
+  const [serviceId, setServiceId] = useState<Id<"services"> | null>(
+    termin.leistungen.some((l) => l._id === termin.leistungId) ? termin.leistungId : null,
+  );
+  const [datum, setDatum] = useState("");
+  const [startsAt, setStartsAt] = useState<number | null>(null);
+
+  const von = heute();
+  const bis = plusTage(von, 60);
+  const zeiten = useQuery(
+    api.termin.freieZeiten,
+    serviceId !== null && datum !== "" ? { schluessel, serviceId, datum } : "skip",
+  );
+  // Eine gewählte Zeit, die inzwischen weg ist (jemand war schneller), gilt nicht mehr.
+  const zeitGueltig = startsAt !== null && zeiten?.includes(startsAt);
+  const neueLeistung = termin.leistungen.find((l) => l._id === serviceId);
+
+  return (
+    <form className="mt-8 space-y-8" onSubmit={(e) => e.preventDefault()}>
+      <h2 className="font-display text-2xl font-bold">Termin verschieben</h2>
+      <p className="max-w-[62ch]">
+        Du kannst diesen Termin bis {langesDatum(termin.verschiebbarBis)}, {uhrzeit(termin.verschiebbarBis)} Uhr
+        selbst verschieben.
+      </p>
+
+      <fieldset className="space-y-3">
+        <legend className="font-display text-xl font-bold">1. Welche Leistung?</legend>
+        {termin.leistungen.map((l) => (
+          <label
+            key={l._id}
+            className="flex min-h-14 cursor-pointer items-center gap-3 rounded-xl bg-white p-4 has-[:checked]:ring-2 has-[:checked]:ring-ink"
+          >
+            <input
+              type="radio"
+              name="leistung"
+              className="size-5"
+              checked={serviceId === l._id}
+              onChange={() => {
+                setServiceId(l._id);
+                setStartsAt(null);
+              }}
+            />
+            <span className="flex-1 font-semibold">
+              {l.name}
+              {l._id === termin.leistungId ? " (bisher)" : ""}
+            </span>
+            <span>
+              {dauerText(l.durationMinutes)} · {euro(l.priceCents)}
+            </span>
+          </label>
+        ))}
+      </fieldset>
+
+      {serviceId !== null ? (
+        <fieldset className="space-y-3">
+          <legend className="font-display text-xl font-bold">2. Welcher Tag?</legend>
+          <input
+            type="date"
+            className={feld}
+            aria-label="Tag"
+            min={von}
+            max={bis}
+            value={datum}
+            onChange={(e) => {
+              setDatum(e.target.value);
+              setStartsAt(null);
+            }}
+          />
+        </fieldset>
+      ) : null}
+
+      {serviceId !== null && datum !== "" ? (
+        <fieldset className="space-y-3">
+          <legend className="font-display text-xl font-bold">3. Welche Uhrzeit?</legend>
+          {zeiten === undefined ? (
+            <p role="status">Einen Moment …</p>
+          ) : zeiten.length === 0 ? (
+            <p>An diesem Tag ist nichts frei. Bitte wähle einen anderen Tag.</p>
+          ) : (
+            <div className="flex flex-wrap gap-3">
+              {zeiten.map((z) => (
+                <button
+                  key={z}
+                  type="button"
+                  aria-pressed={startsAt === z}
+                  onClick={() => setStartsAt(z)}
+                  className="min-h-12 min-w-20 rounded-xl border border-ink/30 bg-white px-4 text-base font-semibold aria-pressed:bg-ink aria-pressed:text-white"
+                >
+                  {uhrzeit(z)}
+                </button>
+              ))}
+            </div>
+          )}
+        </fieldset>
+      ) : null}
+
+      {zeitGueltig && neueLeistung ? (
+        <div className="space-y-3">
+          <h3 className="font-display text-xl font-bold">Dein neuer Termin</h3>
+          <div className="rounded-xl bg-white p-4" role="status">
+            <p className="font-semibold">{neueLeistung.name}</p>
+            <p>{langesDatum(startsAt)}</p>
+            <p>
+              {uhrzeit(startsAt)} bis {uhrzeit(startsAt + neueLeistung.durationMinutes * 60 * 1000)} Uhr
+            </p>
+          </div>
+          <Button type="submit" disabled>
+            Neuen Termin bestätigen
+          </Button>
+          <p className="max-w-[62ch] text-base">
+            Hinweis: Das Speichern wird gerade erst gebaut. Dein Termin bleibt bis dahin, wie er ist.
+          </p>
+        </div>
+      ) : null}
+    </form>
   );
 }

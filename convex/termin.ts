@@ -1,15 +1,38 @@
 // F8: Die Kundin öffnet ihren Termin über den persönlichen Link. OHNE Anmeldung erreichbar.
 // Regeln (docs/05-features/F8-termin-verschieben.md):
 // - Zugriff nur über den geheimen Schlüssel (64 Zeichen, aus Zufallsbytes), nie über eine Buchungs-ID.
-// - Die Antwort enthält nur das, was die Kundin selbst wissen darf: ihren Termin und den Salonnamen.
-//   Keine IDs, keinen Kontakt, keine anderen Buchungen, keine freien Zeiten.
-// - "Nicht gefunden", "abgesagt" und "schon vorbei" geben dieselbe Antwort (null), damit man nichts
-//   über fremde Links herausfinden kann.
+// - Die Antwort enthält nur das, was die Kundin selbst wissen darf: ihren Termin, den Salonnamen und die
+//   öffentlichen Leistungen des Salons. Keinen Kontakt, keine anderen Buchungen, keine Kundendaten.
+// - "Nicht gefunden", "abgesagt" und "schon vorbei" geben dieselbe Antwort (null bzw. leere Liste),
+//   damit man nichts über fremde Links herausfinden kann.
+// - Ob verschoben werden darf (24-Stunden-Frist), entscheidet immer das Backend.
 import { v } from "convex/values";
 import { query } from "./_generated/server";
-import { kannVerschieben, VERSCHIEBEN_FRIST_MS } from "./lib/termine";
+import type { QueryCtx } from "./_generated/server";
+import {
+  freieStarts,
+  kannVerschieben,
+  leistungDesSalons,
+  VERSCHIEBEN_FRIST_MS,
+} from "./lib/termine";
 
 const SCHLUESSEL = /^[0-9a-f]{64}$/;
+
+// Die aktive (nicht abgesagte, nicht vorbeigegangene) Buchung zu diesem Schlüssel, sonst null.
+async function buchungZuSchluessel(ctx: QueryCtx, schluessel: string, jetzt: number) {
+  // Falsch geformte Schlüssel gar nicht erst in der Datenbank suchen.
+  if (!SCHLUESSEL.test(schluessel)) {
+    return null;
+  }
+  const buchung = await ctx.db
+    .query("bookings")
+    .withIndex("by_cancel_token", (q) => q.eq("cancelToken", schluessel))
+    .first();
+  if (buchung === null || buchung.status === "abgesagt" || buchung.endsAt < jetzt) {
+    return null;
+  }
+  return buchung;
+}
 
 export const ansehen = query({
   args: { schluessel: v.string() },
@@ -19,25 +42,28 @@ export const ansehen = query({
       salon: v.string(),
       adresse: v.string(),
       leistung: v.string(),
+      leistungId: v.id("services"),
       name: v.string(),
       startsAt: v.number(),
       endsAt: v.number(),
       // Ob die Kundin noch selbst verschieben darf, entscheidet das Backend (24-Stunden-Frist).
       verschiebbar: v.boolean(),
       verschiebbarBis: v.number(),
+      // Die Leistungen, auf die sie umbuchen könnte (nur eingeschaltete, nur dieses Salons).
+      leistungen: v.array(
+        v.object({
+          _id: v.id("services"),
+          name: v.string(),
+          durationMinutes: v.number(),
+          priceCents: v.number(),
+        }),
+      ),
     }),
   ),
   handler: async (ctx, args) => {
-    // Falsch geformte Schlüssel gar nicht erst in der Datenbank suchen.
-    if (!SCHLUESSEL.test(args.schluessel)) {
-      return null;
-    }
-    const buchung = await ctx.db
-      .query("bookings")
-      .withIndex("by_cancel_token", (q) => q.eq("cancelToken", args.schluessel))
-      .first();
     const jetzt = Date.now();
-    if (buchung === null || buchung.status === "abgesagt" || buchung.endsAt < jetzt) {
+    const buchung = await buchungZuSchluessel(ctx, args.schluessel, jetzt);
+    if (buchung === null) {
       return null;
     }
     const salon = await ctx.db.get(buchung.salonId);
@@ -45,15 +71,52 @@ export const ansehen = query({
     if (salon === null || leistung === null) {
       return null;
     }
+    const verschiebbar = kannVerschieben(buchung.startsAt, jetzt);
+    let leistungen: { _id: typeof leistung._id; name: string; durationMinutes: number; priceCents: number }[] = [];
+    if (verschiebbar) {
+      const alle = await ctx.db
+        .query("services")
+        .withIndex("by_salon", (q) => q.eq("salonId", salon._id))
+        .take(60);
+      leistungen = alle
+        .filter((l) => l.active)
+        .map((l) => ({ _id: l._id, name: l.name, durationMinutes: l.durationMinutes, priceCents: l.priceCents }));
+    }
     return {
       salon: salon.name,
       adresse: salon.address,
       leistung: leistung.name,
+      leistungId: leistung._id,
       name: buchung.customerName,
       startsAt: buchung.startsAt,
       endsAt: buchung.endsAt,
-      verschiebbar: kannVerschieben(buchung.startsAt, jetzt),
+      verschiebbar,
       verschiebbarBis: buchung.startsAt - VERSCHIEBEN_FRIST_MS,
+      leistungen,
     };
+  },
+});
+
+// Freie Startzeiten (UTC-ms) für das Verschieben dieses Termins: für eine Leistung dieses Salons an einem Tag.
+// Der eigene Termin zählt dabei nicht als belegt. Nach Ablauf der Frist, bei falschem Schlüssel, fremder oder
+// ausgeschalteter Leistung und ungültigem Datum: leere Liste.
+export const freieZeiten = query({
+  args: { schluessel: v.string(), serviceId: v.string(), datum: v.string() },
+  returns: v.array(v.number()),
+  handler: async (ctx, args) => {
+    const jetzt = Date.now();
+    const buchung = await buchungZuSchluessel(ctx, args.schluessel, jetzt);
+    if (buchung === null || !kannVerschieben(buchung.startsAt, jetzt)) {
+      return [];
+    }
+    const salon = await ctx.db.get(buchung.salonId);
+    if (salon === null) {
+      return [];
+    }
+    const leistung = await leistungDesSalons(ctx, salon._id, args.serviceId);
+    if (leistung === null) {
+      return [];
+    }
+    return await freieStarts(ctx, salon, leistung, args.datum, jetzt, buchung._id);
   },
 });

@@ -1,5 +1,5 @@
 // Freie Zeiten berechnen. Wird vom Anzeigen UND vom Buchen benutzt, damit beide dieselbe Regel anwenden.
-import type { Doc } from "../_generated/dataModel";
+import type { Doc, Id } from "../_generated/dataModel";
 import type { MutationCtx, QueryCtx } from "../_generated/server";
 import { berlinZuUtc, heuteBerlin, istEchtesDatum, plusTage, wochentag } from "./zeit";
 
@@ -24,14 +24,25 @@ export function datumErlaubt(datum: string, jetztMs: number) {
   return datum >= heute && datum <= plusTage(heute, MAX_TAGE_VORAUS);
 }
 
+// Eine aktive Leistung dieses Salons, sonst null (auch wenn die Kennung zu einem anderen Salon gehört,
+// ungültig oder ausgeschaltet ist).
+export async function leistungDesSalons(ctx: Ctx, salonId: string, serviceId: string) {
+  const id = ctx.db.normalizeId("services", serviceId);
+  if (id === null) return null;
+  const l = await ctx.db.get(id);
+  return l !== null && l.salonId === salonId && l.active ? l : null;
+}
+
 // Alle möglichen Startzeiten (UTC-ms) dieses Tages, die zeitlich passen (Öffnungszeit, Dauer, Vorlauf)
-// und mit keiner bestehenden Buchung überlappen.
+// und mit keiner bestehenden Buchung überlappen. Beim Verschieben zählt der eigene Termin nicht als belegt
+// (`ignoriere`), sonst ließe er sich nicht um 15 Minuten schieben.
 export async function freieStarts(
   ctx: Ctx,
   salon: Doc<"salons">,
   leistung: Doc<"services">,
   datum: string,
   jetztMs: number,
+  ignoriere?: Id<"bookings">,
 ): Promise<number[]> {
   if (!datumErlaubt(datum, jetztMs)) return [];
 
@@ -62,7 +73,7 @@ export async function freieStarts(
       )
       .take(200);
     belegt = buchungen
-      .filter((b) => b.status !== "abgesagt")
+      .filter((b) => b.status !== "abgesagt" && b._id !== ignoriere)
       .map((b) => ({ von: b.startsAt, bis: b.endsAt }));
   }
 

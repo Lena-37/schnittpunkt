@@ -7,7 +7,7 @@
 import { ConvexError, v } from "convex/values";
 import { mutation, query } from "./_generated/server";
 import type { MutationCtx, QueryCtx } from "./_generated/server";
-import { datumErlaubt, freieStarts, MAX_TAGE_VORAUS } from "./lib/termine";
+import { datumErlaubt, freieStarts, leistungDesSalons, MAX_TAGE_VORAUS } from "./lib/termine";
 
 const MAX_AKTIVE_TERMINE_PRO_KONTAKT = 3;
 
@@ -16,14 +16,6 @@ async function salonPerKuerzel(ctx: QueryCtx | MutationCtx, kuerzel: string) {
     .query("salons")
     .withIndex("by_slug", (q) => q.eq("slug", kuerzel.trim().toLowerCase()))
     .first();
-}
-
-// Eine aktive Leistung dieses Salons, sonst null (auch wenn sie zu einem anderen Salon gehört).
-async function leistungDesSalons(ctx: QueryCtx | MutationCtx, salonId: string, serviceId: string) {
-  const id = ctx.db.normalizeId("services", serviceId);
-  if (id === null) return null;
-  const l = await ctx.db.get(id);
-  return l !== null && l.salonId === salonId && l.active ? l : null;
 }
 
 // Salon-Seite: Name, Adresse und die buchbaren Leistungen. Unbekanntes Kürzel: null.
