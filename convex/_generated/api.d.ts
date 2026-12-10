@@ -12,6 +12,7 @@ import type * as abo from "../abo.js";
 import type * as auth from "../auth.js";
 import type * as buchen from "../buchen.js";
 import type * as http from "../http.js";
+import type * as kalender from "../kalender.js";
 import type * as lib_auth from "../lib/auth.js";
 import type * as lib_termine from "../lib/termine.js";
 import type * as lib_zeit from "../lib/zeit.js";
@@ -31,6 +32,7 @@ declare const fullApi: ApiFromModules<{
   auth: typeof auth;
   buchen: typeof buchen;
   http: typeof http;
+  kalender: typeof kalender;
   "lib/auth": typeof lib_auth;
   "lib/termine": typeof lib_termine;
   "lib/zeit": typeof lib_zeit;

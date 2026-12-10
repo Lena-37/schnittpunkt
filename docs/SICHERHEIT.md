@@ -82,3 +82,12 @@ Die Seite `/<kürzel>` und die Funktionen in `convex/buchen.ts` sind öffentlich
 - Persönlicher Schlüssel: 64 Zeichen aus 32 Zufallsbytes, bei jeder Buchung verschieden.
 - Im Browser (Laptop und Handy): Leistung, Tag, Uhrzeit, Angaben, Bestätigung. Danach fehlen die belegten Zeiten, am Handy kein seitliches Scrollen, ein erfundenes Kürzel zeigt „Salon nicht gefunden“. Die Test-Buchung ist wieder gelöscht.
 - **Bekannte Lücken:** Es gibt keine Begrenzung pro Gerät oder Adresse, jemand kann mit wechselnden Kontakten viele Termine blockieren (die Inhaberin kann das erst mit dem Kalender sehen und entfernen). Zeitzonen: gerechnet wird in Berlin, die Sommerzeit-Umstellung ist im Test nicht ausdrücklich geprüft. Die Seite hinter dem persönlichen Link gibt es noch nicht.
+
+## Test zu F6 Kalender (10.12.2026, Dev-Projekt, ohne Mail)
+`convex/kalender.ts` zeigt Namen und Kontakte der Kundinnen, deshalb nur für die Besitzerin des Salons (Salon aus der Anmeldung, kein Argument). Zwei Testpersonen mit echten Sitzungen, 13 Fälle, alle bestanden:
+- Abgemeldet: leere Liste. Nach dem Abmelden liefert der alte Schlüssel nichts.
+- Person A sieht an einem Tag genau ihre Buchungen, nach Uhrzeit sortiert, auch die abgesagte (mit Status). Person B sieht am selben Tag nur ihre eigene und am Folgetag nichts von A.
+- Tagesgrenze in Berliner Zeit: Eine Buchung um 23:30 gehört zum Tag, eine um 00:30 zum Folgetag, eine um 23:00 zum Vortag.
+- Ungültiges Datum (30. Februar, Text): leere Liste. Die Antwort enthält weder Salon-, Mitarbeiter- noch Leistungs-ID noch den persönlichen Schlüssel der Kundin.
+- Im Browser: Eine Kundin bucht auf `/test-salon-kasse`, die Inhaberin sieht die Buchung auf `/app` am richtigen Tag mit Uhrzeit, Leistung, Name und Kontakt. Die Test-Buchung ist wieder gelöscht.
+- Nicht getestet: Handy-Ansicht des Kalenders, mehr als 200 Buchungen an einem Tag (wird abgeschnitten), Absagen oder Löschen durch die Inhaberin (gibt es noch nicht).

@@ -1,0 +1,59 @@
+// F6: Tageskalender der Inhaberin. Rechte: docs/RECHTE.md.
+// - Der Salon kommt immer aus der Anmeldung (Besitzerin), nie aus einem Argument.
+// - Abgemeldet, ohne Salon oder mit ungültigem Datum: leere Liste.
+// - Enthält Namen und Kontakte der Kundinnen, deshalb NUR für die Besitzerin des Salons.
+import { v } from "convex/values";
+import { getAuthUserId } from "@convex-dev/auth/server";
+import { query } from "./_generated/server";
+import { berlinZuUtc, istEchtesDatum, plusTage } from "./lib/zeit";
+
+export const tag = query({
+  args: { datum: v.string() },
+  returns: v.array(
+    v.object({
+      _id: v.id("bookings"),
+      startsAt: v.number(),
+      endsAt: v.number(),
+      leistung: v.string(),
+      customerName: v.string(),
+      customerContact: v.string(),
+      status: v.union(v.literal("neu"), v.literal("bestaetigt"), v.literal("abgesagt")),
+    }),
+  ),
+  handler: async (ctx, args) => {
+    const userId = await getAuthUserId(ctx);
+    if (userId === null || !istEchtesDatum(args.datum)) {
+      return [];
+    }
+    const salon = await ctx.db
+      .query("salons")
+      .withIndex("by_owner", (q) => q.eq("ownerId", userId))
+      .first();
+    if (salon === null) {
+      return [];
+    }
+    const buchungen = await ctx.db
+      .query("bookings")
+      .withIndex("by_salon_and_start", (q) =>
+        q
+          .eq("salonId", salon._id)
+          .gte("startsAt", berlinZuUtc(args.datum, 0))
+          .lt("startsAt", berlinZuUtc(plusTage(args.datum, 1), 0)),
+      )
+      .take(200);
+    const aus = [];
+    for (const b of buchungen) {
+      const leistung = await ctx.db.get(b.serviceId);
+      aus.push({
+        _id: b._id,
+        startsAt: b.startsAt,
+        endsAt: b.endsAt,
+        leistung: leistung?.name ?? "Leistung",
+        customerName: b.customerName,
+        customerContact: b.customerContact,
+        status: b.status,
+      });
+    }
+    return aus;
+  },
+});

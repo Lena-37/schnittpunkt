@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { api } from "@/convex/_generated/api";
 import { AboBereich } from "./abo-bereich";
+import { KalenderBereich } from "./kalender-bereich";
 import { LeistungenBereich } from "./leistungen-bereich";
 import { ZeitenBereich } from "./zeiten-bereich";
 
@@ -54,8 +55,10 @@ export function SalonBereich() {
         <h2>{salon.name}</h2>
         <p>{salon.address}</p>
         <p>
-          Dein Buchungslink wird <strong>/{salon.slug}</strong> heißen. Die Buchungsseite für
-          Kundinnen kommt als Nächstes, der Link funktioniert noch nicht.
+          Dein Buchungslink:{" "}
+          <a href={`/${salon.slug}`} className="font-semibold underline underline-offset-4">
+            /{salon.slug}
+          </a>
         </p>
         <AboBereich
           abo={salon.abo}
@@ -64,6 +67,10 @@ export function SalonBereich() {
             typeof window !== "undefined" && new URLSearchParams(window.location.search).has("bezahlt")
           }
         />
+        <section className="space-y-4" aria-labelledby="kalender-titel">
+          <h2 id="kalender-titel">Kalender</h2>
+          <KalenderBereich />
+        </section>
         <LeistungenBereich />
         <section className="space-y-4" aria-labelledby="zeiten-titel">
           <h2 id="zeiten-titel">Öffnungszeiten</h2>
