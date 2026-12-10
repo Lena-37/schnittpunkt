@@ -51,3 +51,13 @@ Selbst signierte Ereignisse gegen den Webhook, 16 Fälle, alle bestanden:
 - Checkout: abgemeldet scheitert, angemeldet liefert Stripe die Adresse der Kasse.
 - Der Test hat das echte Webhook-Geheimnis gesichert und wiederhergestellt, nur „TESTLAUF“-Daten angelegt und gelöscht. Typ-Check, Build und Datenschutz-Wächter sind grün.
 - **Nicht getestet:** die Live-URL (Production), der Handy-Test durch Lena, Rückerstattungen, Umsatzsteuer.
+
+## Test zu F2 Leistungen (10.12.2026, Dev-Projekt, ohne Mail)
+Zwei Testpersonen mit echten Sitzungen, 20 Fälle, alle bestanden:
+- Abgemeldet: Liste leer, Anlegen und Ausschalten scheitern.
+- Person A legt an und sieht ihre Leistung (ohne Salon- oder Besitzerkennung in der Antwort). Person B sieht sie nicht und kann sie nicht ausschalten (Meldung „Kein Zugriff“, dieselbe wie bei einer nicht mehr vorhandenen Leistung).
+- Ungültige Eingaben werden im Backend abgelehnt: Name zu kurz, Dauer 7 oder 600 Minuten, negativer Preis, Bruchteil-Cent, doppelter Name, mehr als 50 Leistungen.
+- Nach dem Abmelden liefert der alte Schlüssel nichts und kann nichts anlegen.
+- Skill-Scan: Identität aus Argument 0 Treffer. Die einzige Funktion mit ID-Argument (`services:setActive`) prüft den Besitz über den Salon der Leistung.
+- Im Browser geprüft: Leistung anlegen mit „40,50“, Fehlerhinweis bei 7 Minuten, Ein- und Ausschalten.
+- Nicht getestet: Bearbeiten und Löschen einer Leistung (gibt es noch nicht), Live-URL.

@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { api } from "@/convex/_generated/api";
 import { AboBereich } from "./abo-bereich";
+import { LeistungenBereich } from "./leistungen-bereich";
 
 const FEHLERTEXTE: Record<string, string> = {
   NAME_UNGUELTIG: "Der Name braucht 2 bis 80 Zeichen.",
@@ -62,6 +63,7 @@ export function SalonBereich() {
             typeof window !== "undefined" && new URLSearchParams(window.location.search).has("bezahlt")
           }
         />
+        <LeistungenBereich />
       </div>
     );
   }

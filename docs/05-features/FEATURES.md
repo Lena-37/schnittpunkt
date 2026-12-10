@@ -5,7 +5,7 @@ Stand: 10.12.2026 · **F1 ist lokal gebaut, alles andere noch nicht.** Die Spalt
 | Nr. | Feature | Wichtig? | Status |
 |---|---|---|---|
 | F1 | Konto und Salon anlegen | Kern | lokal fertig, nicht live (Anmeldung per E-Mail-Link und Salon anlegen laufen, 11 Tests plus 15 Sicherheitstests bestanden) |
-| F2 | Leistungen eintragen | Kern | geplant |
+| F2 | Leistungen eintragen | Kern | lokal fertig, nicht live (Liste, Hinzufügen, Ein-/Ausschalten, 20 Sicherheitstests bestanden) |
 | F3 | Öffnungszeiten festlegen | Kern | geplant |
 | F4 | Öffentlicher Buchungslink | Kern | geplant |
 | F5 | Kundin bucht freie Zeit | Kern | geplant |

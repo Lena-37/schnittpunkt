@@ -34,7 +34,7 @@ Auslöser: Feedback aus der Demo: „Verschieben soll ohne Anruf gehen.“
 
 ## Schritte (jeder im Browser prüfbar)
 Voraussetzung: Es gibt noch keine Buchungen. Deshalb zuerst der kleinste Unterbau.
-- **0a Leistungen (F2):** Inhaberin trägt Leistungen ein, sieht sie als Liste.
+- **0a Leistungen (F2): ERLEDIGT lokal (10.12.2026).** Inhaberin trägt Leistungen ein, sieht sie als Liste, schaltet sie ein und aus.
 - **0b Öffnungszeiten (F3):** Inhaberin trägt Wochentage und Zeiten ein.
 - **0c Buchungsseite und Buchen (F4, F5):** unter `/<kürzel>` wählt eine Kundin Leistung und freie Zeit, trägt Name und Kontakt ein und bucht. Danach sieht sie eine Bestätigung mit ihrem persönlichen Link.
 - **0d Kalender (F6):** Inhaberin sieht die Buchung in ihrem Tageskalender.
