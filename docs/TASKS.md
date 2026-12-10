@@ -35,6 +35,11 @@ Stand: 10.12.2026 · Aus den Funden in SICHERHEIT.md und RECHT.md.
 ## Produkt
 - [ ] **Preis testen:** 19 Euro im Monat (PREIS.md) mit zwei bis drei echten Salons besprechen.
 
+## F1 Salon anlegen (lokal fertig)
+- [ ] **Oberfläche mit echter Anmeldung testen:** `/app` mit dem Formular, Salon anlegen, abmelden, wieder anmelden, Salon ist noch da.
+- [ ] **Mitarbeitende (F9)** später mit `requireSalonMember` in `convex/lib/auth.ts` (nutzt die Benutzer-ID, nicht die Sitzung).
+- [ ] **Jede neue Convex-Funktion** den Sicherheits-Check wiederholen lassen (Skill `convex-authz`, danach Tests mit zwei Testpersonen wie in SICHERHEIT.md beschrieben).
+
 ## Vor dem Live-Gang der Anmeldung (Stand 10.12.2026)
 - [ ] **Nicht pushen, bevor das erledigt ist:** `/anmelden` und `/app` brauchen bei Vercel die Einstellung `NEXT_PUBLIC_CONVEX_URL`. Ohne sie bricht die Anmeldeseite auf der Live-Seite ab.
 - [ ] **Datenschutzerklärung anpassen** (Konto-Seiten: Cookie und Browser-Speicher, Convex in Irland, Resend in den USA, E-Mail-Adresse der Nutzerinnen). Text und Messwerte: `docs/RECHT.md`, Abschnitt „Messung der Anmeldung“.

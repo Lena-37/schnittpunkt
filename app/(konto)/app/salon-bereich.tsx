@@ -1,0 +1,137 @@
+"use client";
+
+import { useMutation, useQuery } from "convex/react";
+import { ConvexError } from "convex/values";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { api } from "@/convex/_generated/api";
+
+const FEHLERTEXTE: Record<string, string> = {
+  NAME_UNGUELTIG: "Der Name braucht 2 bis 80 Zeichen.",
+  ADRESSE_UNGUELTIG: "Die Adresse braucht 5 bis 200 Zeichen.",
+  KUERZEL_UNGUELTIG:
+    "Das Kürzel darf 3 bis 30 Zeichen haben: Kleinbuchstaben, Ziffern und Bindestriche, nicht am Anfang oder Ende.",
+  KUERZEL_RESERVIERT: "Dieses Kürzel ist schon vergeben. Nimm ein anderes.",
+  KUERZEL_BELEGT: "Dieses Kürzel ist schon vergeben. Nimm ein anderes.",
+  SCHON_VORHANDEN: "Du hast schon einen Salon.",
+};
+
+// Aus dem Namen einen Vorschlag für das Kürzel machen (ohne Umlaute und Sonderzeichen).
+function kuerzelAusName(name: string) {
+  return name
+    .toLowerCase()
+    .replaceAll("ä", "ae")
+    .replaceAll("ö", "oe")
+    .replaceAll("ü", "ue")
+    .replaceAll("ß", "ss")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 30);
+}
+
+const feld = "min-h-12 w-full rounded-xl border border-ink/30 bg-white px-4 text-base";
+
+export function SalonBereich() {
+  const salon = useQuery(api.salons.mine);
+  const anlegen = useMutation(api.salons.create);
+  const [name, setName] = useState("");
+  const [address, setAddress] = useState("");
+  const [slug, setSlug] = useState("");
+  const [slugVonHand, setSlugVonHand] = useState(false);
+  const [fehler, setFehler] = useState<string | null>(null);
+  const [sendet, setSendet] = useState(false);
+
+  if (salon === undefined) {
+    return <p role="status">Einen Moment …</p>;
+  }
+
+  if (salon !== null) {
+    return (
+      <div className="space-y-4">
+        <h2>{salon.name}</h2>
+        <p>{salon.address}</p>
+        <p>
+          Dein Buchungslink wird <strong>/{salon.slug}</strong> heißen. Die Buchungsseite für
+          Kundinnen kommt als Nächstes, der Link funktioniert noch nicht.
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <form
+      className="space-y-4"
+      onSubmit={async (e) => {
+        e.preventDefault();
+        setFehler(null);
+        setSendet(true);
+        try {
+          await anlegen({ name, address, slug });
+        } catch (err) {
+          const code =
+            err instanceof ConvexError && typeof err.data?.code === "string" ? err.data.code : "";
+          setFehler(FEHLERTEXTE[code] ?? "Das hat nicht geklappt. Bitte versuch es nochmal.");
+        } finally {
+          setSendet(false);
+        }
+      }}
+    >
+      <h2>Salon anlegen</h2>
+      <div className="space-y-2">
+        <label htmlFor="salon-name" className="block font-semibold">
+          Name des Salons
+        </label>
+        <input
+          id="salon-name"
+          className={feld}
+          value={name}
+          onChange={(e) => {
+            setName(e.target.value);
+            if (!slugVonHand) setSlug(kuerzelAusName(e.target.value));
+          }}
+          required
+          disabled={sendet}
+        />
+      </div>
+      <div className="space-y-2">
+        <label htmlFor="salon-adresse" className="block font-semibold">
+          Adresse
+        </label>
+        <input
+          id="salon-adresse"
+          className={feld}
+          value={address}
+          onChange={(e) => setAddress(e.target.value)}
+          autoComplete="street-address"
+          required
+          disabled={sendet}
+        />
+      </div>
+      <div className="space-y-2">
+        <label htmlFor="salon-kuerzel" className="block font-semibold">
+          Kürzel für deinen Buchungslink
+        </label>
+        <input
+          id="salon-kuerzel"
+          className={feld}
+          value={slug}
+          onChange={(e) => {
+            setSlug(e.target.value.toLowerCase());
+            setSlugVonHand(true);
+          }}
+          required
+          disabled={sendet}
+        />
+        <p className="text-muted">Zum Beispiel „haarwerk-anna“. Nur Kleinbuchstaben, Ziffern und Bindestriche.</p>
+      </div>
+      {fehler ? (
+        <p role="alert" className="font-semibold">
+          {fehler}
+        </p>
+      ) : null}
+      <Button type="submit" disabled={sendet}>
+        {sendet ? "Wird angelegt …" : "Salon anlegen"}
+      </Button>
+    </form>
+  );
+}

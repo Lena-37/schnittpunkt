@@ -1,10 +1,10 @@
 # FEATURES · Salon-Buchung
 
-Stand: 09.12.2026 · **Noch nichts gebaut.** Die Spalte „Status“ ändern wir, sobald ein Feature wirklich läuft. Auf der Landingpage steht nur, was hier auf „fertig“ steht.
+Stand: 10.12.2026 · **F1 ist lokal gebaut, alles andere noch nicht.** Die Spalte „Status“ ändern wir, sobald ein Feature wirklich läuft. Auf der Landingpage steht nur, was hier auf „fertig“ steht.
 
 | Nr. | Feature | Wichtig? | Status |
 |---|---|---|---|
-| F1 | Konto und Salon anlegen | Kern | geplant |
+| F1 | Konto und Salon anlegen | Kern | lokal fertig, nicht live (Anmeldung per E-Mail-Link und Salon anlegen laufen, 11 Tests plus 15 Sicherheitstests bestanden) |
 | F2 | Leistungen eintragen | Kern | geplant |
 | F3 | Öffnungszeiten festlegen | Kern | geplant |
 | F4 | Öffentlicher Buchungslink | Kern | geplant |

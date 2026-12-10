@@ -1,6 +1,6 @@
 // Datenmodell von Schnittpunkt, nach docs/SPEC.md. Wer was darf: docs/RECHTE.md.
-// Noch ohne Anmeldung: "ownerTokenIdentifier" und "tokenIdentifier" speichern später die
-// Kennung der angemeldeten Person (ctx.auth.getUserIdentity().tokenIdentifier), nie ein Argument.
+// "ownerId" und "userId" sind die Benutzer-ID der angemeldeten Person (getAuthUserId in
+// convex/lib/auth.ts), nie ein Argument und nie die Sitzungs-Kennung des Anmelde-Schlüssels.
 import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
 
@@ -14,20 +14,20 @@ export default defineSchema({
     name: v.string(),
     address: v.string(),
     slug: v.string(),
-    ownerTokenIdentifier: v.string(),
+    ownerId: v.id("users"),
   })
     .index("by_slug", ["slug"])
-    .index("by_owner", ["ownerTokenIdentifier"]),
+    .index("by_owner", ["ownerId"]),
 
   // Mitarbeitende eines Salons. Das Konto ist optional (Mitarbeitende ohne Login sind möglich).
   staff: defineTable({
     salonId: v.id("salons"),
     name: v.string(),
-    tokenIdentifier: v.optional(v.string()),
+    userId: v.optional(v.id("users")),
     active: v.boolean(),
   })
     .index("by_salon", ["salonId"])
-    .index("by_token", ["tokenIdentifier"]),
+    .index("by_user", ["userId"]),
 
   // Leistungen: Dauer in Minuten, Preis in Cent.
   services: defineTable({

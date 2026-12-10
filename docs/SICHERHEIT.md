@@ -14,8 +14,19 @@ Stand: 10.12.2026 · Schnittpunkt ist heute nur eine Landingpage mit Impressum u
 | 1 | Die Live-Seite schickte keine Sicherheits-Header (kein Schutz gegen Einbetten in fremde Seiten, kein `nosniff`, keine Referrer- und Berechtigungs-Regel) | **Behoben** am 10.12.2026 in `next.config.ts` (lokal getestet, noch nicht live) |
 | 2 | Keine Content-Security-Policy (CSP) | offen, siehe TASKS.md |
 | 3 | Vercel läuft im Hobby-Tarif: der Vercel-AVV gilt dort nicht, und Hobby ist nur für nicht kommerzielle Nutzung erlaubt | offen, siehe TASKS.md |
-| 4 | Convex-Sicherheits-Check (Prompt 21) | Convex ist seit 10.12.2026 angelegt (EU), Schema und Sicherheits-Hilfen (`convex/lib/auth.ts`) stehen, aber es gibt noch keine Funktionen. Der Check läuft, sobald die ersten Funktionen existieren |
+| 4 | Convex-Sicherheits-Check (Prompt 21) | **Gemacht am 10.12.2026** für die ersten Funktionen (`salons:create`, `salons:mine`): Suchmuster (a) Identität aus Argument, (b) Besitzprüfung, (c) sensible Daten in öffentlichen Antworten, (d) Eltern-ID beim Schreiben: 0 Treffer. Die Funktionen nehmen keine ID als Argument, die Besitzerin kommt immer aus der Anmeldung |
+| 6 | **Wichtigster Fund (Prompt 22):** Der Anmelde-Schlüssel von Convex Auth identifiziert eine **Sitzung**, nicht eine Person. Der Besitz-Vergleich über `identity.tokenIdentifier` hätte (1) den Salon nach jeder neuen Anmeldung „verloren“ und (2) einen abgemeldeten Schlüssel bis zum Ablauf akzeptiert | **Behoben** am 10.12.2026: Besitz wird über die Benutzer-ID verglichen (`getAuthUserId`, `convex/lib/auth.ts`), Schema umgestellt auf `ownerId` und `userId`. Nach dem Abmelden liefert der alte Schlüssel nichts mehr (getestet) |
 | 5 | Impressum und Datenschutz sind noch Entwürfe, nicht aus einem Generator | offen, siehe TASKS.md |
+
+## Test zu Fund 6 (10.12.2026, Dev-Projekt in Irland, ohne E-Mail)
+Zwei Testpersonen mit **echten Sitzungen** (Convex-Auth-Komponente), 15 Fälle, alle bestanden:
+- Abgemeldet: Salon anlegen scheitert („Nicht angemeldet“), „mein Salon“ liefert nichts.
+- Person A legt ihren Salon an und sieht ihn, ohne Besitzerkennung in der Antwort.
+- Person B sieht den Salon von A nicht, kann das Kürzel von A nicht nehmen und legt ihren eigenen an.
+- Ein zweiter Salon für A und reservierte oder ungültige Kürzel (`app`, `A!`) werden abgelehnt.
+- **A meldet sich ab (Sitzung beendet): Der alte Schlüssel von A liefert danach nichts mehr und kann nichts mehr anlegen.** B bleibt angemeldet und sieht weiter nur ihren Salon.
+- Nicht getestet: die Oberfläche (`/app` mit dem Formular) mit einer echten Anmeldung im Browser, und eine zweite Anmeldung derselben Person nach dem Abmelden.
+- Das Test-Skript liegt nur im Arbeitsordner, die Test-Funktionen wurden nach dem Test gelöscht und alle Testdaten entfernt.
 
 ## Test zu Fund 1 (10.12.2026, lokal)
 - Alle drei Seiten (`/`, `/impressum`, `/datenschutz`) antworten mit 200 und den vier neuen Headern.
