@@ -50,3 +50,28 @@ Pro Dienst: Zweck, Land, AVV. „offen“ heißt: noch zu prüfen und abzuschlie
 - Schriften werden selbst gehostet, nicht von Google geladen.
 - Buchungsdaten werden nach 12 Monaten gelöscht (Vorschlag, bitte bestätigen).
 - Jede Person kann ihre Daten einsehen und löschen lassen.
+
+## Die vier Listen auf einen Blick (Stand 10.12.2026, nur Fakten aus Code und Live-Seite, Unsicheres ist markiert)
+
+### 1. Dienste, die Daten bekommen
+| Dienst | Zweck | Land | AVV-Link |
+|---|---|---|---|
+| Vercel | Hosting (IP-Adresse, Zeit, Seite, Browser im Server-Protokoll) | USA (Vercel Inc.) | https://vercel.com/legal/dpa (gilt nur für Pro und Enterprise, Projekt läuft auf Hobby) |
+| UptimeRobot | Ausfall-Alarm, nur öffentliche Adresse und Lenas Mail | Slowakei (EU), Speicherort unklar | im Anbieter-DPA enthalten, Link nicht geprüft |
+| PostHog | Seitenaufrufe zählen, **aktuell aus** (kein Token bei Vercel) | Daten in Frankfurt, Anbieter in den USA | app.posthog.com/legal, noch nicht unterschrieben |
+| Convex, Resend, Cloudflare R2 | **noch nicht im Einsatz** | offen | Links noch nicht geprüft, AVV offen |
+
+### 2. Was die App im Browser speichert
+- **Nichts.** Die Live-Seite sendet keinen `Set-Cookie`-Header, im Code kommen weder `cookie` noch `localStorage` noch `sessionStorage` vor. PostHog ist cookielos (`cookieless_mode: "always"`), und laut Messung vom 09.12. blieben Cookies und Speicher leer.
+- Unsicher: Sobald es eine Anmeldung gibt (Convex Auth), kommt ein Sitzungs-Cookie dazu. Das ist dann technisch notwendig, gehört aber in die Datenschutzerklärung.
+
+### 3. Was die Seite von fremden Servern lädt
+- **Nichts.** Im Live-HTML steht nur die eigene Adresse. Schriften (Sora, Inter) sind lokal über `next/font/local`. Keine Videos, keine Karten.
+- Statistik: PostHog läuft, wenn aktiv, über die eigene Adresse `/_pt` (Weiterleitung in `next.config.ts`). Der Browser spricht nicht selbst mit PostHog.
+
+### 4. Welche Daten gespeichert werden
+- **Heute:** keine Daten von Besucherinnen oder Nutzerinnen in der App. Nur technische Server-Protokolle bei Vercel.
+- **Geplant** (siehe Tabelle oben): Name und E-Mail der Inhaberin, bei Kundinnen Vorname und E-Mail oder Telefon.
+- **Gesundheitsdaten:** keine vorgesehen.
+- **Daten von Kindern:** nicht gezielt vorgesehen. Unsicher: Eine Kundin könnte für ein Kind buchen (z. B. Kinderhaarschnitt) und dessen Vornamen eintragen. Das ist nicht ausgeschlossen und zu prüfen.
+- Keine Rechtsberatung.
