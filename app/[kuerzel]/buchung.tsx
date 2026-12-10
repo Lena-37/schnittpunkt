@@ -1,12 +1,13 @@
 "use client";
 
-import { ConvexProvider, ConvexReactClient, useMutation, useQuery } from "convex/react";
+import { useMutation, useQuery } from "convex/react";
 import { ConvexError } from "convex/values";
 import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
+import { OeffentlichConvex } from "../_components/oeffentlich-convex";
 
 const ZEITZONE = "Europe/Berlin";
 
@@ -56,12 +57,10 @@ function langesDatum(ms: number) {
 }
 
 export function Buchung({ kuerzel }: { kuerzel: string }) {
-  // Eigene Verbindung zu Convex, ohne Anmeldung. Entsteht erst im Browser.
-  const [client] = useState(() => new ConvexReactClient(process.env.NEXT_PUBLIC_CONVEX_URL!));
   return (
-    <ConvexProvider client={client}>
+    <OeffentlichConvex>
       <Seite kuerzel={kuerzel} />
-    </ConvexProvider>
+    </OeffentlichConvex>
   );
 }
 
@@ -297,9 +296,10 @@ function Bestaetigung({ gebucht }: { gebucht: Gebucht }) {
         Mit diesem Link kannst du den Termin später selbst verschieben. Speichere ihn, zum Beispiel als
         Lesezeichen. Wer den Link hat, kann deinen Termin ändern, gib ihn also nicht weiter.
       </p>
-      <p className="mt-3 rounded-xl bg-white p-4 text-base break-all">{link}</p>
-      <p className="mt-3 max-w-[62ch] text-base">
-        Hinweis: Die Seite hinter diesem Link wird gerade erst gebaut, deshalb lässt sie sich noch nicht öffnen.
+      <p className="mt-3 rounded-xl bg-white p-4 text-base break-all">
+        <a href={link} className="underline underline-offset-4">
+          {link}
+        </a>
       </p>
     </>
   );

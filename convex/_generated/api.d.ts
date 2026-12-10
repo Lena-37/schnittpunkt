@@ -19,6 +19,7 @@ import type * as lib_zeit from "../lib/zeit.js";
 import type * as openingHours from "../openingHours.js";
 import type * as salons from "../salons.js";
 import type * as services from "../services.js";
+import type * as termin from "../termin.js";
 import type * as users from "../users.js";
 
 import type {
@@ -39,6 +40,7 @@ declare const fullApi: ApiFromModules<{
   openingHours: typeof openingHours;
   salons: typeof salons;
   services: typeof services;
+  termin: typeof termin;
   users: typeof users;
 }>;
 

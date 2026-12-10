@@ -91,3 +91,14 @@ Die Seite `/<kürzel>` und die Funktionen in `convex/buchen.ts` sind öffentlich
 - Ungültiges Datum (30. Februar, Text): leere Liste. Die Antwort enthält weder Salon-, Mitarbeiter- noch Leistungs-ID noch den persönlichen Schlüssel der Kundin.
 - Im Browser: Eine Kundin bucht auf `/test-salon-kasse`, die Inhaberin sieht die Buchung auf `/app` am richtigen Tag mit Uhrzeit, Leistung, Name und Kontakt. Die Test-Buchung ist wieder gelöscht.
 - Nicht getestet: Handy-Ansicht des Kalenders, mehr als 200 Buchungen an einem Tag (wird abgeschnitten), Absagen oder Löschen durch die Inhaberin (gibt es noch nicht).
+
+## Test zu F8 Schritt 1: persönlicher Link (10.12.2026, Dev-Projekt, ohne Mail)
+`convex/termin.ts` (`ansehen`) ist öffentlich, ohne Anmeldung. Der geheime Schlüssel ist der einzige Zugang. 13 Fälle gegen Test-Salons, alle bestanden:
+- Ein gültiger Schlüssel zeigt genau den eigenen Termin: Salon, Adresse, Leistung, Name, Zeiten. Nicht in der Antwort: Buchungs-ID, Salon-ID, Kontakt, der Schlüssel selbst, andere Buchungen, freie Zeiten.
+- Gleiche Antwort (nichts) für erfundenen, falsch geformten (zu kurz, zu lang, Großbuchstaben, Einschleusungsversuch, leer), abgesagten und schon vorbeigegangenen Termin. Ein Termin, der gerade läuft, bleibt sichtbar.
+- Falsch geformte Schlüssel werden gar nicht erst in der Datenbank gesucht (64 Zeichen aus 0-9 und a-f).
+- Der Schlüssel besteht aus 32 Zufallsbytes (256 Bit), erraten ist nicht praktikabel. Es gibt trotzdem keine Begrenzung der Versuche pro Gerät.
+- Die Seite sendet `referrer: no-referrer` und ist nicht für Suchmaschinen (der Schlüssel steht in der Adresse). Im Browser geprüft.
+- „termin“ ist als Kürzel für Salons reserviert.
+- Im Browser: Eine Kundin bucht, öffnet den Link aus der Bestätigung und sieht ihren Termin. Ein erfundener Link zeigt „Link ungültig“. Die Test-Buchung ist wieder gelöscht.
+- **Bekannte Lücken:** Wer den Link hat, sieht Name und Termin (so gewollt, steht auf der Bestätigung). Link-Weitergabe über Chat-Programme oder Browser-Verlauf lässt sich nicht verhindern. Der Schlüssel ändert sich bei einer Verschiebung noch nicht (kommt mit Schritt 4 zu prüfen).

@@ -18,6 +18,7 @@ const RESERVIERT = new Set([
   "datenschutz",
   "impressum",
   "sign-in-with-link",
+  "termin",
   "signin",
   "signout",
   "login",
