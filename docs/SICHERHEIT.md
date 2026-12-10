@@ -41,4 +41,5 @@ Selbst signierte Ereignisse gegen den Webhook, 16 Fälle, alle bestanden:
 - Dasselbe Ereignis zweimal: wird ignoriert. Zahlung fehlgeschlagen oder Abo gekündigt: beendet. Rechnung bezahlt: wieder aktiv. Unbekannter Kunde oder ungültige Salon-ID: nichts passiert, kein Absturz.
 - Checkout abgemeldet: scheitert. Angemeldet ohne Stripe-Schlüssel: sauberer Fehler „NICHT_EINGERICHTET“.
 - Skill-Scan: 0 Treffer. Öffentlich sind nur `abo:startCheckout`, `salons:create` und `salons:mine`, keine nimmt eine ID als Argument, das Abo setzt nur eine interne Funktion.
-- **Nicht getestet:** echte Stripe-Sandbox (Konto, Schlüssel und Preis stehen noch aus), die Oberfläche im Browser mit Testkarte, und dass die echte Stripe-Signatur genauso aussieht wie die selbst gebaute (Format laut Stripe-Doku umgesetzt).
+- **Danach getestet (10.12.2026, Stripe-Sandbox, lokal):** Testkauf mit Testkarte über die App. Die Anzeige wechselte auf „Dein Salon-Abo ist aktiv“, in der Datenbank steht `aboStatus = aktiv`, und beide Ereignisse (`checkout.session.completed`, `invoice.paid`) kamen mit **echter Stripe-Signatur** an und wurden akzeptiert.
+- **Noch nicht getestet:** Abo kündigen und fehlgeschlagene Zahlung mit echten Stripe-Ereignissen, die Live-URL (Production), Handy-Ansicht.

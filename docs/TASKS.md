@@ -48,10 +48,10 @@ Stand: 10.12.2026 · Aus den Funden in SICHERHEIT.md und RECHT.md.
 
 ## Testkasse (Stripe Sandbox, Stand 10.12.2026)
 - [x] Backend gebaut und getestet: `convex/abo.ts` (Checkout), `convex/http.ts` (Webhook mit Signaturprüfung), Anzeige auf `/app` mit Hinweis „Testmodus“.
-- [ ] **Lena:** Stripe-Konto, Sandbox, Produkt „Salon-Abo“ (19 € monatlich) und eingeschränkten Schlüssel anlegen (Rechte: Checkout Sessions schreiben, Customers schreiben, Subscriptions lesen).
-- [ ] **Lena:** in Convex setzen: `STRIPE_API_KEY`, `STRIPE_PRICE_ID`, `STRIPE_WEBHOOK_SECRET`. Webhook-Adresse (Dev): `https://wooden-rook-982.eu-west-1.convex.site/stripe/webhook`, Ereignisse: `checkout.session.completed`, `invoice.paid`, `invoice.payment_failed`, `customer.subscription.deleted`.
+- [x] **Lena (erledigt 10.12.2026):** Stripe-Konto, Sandbox, Produkt „Salon-Abo“ (19 € monatlich) und eingeschränkten Schlüssel anlegen (Rechte: Checkout Sessions schreiben, Customers schreiben, Subscriptions lesen).
+- [x] **Lena (erledigt 10.12.2026):** in Convex gesetzt: `STRIPE_API_KEY`, `STRIPE_PRICE_ID`, `STRIPE_WEBHOOK_SECRET`. Webhook-Adresse (Dev): `https://wooden-rook-982.eu-west-1.convex.site/stripe/webhook`, Ereignisse: `checkout.session.completed`, `invoice.paid`, `invoice.payment_failed`, `customer.subscription.deleted`.
 - [x] Preis entschieden am 10.12.2026: **19 € im Monat** (Code, Stripe-Produkt und PREIS.md stimmen überein).
-- [ ] Testkauf mit Karte 4242 4242 4242 4242 im Browser.
+- [x] Testkauf mit Karte 4242 4242 4242 4242 im Browser: Abo wurde per Webhook aktiv (10.12.2026, lokal, Dev).
 - [ ] Kündigungs-Knopf (Stripe-Kundenportal), AGB, Widerruf-Zustimmung und Preis auf der Landingpage (siehe Prüfung in RECHT.md).
 - [ ] Datenschutzerklärung und RECHT.md um Stripe ergänzen, AVV.
 - [ ] Live-URL: Convex Production anlegen, Variablen dort und bei Vercel setzen (`NEXT_PUBLIC_CONVEX_URL`), Webhook-Adresse der Production eintragen.
