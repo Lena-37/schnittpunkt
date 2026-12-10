@@ -1,0 +1,47 @@
+---
+feature: F8 Termin verschieben (Teil von „Buchung absagen oder verschieben“)
+status: geplant
+stand: 10.12.2026
+---
+
+# Termin verschieben
+
+Auslöser: Feedback aus der Demo: „Verschieben soll ohne Anruf gehen.“
+
+## Entscheidungen (Lena, 10.12.2026)
+1. **Wer:** die Kundin selbst, über den persönlichen Link aus der Bestätigungs-Mail. Kein Konto nötig.
+2. **Frist:** bis 24 Stunden vor dem Termin, fest im Code. Danach nur per Anruf.
+3. **Inhaberin:** sieht es nur im Kalender (Markierung „verschoben“), keine Mail an sie.
+4. **Wie oft:** so oft die Kundin will, solange die Frist nicht abgelaufen ist.
+5. **Was ändern:** Zeit **und** Leistung. Es werden nur freie Zeiten angeboten, in die die neue Dauer passt.
+
+## Fertig, wenn
+1. Die Kundin öffnet den Link aus der Bestätigungs-Mail und sieht ihren Termin mit Leistung, Datum und Uhrzeit, aber keine Daten anderer Kundinnen.
+2. Mehr als 24 Stunden vor dem Termin kann sie „Verschieben“ wählen. Weniger als 24 Stunden vorher steht dort stattdessen ein Hinweis, dass sie anrufen soll, und es gibt keinen Verschieben-Knopf.
+3. Sie kann eine andere Leistung wählen und sieht danach nur freie Zeiten, in die die Dauer dieser Leistung passt.
+4. Nach dem Bestätigen steht der Termin in der neuen Zeit, die alte Zeit ist wieder frei und kann von jemand anderem gebucht werden.
+5. Die Inhaberin sieht den Termin im Kalender in der neuen Zeit mit der Markierung „verschoben“.
+6. Zwei Kundinnen, die gleichzeitig dieselbe freie Zeit wählen: nur eine bekommt sie, die andere sieht „Diese Zeit ist leider schon vergeben“.
+7. Ein falscher, erfundener oder abgesagter Link zeigt nur „Link ungültig“ und verrät nichts über andere Buchungen.
+8. Die Kundin kann denselben Termin mehrmals verschieben, solange die 24-Stunden-Frist nicht abgelaufen ist.
+9. Das Verschieben funktioniert am Handy (360 px) ohne seitliches Scrollen, mit Knöpfen von mindestens 48 px.
+
+## Sicherheit (aus docs/RECHTE.md)
+- Der Zugriff läuft nur über den geheimen Link (`cancelToken`, nicht erratbar), nie über eine Buchungs-ID im Link.
+- Antworten an die Kundin enthalten nur ihre eigene Buchung und die freien Zeiten, keine Namen oder Kontakte anderer.
+- Die Frist, die Dauer und „frei oder belegt“ prüft das Backend, nie der Browser. Beim Speichern wird im selben Schritt noch einmal geprüft, ob die Zeit frei ist.
+- Gleiche Fehlermeldung für „nicht gefunden“ und „abgelaufen“.
+
+## Schritte (jeder im Browser prüfbar)
+Voraussetzung: Es gibt noch keine Buchungen. Deshalb zuerst der kleinste Unterbau.
+- **0a Leistungen (F2):** Inhaberin trägt Leistungen ein, sieht sie als Liste.
+- **0b Öffnungszeiten (F3):** Inhaberin trägt Wochentage und Zeiten ein.
+- **0c Buchungsseite und Buchen (F4, F5):** unter `/<kürzel>` wählt eine Kundin Leistung und freie Zeit, trägt Name und Kontakt ein und bucht. Danach sieht sie eine Bestätigung mit ihrem persönlichen Link.
+- **0d Kalender (F6):** Inhaberin sieht die Buchung in ihrem Tageskalender.
+- **1 Link öffnen:** Der persönliche Link zeigt den eigenen Termin. Falscher Link zeigt „Link ungültig“.
+- **2 Frist:** Innerhalb von 24 Stunden steht der Hinweis „Bitte ruf an“ statt des Knopfs.
+- **3 Neue Zeit wählen:** Leistung und freie Zeiten, die zur Dauer passen.
+- **4 Verschieben speichern:** Der Termin wechselt, die alte Zeit wird frei, doppelte Buchung wird verhindert.
+- **5 Kalender-Markierung:** Die Inhaberin sieht „verschoben“.
+- **6 Prüfung und Sicherheits-Check:** alle „Fertig, wenn“-Sätze im Browser, zwei Testpersonen und Skill `convex-authz`.
+- Der Mail-Versand der Bestätigung (F7) ist nicht Teil davon: Zum Prüfen zeigt die Bestätigungsseite den Link an. Echte Mails gehen erst, wenn eine eigene Absender-Domain bei Resend eingerichtet ist.
