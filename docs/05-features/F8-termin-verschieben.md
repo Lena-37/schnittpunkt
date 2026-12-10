@@ -41,7 +41,7 @@ Voraussetzung: Es gibt noch keine Buchungen. Deshalb zuerst der kleinste Unterba
 - **1 Link öffnen: ERLEDIGT lokal (10.12.2026).** Der persönliche Link zeigt den eigenen Termin. Falscher Link zeigt „Link ungültig“.
 - **2 Frist: ERLEDIGT lokal (10.12.2026).** Innerhalb von 24 Stunden steht der Hinweis „Bitte ruf an“ statt des Knopfs.
 - **3 Neue Zeit wählen: ERLEDIGT lokal (10.12.2026), ohne Speichern.** Leistung und freie Zeiten, die zur Dauer passen.
-- **4 Verschieben speichern:** Der Termin wechselt, die alte Zeit wird frei, doppelte Buchung wird verhindert.
+- **4 [ERLEDIGT lokal 10.12.2026] Verschieben speichern:** Der Termin wechselt, die alte Zeit wird frei, doppelte Buchung wird verhindert.
 - **5 Kalender-Markierung:** Die Inhaberin sieht „verschoben“.
 - **6 Prüfung und Sicherheits-Check:** alle „Fertig, wenn“-Sätze im Browser, zwei Testpersonen und Skill `convex-authz`.
 - Der Mail-Versand der Bestätigung (F7) ist nicht Teil davon: Zum Prüfen zeigt die Bestätigungsseite den Link an. Echte Mails gehen erst, wenn eine eigene Absender-Domain bei Resend eingerichtet ist.

@@ -72,6 +72,8 @@ export default defineSchema({
     customerContact: v.string(),
     status: v.union(v.literal("neu"), v.literal("bestaetigt"), v.literal("abgesagt")),
     cancelToken: v.string(),
+    // Wann die Kundin den Termin selbst verschoben hat (für die Markierung im Kalender der Inhaberin).
+    verschobenAm: v.optional(v.number()),
   })
     .index("by_salon_and_start", ["salonId", "startsAt"])
     .index("by_staff_and_start", ["staffId", "startsAt"])

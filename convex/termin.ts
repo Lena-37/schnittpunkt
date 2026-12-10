@@ -6,9 +6,9 @@
 // - "Nicht gefunden", "abgesagt" und "schon vorbei" geben dieselbe Antwort (null bzw. leere Liste),
 //   damit man nichts über fremde Links herausfinden kann.
 // - Ob verschoben werden darf (24-Stunden-Frist), entscheidet immer das Backend.
-import { v } from "convex/values";
-import { query } from "./_generated/server";
-import type { QueryCtx } from "./_generated/server";
+import { ConvexError, v } from "convex/values";
+import { mutation, query } from "./_generated/server";
+import type { MutationCtx, QueryCtx } from "./_generated/server";
 import {
   freieStarts,
   kannVerschieben,
@@ -19,7 +19,7 @@ import {
 const SCHLUESSEL = /^[0-9a-f]{64}$/;
 
 // Die aktive (nicht abgesagte, nicht vorbeigegangene) Buchung zu diesem Schlüssel, sonst null.
-async function buchungZuSchluessel(ctx: QueryCtx, schluessel: string, jetzt: number) {
+async function buchungZuSchluessel(ctx: QueryCtx | MutationCtx, schluessel: string, jetzt: number) {
   // Falsch geformte Schlüssel gar nicht erst in der Datenbank suchen.
   if (!SCHLUESSEL.test(schluessel)) {
     return null;
@@ -94,6 +94,56 @@ export const ansehen = query({
       verschiebbarBis: buchung.startsAt - VERSCHIEBEN_FRIST_MS,
       leistungen,
     };
+  },
+});
+
+// Die Kundin verschiebt ihren Termin auf eine neue Leistung und Zeit. OHNE Anmeldung, nur mit dem Schlüssel.
+// Alles wird hier im Backend noch einmal geprüft (die Anzeige im Browser schützt nichts), und zwar in
+// derselben Transaktion wie das Speichern: Link gültig, Frist des ALTEN Termins, Leistung des Salons,
+// neue Zeit wirklich frei. Zwei gleichzeitige Verschiebungen auf dieselbe Zeit: nur eine gewinnt.
+// Der Schlüssel bleibt gleich, damit der gespeicherte Link der Kundin weiter funktioniert.
+export const verschieben = mutation({
+  args: {
+    schluessel: v.string(),
+    serviceId: v.string(),
+    datum: v.string(),
+    startsAt: v.number(),
+  },
+  returns: v.object({ startsAt: v.number(), endsAt: v.number(), leistung: v.string() }),
+  handler: async (ctx, args) => {
+    const jetzt = Date.now();
+    const buchung = await buchungZuSchluessel(ctx, args.schluessel, jetzt);
+    // Falscher, abgesagter und abgelaufener Link: dieselbe Meldung.
+    if (buchung === null) {
+      throw new ConvexError({ code: "LINK_UNGUELTIG" });
+    }
+    if (!kannVerschieben(buchung.startsAt, jetzt)) {
+      throw new ConvexError({ code: "FRIST_VORBEI" });
+    }
+    const salon = await ctx.db.get(buchung.salonId);
+    if (salon === null) {
+      throw new ConvexError({ code: "LINK_UNGUELTIG" });
+    }
+    const leistung = await leistungDesSalons(ctx, salon._id, args.serviceId);
+    if (leistung === null) {
+      throw new ConvexError({ code: "NICHT_GEFUNDEN" });
+    }
+    if (leistung._id === buchung.serviceId && args.startsAt === buchung.startsAt) {
+      throw new ConvexError({ code: "UNVERAENDERT" });
+    }
+    // Dieselbe Rechnung wie beim Anzeigen der freien Zeiten; der eigene Termin zählt nicht als belegt.
+    const frei = await freieStarts(ctx, salon, leistung, args.datum, jetzt, buchung._id);
+    if (!frei.includes(args.startsAt)) {
+      throw new ConvexError({ code: "ZEIT_VERGEBEN" });
+    }
+    const endsAt = args.startsAt + leistung.durationMinutes * 60 * 1000;
+    await ctx.db.patch(buchung._id, {
+      serviceId: leistung._id,
+      startsAt: args.startsAt,
+      endsAt,
+      verschobenAm: jetzt,
+    });
+    return { startsAt: args.startsAt, endsAt, leistung: leistung.name };
   },
 });
 

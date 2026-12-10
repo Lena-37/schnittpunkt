@@ -1,6 +1,7 @@
 "use client";
 
-import { useQuery } from "convex/react";
+import { useMutation, useQuery } from "convex/react";
+import { ConvexError } from "convex/values";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { api } from "@/convex/_generated/api";
@@ -9,6 +10,16 @@ import { OeffentlichConvex } from "../../_components/oeffentlich-convex";
 import { dauerText, euro, heute, langesDatum, plusTage, uhrzeit } from "../../_components/zeit-anzeige";
 
 const feld = "min-h-12 w-full rounded-xl border border-ink/30 bg-white px-4 text-base";
+
+const FEHLERTEXTE: Record<string, string> = {
+  ZEIT_VERGEBEN: "Diese Zeit ist leider gerade vergeben. Bitte wähle eine andere.",
+  FRIST_VORBEI: "Weniger als 24 Stunden vor dem Termin geht das Verschieben nicht mehr online. Bitte ruf im Salon an.",
+  LINK_UNGUELTIG: "Zu diesem Link gibt es keinen Termin mehr. Bitte ruf im Salon an.",
+  NICHT_GEFUNDEN: "Diese Leistung gibt es nicht mehr. Bitte lade die Seite neu.",
+  UNVERAENDERT: "Das ist schon dein Termin. Bitte wähle eine andere Zeit oder Leistung.",
+};
+
+type Erfolg = { leistung: string; startsAt: number; endsAt: number };
 
 export function MeinTermin({ schluessel }: { schluessel: string }) {
   return (
@@ -20,6 +31,7 @@ export function MeinTermin({ schluessel }: { schluessel: string }) {
 
 function Inhalt({ schluessel }: { schluessel: string }) {
   const termin = useQuery(api.termin.ansehen, { schluessel });
+  const [erfolg, setErfolg] = useState<Erfolg | null>(null);
 
   if (termin === undefined) {
     return <p role="status" className="mt-6">Einen Moment …</p>;
@@ -38,6 +50,12 @@ function Inhalt({ schluessel }: { schluessel: string }) {
   return (
     <>
       <h1 className="font-display mt-6 text-[2rem] leading-tight font-bold text-ink">Dein Termin</h1>
+      {erfolg ? (
+        <p className="mt-4 rounded-xl bg-white p-4 font-semibold ring-2 ring-ink" role="status">
+          Dein Termin ist verschoben: {erfolg.leistung}, {langesDatum(erfolg.startsAt)}, {uhrzeit(erfolg.startsAt)}{" "}
+          bis {uhrzeit(erfolg.endsAt)} Uhr.
+        </p>
+      ) : null}
       <div className="mt-4 rounded-xl bg-white p-4" role="status">
         <p className="font-semibold">{termin.leistung}</p>
         <p>{langesDatum(termin.startsAt)}</p>
@@ -49,7 +67,12 @@ function Inhalt({ schluessel }: { schluessel: string }) {
         <p className="mt-2">Gebucht auf den Namen {termin.name}</p>
       </div>
       {termin.verschiebbar ? (
-        <Verschieben schluessel={schluessel} termin={termin} />
+        <Verschieben
+          schluessel={schluessel}
+          termin={termin}
+          onVerschoben={setErfolg}
+          onNeuerVersuch={() => setErfolg(null)}
+        />
       ) : (
         <p className="mt-4 max-w-[62ch] font-semibold" role="note">
           Bitte ruf im Salon an. Weniger als 24 Stunden vor dem Termin geht das Verschieben nicht mehr online.
@@ -62,6 +85,8 @@ function Inhalt({ schluessel }: { schluessel: string }) {
 function Verschieben({
   schluessel,
   termin,
+  onVerschoben,
+  onNeuerVersuch,
 }: {
   schluessel: string;
   termin: {
@@ -69,7 +94,12 @@ function Verschieben({
     verschiebbarBis: number;
     leistungen: { _id: Id<"services">; name: string; durationMinutes: number; priceCents: number }[];
   };
+  onVerschoben: (e: Erfolg) => void;
+  onNeuerVersuch: () => void;
 }) {
+  const verschieben = useMutation(api.termin.verschieben);
+  const [fehler, setFehler] = useState<string | null>(null);
+  const [sendet, setSendet] = useState(false);
   const [serviceId, setServiceId] = useState<Id<"services"> | null>(
     termin.leistungen.some((l) => l._id === termin.leistungId) ? termin.leistungId : null,
   );
@@ -87,7 +117,28 @@ function Verschieben({
   const neueLeistung = termin.leistungen.find((l) => l._id === serviceId);
 
   return (
-    <form className="mt-8 space-y-8" onSubmit={(e) => e.preventDefault()}>
+    <form
+      className="mt-8 space-y-8"
+      onSubmit={async (e) => {
+        e.preventDefault();
+        if (serviceId === null || startsAt === null || !zeitGueltig) return;
+        onNeuerVersuch();
+        setFehler(null);
+        setSendet(true);
+        try {
+          const antwort = await verschieben({ schluessel, serviceId, datum, startsAt });
+          onVerschoben(antwort);
+          setDatum("");
+          setStartsAt(null);
+        } catch (err) {
+          const code = err instanceof ConvexError && typeof err.data?.code === "string" ? err.data.code : "";
+          setFehler(FEHLERTEXTE[code] ?? "Das hat nicht geklappt. Bitte versuch es nochmal.");
+          if (code === "ZEIT_VERGEBEN") setStartsAt(null);
+        } finally {
+          setSendet(false);
+        }
+      }}
+    >
       <h2 className="font-display text-2xl font-bold">Termin verschieben</h2>
       <p className="max-w-[62ch]">
         Du kannst diesen Termin bis {langesDatum(termin.verschiebbarBis)}, {uhrzeit(termin.verschiebbarBis)} Uhr
@@ -175,13 +226,19 @@ function Verschieben({
               {uhrzeit(startsAt)} bis {uhrzeit(startsAt + neueLeistung.durationMinutes * 60 * 1000)} Uhr
             </p>
           </div>
-          <Button type="submit" disabled>
-            Neuen Termin bestätigen
+          {fehler ? (
+            <p role="alert" className="font-semibold">
+              {fehler}
+            </p>
+          ) : null}
+          <Button type="submit" disabled={sendet}>
+            {sendet ? "Wird verschoben …" : "Neuen Termin bestätigen"}
           </Button>
-          <p className="max-w-[62ch] text-base">
-            Hinweis: Das Speichern wird gerade erst gebaut. Dein Termin bleibt bis dahin, wie er ist.
-          </p>
         </div>
+      ) : fehler ? (
+        <p role="alert" className="font-semibold">
+          {fehler}
+        </p>
       ) : null}
     </form>
   );
