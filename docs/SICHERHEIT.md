@@ -139,3 +139,9 @@ Alle neun „Fertig, wenn“-Sätze im Browser erfüllt, Einzelheiten und Belege
 - Neu gefunden: Verschwand die gewählte Zeit, weil jemand sie wegbuchte, blieb das lautlos. Jetzt zeigt die Seite „Diese Zeit ist leider schon vergeben“.
 - Aufgeräumt: 5 Test-Buchungen gelöscht, „Färben“ wieder ausgeschaltet, Test-Funktionen entfernt. Übrig sind nur deine echte Benutzerin und dein Test-Salon.
 - **Gilt weiter:** Wer den persönlichen Link hat, kann den Termin sehen und verschieben. Keine Begrenzung der Versuche pro Gerät (der Schlüssel hat 256 Bit). Vor dem Live-Gang: Datenschutzerklärung um die Daten der Kundinnen ergänzen, Telefonnummer des Salons für den Hinweis „Bitte ruf an“.
+
+## Live-Testkauf (11.12.2026, Production `greedy-llama-549`, Stripe-Sandbox)
+- Anmeldung per Link auf `schnittpunkt-swart.vercel.app`, Salon „TEST Salon Live“ angelegt, Kauf mit Stripe-Testkarte (von Lena selbst eingegeben): bestanden.
+- Der Webhook `schnittpunkt-live` hat `checkout.session.completed` und `invoice.paid` zugestellt, beide in `stripeEreignisse` verarbeitet; `aboStatus = aktiv`, Kunde und Abo-Kennung gespeichert, `kuendigtZumPeriodenende = false`.
+- Gefunden und behoben vorab: Beim Kopieren von Dev nach Production per Pipe bekamen RESEND_API_KEY und STRIPE_API_KEY ein unsichtbares CR am Ende, Resend lehnte den Header ab (2 Mails `failed`). Jetzt per `--from-file` ohne Zeilenumbruch gesetzt und Byte für Byte mit Dev verglichen.
+- Nicht getestet: Kündigen auf der Live-Seite, fehlgeschlagene Zahlung mit echtem Stripe-Ereignis, Handy.
