@@ -61,3 +61,13 @@ Stand: 10.12.2026 · Aus den Funden in SICHERHEIT.md und RECHT.md.
 
 - [x] Preisabschnitt (Variante B) auf der Landingpage gebaut (10.12.2026, lokal): `app/_components/preis.tsx`, Knopf „Abo starten“ führt über `/app` zur Testkasse. Noch zu prüfen: Handy und Laptop durch Lena.
 - [ ] Preisangabe klären: mit oder ohne Umsatzsteuer (Brutto/Netto), Kleinunternehmerregelung, dann Text anpassen.
+
+## Nachtrag 11.12.2026: Entscheidung „auch Verbraucher“ (siehe RECHT.md)
+- [ ] Preis als Endpreis inklusive Umsatzsteuer anzeigen (Landingpage, /app, Stripe-Produkt prüfen), Umsatzsteuer-Frage klären.
+- [ ] Widerrufsbelehrung und Muster-Widerrufsformular aus dem Generator, als Seite einbinden.
+- [ ] Checkbox „Ich stimme dem sofortigen Beginn zu und weiß, dass ich mein Widerrufsrecht bei vollständiger Erfüllung verliere“ vor „Zahlungspflichtig bestellen“, Backend prüft die Zustimmung und speichert Zeitpunkt.
+- [ ] AGB als Seite `/agb` (Platzhalter für Generator-Text), Link im Footer und vor dem Kauf.
+- [ ] Kündigungsbutton ohne Anmeldung erreichbar (nach meinem Kenntnisstand § 312k BGB, prüfen lassen).
+- [ ] Datenschutzerklärung aus dem Generator mit den Angaben aus RECHT.md einfügen.
+- [ ] Bestätigungs-Mail mit Widerrufsbelehrung (F7, eigene Absender-Domain bei Resend).
+- [ ] Löschung nach 12 Monaten und Auskunft/Löschung auf Anfrage umsetzen oder als manuellen Ablauf beschreiben.

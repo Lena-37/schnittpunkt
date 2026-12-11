@@ -97,3 +97,44 @@ Ergebnis: **Es gibt noch keinen Bezahlweg.** Im Code (`app/`, `components/`, `li
 | 4 | Impressum, Datenschutz und Preis vor dem Kauf sichtbar | **teils** | Impressum und Datenschutz sind erfüllt: Links im Footer jeder Seite (`app/layout.tsx`), beide Seiten antworten mit 200. Der **Preis fehlt**: Die Seite nennt keinen Betrag. Der Preis ist seit 10.12.2026 festgelegt (19 € im Monat), steht aber noch nicht auf der Landingpage |
 
 Offen vor dem Start: Verbraucher oder Unternehmen als Kunden klären, AGB, Preisangabe mit oder ohne Umsatzsteuer, Datenschutzerklärung um Stripe ergänzen.
+
+## Entscheidung vom 11.12.2026: Auch Verbraucher dürfen das Abo kaufen
+Lena hat entschieden: Das Abo darf auch von Einzelpersonen (Verbrauchern) gekauft werden, nicht nur von Salons als Unternehmen. Keine Rechtsberatung. Nach meinem Kenntnisstand folgt daraus (vor dem Start von jemandem mit Erfahrung prüfen lassen):
+
+| Was | Stand im Projekt |
+|---|---|
+| Bestell-Knopf „zahlungspflichtig bestellen“ | erfüllt (Knopf „Zahlungspflichtig bestellen (19 € im Monat)“ auf /app) |
+| Preis als **Endpreis inklusive Umsatzsteuer** angeben | offen, siehe TASKS.md |
+| Widerrufsbelehrung und Muster-Widerrufsformular (aus dem Generator) | fehlt |
+| **Ausdrückliche Zustimmung** zum sofortigen Beginn und zum Verlust des Widerrufsrechts bei vollständiger Erfüllung (Checkbox vor dem Kauf-Knopf) | fehlt |
+| Bestätigung des Vertrags auf einem dauerhaften Datenträger (Mail mit Widerrufsbelehrung) | fehlt (kommt mit F7 Mails, Resend-Absender-Domain nötig) |
+| AGB und Hinweis auf Verbraucherschlichtung | fehlt (Seite /agb als Platzhalter geplant) |
+| **Kündigungsbutton** | Knopf „Abo kündigen“ ist gebaut, liegt aber **hinter der Anmeldung**. Nach meinem Kenntnisstand verlangt § 312k BGB für Verbraucherverträge im Internet einen Kündigungsbutton, der **ohne Anmeldung** erreichbar ist (Knopf „Verträge hier kündigen“ plus Bestätigungsseite). **Vermutlich Lücke, prüfen lassen** |
+
+## Angaben für den Datenschutz-Generator (Stand 11.12.2026, nur Fakten aus Code und Einstellungen, Unsicheres markiert)
+**Verantwortliche:** wie im Impressum.
+
+**Dienste, die Daten bekommen:**
+| Dienst | Zweck | Welche Daten | Land |
+|---|---|---|---|
+| Vercel | Hosting der Seite | IP-Adresse, Zeit, aufgerufene Seite, Browser (Server-Protokoll) | USA (Vercel Inc.). Hobby-Tarif: AVV gilt nur für Pro, siehe oben |
+| Convex | Datenbank und Backend, Anmeldung | alle gespeicherten Daten (unten) | EU: Irland (`eu-west-1`). Anbieter-Sitz nicht geprüft |
+| Resend | Versand der Anmelde-Mails (später Bestätigungen) | E-Mail-Adresse der Inhaberin, Mail-Inhalt | USA, Test-Absender `onboarding@resend.dev`, AVV offen |
+| Stripe | Bezahlung des Abos | E-Mail, Zahlungsdaten (nur bei Stripe, nie bei uns), Kunden- und Abo-Kennung | Anbieter-Sitz nicht geprüft (Stripe Payments Europe in Irland, Stripe Inc. USA, zu prüfen) |
+| UptimeRobot | Ausfall-Alarm | nur öffentliche Adresse, Lenas Alarm-Mail (keine Nutzerdaten) | Slowakei (EU) |
+| PostHog | Seitenaufrufe zählen | **aktuell aus**, nicht in die Erklärung aufnehmen, solange kein Token bei Vercel steht | EU (Frankfurt), US-Anbieter |
+
+**Welche Daten gespeichert werden:**
+- **Inhaberin:** E-Mail-Adresse (Anmeldung).
+- **Salon:** Name, Adresse, Buchungskürzel, Leistungen (Name, Dauer, Preis), Öffnungszeiten.
+- **Kundin bei einer Buchung:** Name, E-Mail oder Telefon, gebuchte Leistung, Zeitpunkt, persönlicher Link-Schlüssel (für „Termin verschieben“).
+- **Abo:** Stripe-Kunden- und Abo-Kennung, Status (aktiv, gekündigt). Keine Kartendaten.
+- **Keine Gesundheitsdaten.** Daten von Kindern sind nicht ausgeschlossen (eine Kundin kann den Vornamen eines Kindes eintragen).
+
+**Cookies und Browser-Speicher:** Öffentliche Seiten: nichts. Nur Anmeldung und `/app`: `localStorage` mit kurzlebigem Zugangsschlüssel (`__convexAuthJWT_…`) und während der Anmeldung einem einmaligen Geheimnis (`__convexAuthEmailMagicLinkSecret_…`), dazu ein `httpOnly`-Cookie für die Sitzung (Name nicht gemessen). Technisch notwendig.
+
+**Speicherdauer:** Buchungsdaten **12 Monate** (Vorschlag, nicht bestätigt). **Achtung: Die automatische Löschung ist nicht gebaut.** Rechnungs- und Zahlungsdaten: gesetzliche Aufbewahrungsfristen (bei Stripe und in der Buchführung).
+
+**Drittländer:** Vercel, Resend und Stripe können Daten in die USA übertragen (Standardvertragsklauseln oder Data Privacy Framework, je Anbieter prüfen).
+
+**Rechte der Betroffenen:** Auskunft, Berichtigung, Löschung, Einschränkung, Widerspruch, Übertragbarkeit, Beschwerde bei der Aufsichtsbehörde. **Achtung: Einsicht und Löschung gibt es nur per Anfrage an Lena, ein Knopf dafür ist nicht gebaut.**
