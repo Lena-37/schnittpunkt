@@ -104,7 +104,7 @@ export function AboBereich({
             </p>
           ) : null}
           <p>
-            <strong>{PREIS_TEXT}</strong> (Endpreis) pro Salon, alle Mitarbeitenden inklusive. Die Zahlung
+            <strong>{PREIS_TEXT}</strong> (Endpreis, gemäß § 19 UStG ohne Umsatzsteuer) pro Salon, alle Mitarbeitenden inklusive. Die Zahlung
             läuft über Stripe. Mehr dazu in der Datenschutzerklärung.
           </p>
           {fehler ? (

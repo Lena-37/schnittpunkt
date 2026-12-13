@@ -37,7 +37,7 @@ export function AgbText() {
       <h2>4. Preis und Zahlung</h2>
       <p>
         Das Abo kostet 19 € im Monat pro Salon, alle Mitarbeitenden inklusive. Der Preis ist ein
-        Endpreis. Die Zahlung läuft über Stripe und wird jeden Monat im Voraus fällig.
+        Endpreis. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet und nicht ausgewiesen. Die Zahlung läuft über Stripe und wird jeden Monat im Voraus fällig.
       </p>
 
       <h2>5. Laufzeit und Kündigung</h2>

@@ -104,7 +104,7 @@ Lena hat entschieden: Das Abo darf auch von Einzelpersonen (Verbrauchern) gekauf
 | Was | Stand im Projekt |
 |---|---|
 | Bestell-Knopf „zahlungspflichtig bestellen“ | erfüllt (Knopf „Zahlungspflichtig bestellen (19 € im Monat)“ auf /app) |
-| Preis als **Endpreis inklusive Umsatzsteuer** angeben | offen, siehe TASKS.md |
+| Preis als **Endpreis** angeben | erledigt 13.12.2026: Lena ist Kleinunternehmerin, Hinweis „gemäß § 19 UStG keine Umsatzsteuer“ in AGB und auf /app. Stripe: keine Steuer einstellen. Nicht prüfbar von mir: ob die Anmeldung als Kleinunternehmerin beim Finanzamt gilt |
 | Widerrufsbelehrung und Muster-Widerrufsformular | Entwurf steht seit 13.12.2026 auf /agb (nicht aus dem Generator, prüfen lassen) |
 | **Ausdrückliche Zustimmung** zum sofortigen Beginn und zum Verlust des Widerrufsrechts (Checkbox vor dem Kauf-Knopf) | gebaut 13.12.2026: Knopf bleibt ohne Haken aus, das Backend lehnt ohne Zustimmung ab und speichert den Zeitpunkt (`widerrufZugestimmtAm`) |
 | Bestätigung des Vertrags auf einem dauerhaften Datenträger (Mail mit Widerrufsbelehrung) | fehlt (kommt mit F7 Mails, Resend-Absender-Domain nötig) |
