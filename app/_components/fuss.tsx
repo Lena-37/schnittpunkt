@@ -19,6 +19,12 @@ export function Fuss() {
           >
             Datenschutz
           </Link>
+          <Link
+            href="/agb"
+            className="inline-flex min-h-12 items-center text-ink underline underline-offset-4 hover:text-violet"
+          >
+            AGB und Widerruf
+          </Link>
         </nav>
       </div>
     </footer>

@@ -105,10 +105,10 @@ Lena hat entschieden: Das Abo darf auch von Einzelpersonen (Verbrauchern) gekauf
 |---|---|
 | Bestell-Knopf „zahlungspflichtig bestellen“ | erfüllt (Knopf „Zahlungspflichtig bestellen (19 € im Monat)“ auf /app) |
 | Preis als **Endpreis inklusive Umsatzsteuer** angeben | offen, siehe TASKS.md |
-| Widerrufsbelehrung und Muster-Widerrufsformular (aus dem Generator) | fehlt |
-| **Ausdrückliche Zustimmung** zum sofortigen Beginn und zum Verlust des Widerrufsrechts bei vollständiger Erfüllung (Checkbox vor dem Kauf-Knopf) | fehlt |
+| Widerrufsbelehrung und Muster-Widerrufsformular | Entwurf steht seit 13.12.2026 auf /agb (nicht aus dem Generator, prüfen lassen) |
+| **Ausdrückliche Zustimmung** zum sofortigen Beginn und zum Verlust des Widerrufsrechts (Checkbox vor dem Kauf-Knopf) | gebaut 13.12.2026: Knopf bleibt ohne Haken aus, das Backend lehnt ohne Zustimmung ab und speichert den Zeitpunkt (`widerrufZugestimmtAm`) |
 | Bestätigung des Vertrags auf einem dauerhaften Datenträger (Mail mit Widerrufsbelehrung) | fehlt (kommt mit F7 Mails, Resend-Absender-Domain nötig) |
-| AGB und Hinweis auf Verbraucherschlichtung | fehlt (Seite /agb als Platzhalter geplant) |
+| AGB und Hinweis auf Verbraucherschlichtung | Entwurf auf /agb seit 13.12.2026, im Fuß verlinkt |
 | **Kündigungsbutton** | Knopf „Abo kündigen“ ist gebaut, liegt aber **hinter der Anmeldung**. Nach meinem Kenntnisstand verlangt § 312k BGB für Verbraucherverträge im Internet einen Kündigungsbutton, der **ohne Anmeldung** erreichbar ist (Knopf „Verträge hier kündigen“ plus Bestätigungsseite). **Vermutlich Lücke, prüfen lassen** |
 
 ## Angaben für den Datenschutz-Generator (Stand 11.12.2026, nur Fakten aus Code und Einstellungen, Unsicheres markiert)

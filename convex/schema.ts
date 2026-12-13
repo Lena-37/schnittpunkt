@@ -21,6 +21,8 @@ export default defineSchema({
     stripeSubscriptionId: v.optional(v.string()),
     // Gekündigt zum Ende des bezahlten Zeitraums (das Abo bleibt bis dahin aktiv).
     kuendigtZumPeriodenende: v.optional(v.boolean()),
+    // Wann die Inhaberin den AGB und dem sofortigen Beginn (Widerrufsrecht) zugestimmt hat (Nachweis).
+    widerrufZugestimmtAm: v.optional(v.number()),
   })
     .index("by_slug", ["slug"])
     .index("by_owner", ["ownerId"])

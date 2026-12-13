@@ -46,6 +46,16 @@ export const kuendigungMerken = internalMutation({
   },
 });
 
+// Hält fest, wann die Inhaberin den AGB und dem sofortigen Beginn zugestimmt hat. Nur intern.
+export const zustimmungMerken = internalMutation({
+  args: { salonId: v.id("salons") },
+  returns: v.null(),
+  handler: async (ctx, args) => {
+    await ctx.db.patch(args.salonId, { widerrufZugestimmtAm: Date.now() });
+    return null;
+  },
+});
+
 // Kündigt das Abo des eigenen Salons zum Ende des bezahlten Zeitraums.
 export const kuendigen = action({
   args: {},
@@ -85,13 +95,18 @@ export const kuendigen = action({
 });
 
 // Startet die Checkout-Sitzung und gibt die Adresse der Stripe-Kasse zurück.
+// Ohne ausdrückliche Zustimmung (AGB, sofortiger Beginn, Verlust des Widerrufsrechts) wird nichts gestartet:
+// das entscheidet das Backend, nicht die Checkbox im Browser.
 export const startCheckout = action({
-  args: {},
+  args: { zugestimmt: v.boolean() },
   returns: v.string(),
-  handler: async (ctx): Promise<string> => {
+  handler: async (ctx, args): Promise<string> => {
     const salon = await ctx.runQuery(internal.abo.eigenerSalon, {});
     if (salon === "abgemeldet") {
       throw new Error("Nicht angemeldet");
+    }
+    if (args.zugestimmt !== true) {
+      throw new ConvexError({ code: "ZUSTIMMUNG_FEHLT" });
     }
     if (salon === null) {
       throw new ConvexError({ code: "KEIN_SALON" });
@@ -105,6 +120,7 @@ export const startCheckout = action({
       throw new ConvexError({ code: "NICHT_EINGERICHTET" });
     }
     const siteUrl = env.SITE_URL ?? "http://localhost:3000";
+    await ctx.runMutation(internal.abo.zustimmungMerken, { salonId: salon.salonId });
 
     const form = new URLSearchParams();
     form.set("mode", "subscription");

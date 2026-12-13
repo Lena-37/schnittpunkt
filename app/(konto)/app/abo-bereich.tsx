@@ -14,6 +14,7 @@ const FEHLERTEXTE: Record<string, string> = {
   SCHON_AKTIV: "Dein Abo ist schon aktiv.",
   KEIN_SALON: "Lege zuerst deinen Salon an.",
   KEIN_ABO: "Du hast kein aktives Abo.",
+  ZUSTIMMUNG_FEHLT: "Bitte stimme zuerst den AGB und dem sofortigen Beginn zu.",
   STRIPE_FEHLER:"Die Kasse ist gerade nicht erreichbar. Bitte versuch es später nochmal.",
 };
 
@@ -31,6 +32,7 @@ export function AboBereich({
   const [fehler, setFehler] = useState<string | null>(null);
   const [laeuft, setLaeuft] = useState(false);
   const [sicher, setSicher] = useState(false);
+  const [zugestimmt, setZugestimmt] = useState(false);
 
   return (
     <section className="space-y-4 rounded-2xl bg-white p-4" aria-labelledby="abo-titel">
@@ -102,7 +104,7 @@ export function AboBereich({
             </p>
           ) : null}
           <p>
-            <strong>{PREIS_TEXT}</strong> pro Salon, alle Mitarbeitenden inklusive. Die Zahlung
+            <strong>{PREIS_TEXT}</strong> (Endpreis) pro Salon, alle Mitarbeitenden inklusive. Die Zahlung
             läuft über Stripe. Mehr dazu in der Datenschutzerklärung.
           </p>
           {fehler ? (
@@ -110,14 +112,31 @@ export function AboBereich({
               {fehler}
             </p>
           ) : null}
+          <label className="flex min-h-12 items-start gap-3">
+            <input
+              type="checkbox"
+              checked={zugestimmt}
+              onChange={(e) => setZugestimmt(e.target.checked)}
+              className="mt-1 size-6 shrink-0"
+            />
+            <span>
+              Ich habe die{" "}
+              <a href="/agb" target="_blank" rel="noopener" className="underline underline-offset-4">
+                AGB und die Widerrufsbelehrung
+              </a>{" "}
+              gelesen und stimme ihnen zu. Ich verlange ausdrücklich, dass Schnittpunkt sofort mit der
+              Leistung beginnt. Mir ist bekannt, dass ich bei einem Widerruf den bis dahin genutzten
+              Teil bezahlen muss und mein Widerrufsrecht bei vollständiger Erfüllung erlischt.
+            </span>
+          </label>
           <Button
             type="button"
-            disabled={laeuft}
+            disabled={laeuft || !zugestimmt}
             onClick={async () => {
               setFehler(null);
               setLaeuft(true);
               try {
-                const adresse = await starten({});
+                const adresse = await starten({ zugestimmt });
                 window.location.assign(adresse);
               } catch (err) {
                 const code =

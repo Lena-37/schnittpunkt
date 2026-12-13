@@ -22,8 +22,8 @@ export function ImpressumText() {
 
       <h2>Hinweis</h2>
       <p>
-        Schnittpunkt ist ein Übungsprojekt aus einer Weiterbildung. Es ist noch in Arbeit, es
-        können keine Termine gebucht werden, und es werden keine Daten von Kundinnen verarbeitet.
+        Schnittpunkt ist ein Übungsprojekt aus einer Weiterbildung und noch in Arbeit. Wie wir mit
+        Daten umgehen, steht in der Datenschutzerklärung.
       </p>
     </>
   );
