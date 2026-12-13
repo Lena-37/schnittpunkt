@@ -1,6 +1,6 @@
 ---
 feature: F8 Termin verschieben (Teil von „Buchung absagen oder verschieben“)
-status: gebaut
+status: gebaut (Verschieben und Absagen, absagen seit 13.12.2026 lokal)
 stand: 10.12.2026
 ---
 
@@ -66,3 +66,8 @@ Alle neun Sätze im Browser geprüft (Handy 360 px und Laptop), dazu Rechte-Test
 **Bei der Prüfung gefunden und behoben:** Wenn jemand eine Zeit wegschnappte, solange die Kundin noch überlegte, verschwand ihre Auswahl ohne Hinweis. Jetzt steht dort die Meldung aus Satz 6. Der Text lautet jetzt genau wie in der Notiz „schon vergeben“.
 
 **Offen:** keine Benachrichtigung der Inhaberin (so entschieden), keine Mail an die Kundin, Absagen durch die Kundin oder Inhaberin gibt es noch nicht (F8 Teil „absagen“).
+## Absagen (13.12.2026, lokal gebaut, Entscheidungen von Claude, bitte bestätigen)
+- **Kundin:** „Termin absagen“ mit Rückfrage auf der Termin-Seite, dieselbe 24-Stunden-Frist wie beim Verschieben (danach nur per Anruf). Backend: `termin.absagen`, Status wird `abgesagt`, die Zeit ist sofort wieder frei, der Link gilt danach nicht mehr.
+- **Inhaberin und aktive Mitarbeitende:** Knopf „Termin absagen“ mit Rückfrage im Kalender, jederzeit. Backend: `kalender.absagen` prüft mit `requireSalonMember`, dass die Buchung zu ihrem Salon gehört (fremde und unbekannte IDs: „Kein Zugriff“).
+- **Keine Mails:** weder an die Kundin noch an die Inhaberin (kommt mit F7 und eigener Resend-Domain). Der Kalender sagt der Inhaberin, dass sie die Kundin selbst informieren muss.
+- Geprüft: tsc, eslint, Build, Negativtests im Dev-Backend (falscher Schlüssel, ungültige ID). Nicht geprüft: kompletter Ablauf mit echter Buchung im Browser.

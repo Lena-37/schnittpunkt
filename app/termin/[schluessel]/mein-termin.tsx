@@ -13,7 +13,7 @@ const feld = "min-h-12 w-full rounded-xl border border-ink/30 bg-white px-4 text
 
 const FEHLERTEXTE: Record<string, string> = {
   ZEIT_VERGEBEN: "Diese Zeit ist leider schon vergeben. Bitte wähle eine andere.",
-  FRIST_VORBEI: "Weniger als 24 Stunden vor dem Termin geht das Verschieben nicht mehr online. Bitte ruf im Salon an.",
+  FRIST_VORBEI: "Weniger als 24 Stunden vor dem Termin geht das nicht mehr online. Bitte ruf im Salon an.",
   LINK_UNGUELTIG: "Zu diesem Link gibt es keinen Termin mehr. Bitte ruf im Salon an.",
   NICHT_GEFUNDEN: "Diese Leistung gibt es nicht mehr. Bitte lade die Seite neu.",
   UNVERAENDERT: "Das ist schon dein Termin. Bitte wähle eine andere Zeit oder Leistung.",
@@ -32,7 +32,20 @@ export function MeinTermin({ schluessel }: { schluessel: string }) {
 function Inhalt({ schluessel }: { schluessel: string }) {
   const termin = useQuery(api.termin.ansehen, { schluessel });
   const [erfolg, setErfolg] = useState<Erfolg | null>(null);
+  const [abgesagt, setAbgesagt] = useState(false);
 
+  // Nach dem Absagen gilt der Link nicht mehr; die Seite bestätigt es hier statt "Link ungültig".
+  if (abgesagt) {
+    return (
+      <>
+        <h1 className="font-display mt-6 text-[2rem] leading-tight font-bold text-ink">Termin abgesagt</h1>
+        <p className="mt-4 max-w-[62ch]" role="status">
+          Dein Termin ist abgesagt. Die Zeit ist wieder frei. Einen neuen Termin kannst du jederzeit
+          über die Buchungsseite des Salons buchen.
+        </p>
+      </>
+    );
+  }
   if (termin === undefined) {
     return <p role="status" className="mt-6">Einen Moment …</p>;
   }
@@ -75,10 +88,65 @@ function Inhalt({ schluessel }: { schluessel: string }) {
         />
       ) : (
         <p className="mt-4 max-w-[62ch] font-semibold" role="note">
-          Bitte ruf im Salon an. Weniger als 24 Stunden vor dem Termin geht das Verschieben nicht mehr online.
+          Bitte ruf im Salon an. Weniger als 24 Stunden vor dem Termin geht das Verschieben oder Absagen nicht mehr
+          online.
         </p>
       )}
+      {termin.verschiebbar ? <Absagen schluessel={schluessel} onAbgesagt={() => setAbgesagt(true)} /> : null}
     </>
+  );
+}
+
+function Absagen({ schluessel, onAbgesagt }: { schluessel: string; onAbgesagt: () => void }) {
+  const absagen = useMutation(api.termin.absagen);
+  const [sicher, setSicher] = useState(false);
+  const [sendet, setSendet] = useState(false);
+  const [fehler, setFehler] = useState<string | null>(null);
+
+  return (
+    <section className="mt-10 space-y-3" aria-labelledby="absagen-titel">
+      <h2 id="absagen-titel" className="font-display text-2xl font-bold">
+        Termin absagen
+      </h2>
+      {fehler ? (
+        <p role="alert" className="font-semibold">
+          {fehler}
+        </p>
+      ) : null}
+      {sicher ? (
+        <div className="space-y-3">
+          <p className="font-semibold">Willst du den Termin wirklich absagen?</p>
+          <div className="flex flex-wrap gap-3">
+            <Button
+              type="button"
+              disabled={sendet}
+              onClick={async () => {
+                setFehler(null);
+                setSendet(true);
+                try {
+                  await absagen({ schluessel });
+                  onAbgesagt();
+                } catch (err) {
+                  const code = err instanceof ConvexError && typeof err.data?.code === "string" ? err.data.code : "";
+                  setFehler(FEHLERTEXTE[code] ?? "Das hat nicht geklappt. Bitte versuch es nochmal.");
+                  setSicher(false);
+                  setSendet(false);
+                }
+              }}
+            >
+              {sendet ? "Einen Moment …" : "Ja, Termin absagen"}
+            </Button>
+            <Button type="button" variant="secondary" disabled={sendet} onClick={() => setSicher(false)}>
+              Nein, behalten
+            </Button>
+          </div>
+        </div>
+      ) : (
+        <Button type="button" variant="secondary" onClick={() => setSicher(true)}>
+          Termin absagen
+        </Button>
+      )}
+    </section>
   );
 }
 

@@ -2,9 +2,11 @@
 // - Der Salon kommt immer aus der Anmeldung (Besitzerin), nie aus einem Argument.
 // - Abgemeldet, ohne Salon oder mit ungültigem Datum: leere Liste.
 // - Enthält Namen und Kontakte der Kundinnen, deshalb NUR für die Besitzerin des Salons.
+// - "absagen" (ganz unten): nur Inhaberin oder aktive Mitarbeitende des Salons dieser Buchung.
 import { v } from "convex/values";
 import { getAuthUserId } from "@convex-dev/auth/server";
-import { query } from "./_generated/server";
+import { mutation, query } from "./_generated/server";
+import { requireSalonMember, requireUserId } from "./lib/auth";
 import { berlinZuUtc, istEchtesDatum, plusTage } from "./lib/zeit";
 
 export const tag = query({
@@ -58,5 +60,24 @@ export const tag = query({
       });
     }
     return aus;
+  },
+});
+
+// Die Inhaberin (oder aktive Mitarbeitende) sagt einen Termin ihres Salons ab, jederzeit.
+// Fremde und nicht vorhandene Buchungen: dieselbe Meldung "Kein Zugriff".
+export const absagen = mutation({
+  args: { bookingId: v.id("bookings") },
+  returns: v.null(),
+  handler: async (ctx, args) => {
+    const buchung = await ctx.db.get(args.bookingId);
+    if (buchung === null) {
+      await requireUserId(ctx);
+      throw new Error("Kein Zugriff");
+    }
+    await requireSalonMember(ctx, buchung.salonId);
+    if (buchung.status !== "abgesagt") {
+      await ctx.db.patch(args.bookingId, { status: "abgesagt" });
+    }
+    return null;
   },
 });

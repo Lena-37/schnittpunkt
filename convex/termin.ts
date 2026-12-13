@@ -170,3 +170,23 @@ export const freieZeiten = query({
     return await freieStarts(ctx, salon, leistung, args.datum, jetzt, buchung._id);
   },
 });
+
+// Die Kundin sagt ihren Termin ab. OHNE Anmeldung, nur mit dem Schlüssel. Dieselbe 24-Stunden-Frist wie beim
+// Verschieben, danach nur per Anruf. Die Zeit wird sofort wieder frei. Falscher, schon abgesagter und
+// abgelaufener Link: dieselbe Meldung.
+export const absagen = mutation({
+  args: { schluessel: v.string() },
+  returns: v.null(),
+  handler: async (ctx, args) => {
+    const jetzt = Date.now();
+    const buchung = await buchungZuSchluessel(ctx, args.schluessel, jetzt);
+    if (buchung === null) {
+      throw new ConvexError({ code: "LINK_UNGUELTIG" });
+    }
+    if (!kannVerschieben(buchung.startsAt, jetzt)) {
+      throw new ConvexError({ code: "FRIST_VORBEI" });
+    }
+    await ctx.db.patch(buchung._id, { status: "abgesagt" });
+    return null;
+  },
+});

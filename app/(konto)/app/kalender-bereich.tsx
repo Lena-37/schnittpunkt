@@ -1,8 +1,9 @@
 "use client";
 
-import { useQuery } from "convex/react";
+import { useMutation, useQuery } from "convex/react";
 import { useState } from "react";
 import { api } from "@/convex/_generated/api";
+import type { Id } from "@/convex/_generated/dataModel";
 import { langesDatum as datumVonMs } from "@/app/_components/zeit-anzeige";
 
 const ZEITZONE = "Europe/Berlin";
@@ -37,6 +38,10 @@ const knopf =
 export function KalenderBereich() {
   const [datum, setDatum] = useState(heute);
   const termine = useQuery(api.kalender.tag, { datum });
+  const absagen = useMutation(api.kalender.absagen);
+  const [sicherId, setSicherId] = useState<Id<"bookings"> | null>(null);
+  const [laeuft, setLaeuft] = useState(false);
+  const [fehler, setFehler] = useState<string | null>(null);
 
   return (
     <div className="space-y-4 rounded-2xl bg-white p-4">
@@ -61,6 +66,11 @@ export function KalenderBereich() {
         />
       </label>
       <h3 className="font-display text-lg font-bold">{langesDatum(datum)}</h3>
+      {fehler ? (
+        <p role="alert" className="font-semibold">
+          {fehler}
+        </p>
+      ) : null}
       {termine === undefined ? (
         <p role="status">Einen Moment …</p>
       ) : termine.length === 0 ? (
@@ -84,6 +94,41 @@ export function KalenderBereich() {
               ) : null}
               <p>{t.customerName}</p>
               <p className="break-all">{t.customerContact}</p>
+              {t.status !== "abgesagt" ? (
+                sicherId === t._id ? (
+                  <div className="mt-3 space-y-2">
+                    <p className="font-semibold">Diesen Termin wirklich absagen? Die Kundin bekommt keine Mail, bitte sag es ihr selbst.</p>
+                    <div className="flex flex-wrap gap-3">
+                      <button
+                        type="button"
+                        className={knopf}
+                        disabled={laeuft}
+                        onClick={async () => {
+                          setFehler(null);
+                          setLaeuft(true);
+                          try {
+                            await absagen({ bookingId: t._id });
+                          } catch {
+                            setFehler("Das hat nicht geklappt. Bitte versuch es nochmal.");
+                          } finally {
+                            setLaeuft(false);
+                            setSicherId(null);
+                          }
+                        }}
+                      >
+                        {laeuft ? "Einen Moment …" : "Ja, absagen"}
+                      </button>
+                      <button type="button" className={knopf} disabled={laeuft} onClick={() => setSicherId(null)}>
+                        Nein, behalten
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <button type="button" className={`${knopf} mt-3`} onClick={() => setSicherId(t._id)}>
+                    Termin absagen
+                  </button>
+                )
+              ) : null}
             </li>
           ))}
         </ul>
