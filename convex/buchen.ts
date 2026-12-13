@@ -10,6 +10,8 @@ import type { MutationCtx, QueryCtx } from "./_generated/server";
 import { datumErlaubt, freieStarts, leistungDesSalons, MAX_TAGE_VORAUS } from "./lib/termine";
 
 const MAX_AKTIVE_TERMINE_PRO_KONTAKT = 3;
+// Schutz vor Massen-Buchungen mit wechselnden Kontaktdaten: höchstens so viele neue Buchungen pro Salon und Stunde.
+const MAX_NEUE_BUCHUNGEN_PRO_STUNDE = 20;
 
 async function salonPerKuerzel(ctx: QueryCtx | MutationCtx, kuerzel: string) {
   return await ctx.db
@@ -135,6 +137,10 @@ export const buchen = mutation({
     );
     if (gleicherKontakt.length >= MAX_AKTIVE_TERMINE_PRO_KONTAKT) {
       throw new ConvexError({ code: "ZU_VIELE_TERMINE" });
+    }
+    const neueLetzteStunde = kommende.filter((b) => b._creationTime > jetzt - 60 * 60 * 1000);
+    if (neueLetzteStunde.length >= MAX_NEUE_BUCHUNGEN_PRO_STUNDE) {
+      throw new ConvexError({ code: "ZU_VIEL_ANDRANG" });
     }
 
     const endsAt = args.startsAt + l.durationMinutes * 60 * 1000;

@@ -16,6 +16,7 @@ const FEHLERTEXTE: Record<string, string> = {
   NAME_UNGUELTIG: "Bitte gib deinen Namen an (2 bis 60 Zeichen).",
   KONTAKT_UNGUELTIG: "Bitte gib eine gültige E-Mail-Adresse oder Telefonnummer an.",
   ZU_VIELE_TERMINE: "Für diesen Kontakt gibt es schon drei kommende Termine. Bitte ruf im Salon an.",
+  ZU_VIEL_ANDRANG: "Gerade wird sehr viel gebucht. Bitte versuche es in einer Stunde noch einmal oder ruf im Salon an.",
   NICHT_GEFUNDEN: "Diese Leistung gibt es nicht mehr. Bitte lade die Seite neu.",
 };
 
