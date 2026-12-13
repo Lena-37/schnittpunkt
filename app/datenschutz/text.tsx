@@ -1,24 +1,21 @@
 import { messungAktiv } from "@/lib/site";
 
-// PLATZHALTER: Hier kommt der Text aus dem Datenschutz-Generator hinein.
-// So geht's: den ganzen Inhalt zwischen <> und </> durch den Generator-Text ersetzen
-// (der Generator liefert meist HTML: <h2>, <p>, <ul> passen direkt), danach die Zeile
-// "import { messungAktiv }" oben löschen, falls du sie nicht mehr brauchst.
-// Der Text darunter ist nur der bisherige Entwurf, damit die Seite nicht leer ist.
-// Er ist keine Rechtsberatung und soll durch den Generator-Text ersetzt werden.
+// ENTWURF, keine Rechtsberatung: Er beschreibt, was die App heute wirklich tut (Quelle: docs/RECHT.md,
+// Abschnitt "Angaben für den Datenschutz-Generator"). Vor echten Kundinnen mit dem Generator-Text
+// abgleichen oder von jemandem mit Datenschutz-Erfahrung prüfen lassen.
 // Der PostHog-Absatz erscheint nur, wenn die Messung wirklich aktiv ist (Token beim Bauen).
 export function DatenschutzText() {
   return (
     <>
       <p>
-        Stand: 09.12.2026. Dies ist ein Entwurf für ein Übungsprojekt und keine Rechtsberatung.
+        Stand: 13.12.2026. Dies ist ein Entwurf für ein Übungsprojekt und keine Rechtsberatung.
       </p>
 
       <h2>Worum es geht</h2>
       <p>
-        Schnittpunkt ist ein Übungsprojekt aus einer Weiterbildung. Es ist noch in Arbeit. Es gibt
-        kein Konto, keine Buchung und kein Formular. Deshalb werden von Besucherinnen und Besuchern
-        keine Namen, E-Mail-Adressen oder Telefonnummern erhoben.
+        Schnittpunkt ist ein Übungsprojekt aus einer Weiterbildung: eine Terminbuchung für Salons.
+        Inhaberinnen legen ein Konto und ihren Salon an, Kundinnen buchen Termine ohne Konto. Diese
+        Erklärung sagt, welche Daten dabei anfallen und wer sie verarbeitet.
       </p>
 
       <h2>Verantwortliche</h2>
@@ -27,13 +24,14 @@ export function DatenschutzText() {
         Lena.Stautmeister-Glowienka@gmx.net
       </p>
 
-      <h2>Hosting bei Vercel</h2>
+      <h2>Besuch der Seite (Hosting bei Vercel)</h2>
       <p>
         Die Seite wird bei Vercel Inc. (USA) gehostet. Beim Aufruf speichert Vercel technisch
         notwendige Server-Daten, zum Beispiel die IP-Adresse, Datum und Uhrzeit, die aufgerufene
         Seite und den Browser. Das ist nötig, damit die Seite ausgeliefert werden kann und sicher
         bleibt (Art. 6 Abs. 1 lit. f DSGVO, berechtigtes Interesse). Mit Vercel ist ein
-        Auftragsverarbeitungsvertrag vorgesehen, der Abschluss ist noch offen.
+        Auftragsverarbeitungsvertrag vorgesehen, der Abschluss ist noch offen. Dabei können Daten
+        in die USA übertragen werden.
       </p>
 
       <h2>Schriften</h2>
@@ -42,8 +40,69 @@ export function DatenschutzText() {
         von Google oder anderen Anbietern geladen.
       </p>
 
-      <h2>Cookies</h2>
-      <p>Diese Seite setzt keine Cookies und speichert nichts im Browser.</p>
+      <h2>Konto für Inhaberinnen</h2>
+      <p>
+        Die Anmeldung läuft ohne Passwort über einen Link, den wir per E-Mail schicken. Dafür
+        speichern wir deine E-Mail-Adresse. Zu deinem Salon speichern wir Name, Adresse,
+        Buchungskürzel, Leistungen (Name, Dauer, Preis) und Öffnungszeiten. Rechtsgrundlage ist die
+        Durchführung des Vertrags über die Nutzung (Art. 6 Abs. 1 lit. b DSGVO).
+      </p>
+
+      <h2>Buchungen durch Kundinnen</h2>
+      <p>
+        Wenn du einen Termin buchst, speichern wir deinen Namen, deine E-Mail-Adresse oder
+        Telefonnummer, die gebuchte Leistung und den Zeitpunkt. Du bekommst einen persönlichen Link,
+        mit dem du deinen Termin ansehen und verschieben kannst. Wer den Link kennt, sieht den
+        Termin, gib ihn deshalb nicht weiter. Die Daten sieht nur der Salon, bei dem du gebucht hast.
+        Rechtsgrundlage ist die Durchführung des Termins (Art. 6 Abs. 1 lit. b DSGVO). Gesundheitsdaten
+        erfassen wir nicht. Bitte trage keine ein.
+      </p>
+      <p>
+        Buchungsdaten sollen nach spätestens 12 Monaten gelöscht werden. Die automatische Löschung
+        ist noch nicht eingebaut, bis dahin löschen wir deine Daten auf Anfrage sofort.
+      </p>
+
+      <h2>Bezahlung des Abos (Stripe)</h2>
+      <p>
+        Das Salon-Abo wird über Stripe bezahlt. Deine Zahlungsdaten gibst du direkt bei Stripe ein,
+        wir sehen und speichern sie nicht. Bei uns bleiben nur die Kunden- und Abo-Kennung von Stripe
+        und der Status (aktiv oder gekündigt). Rechtsgrundlage ist der Vertrag (Art. 6 Abs. 1 lit. b
+        DSGVO). Rechnungs- und Zahlungsdaten bewahren wir so lange auf, wie es das Steuer- und
+        Handelsrecht verlangt (Art. 6 Abs. 1 lit. c DSGVO). Stripe kann Daten auch in die USA
+        übertragen.
+      </p>
+
+      <h2>Dienstleister</h2>
+      <ul>
+        <li>
+          <strong>Convex</strong> (Datenbank und Backend): speichert alle oben genannten Daten, in
+          der EU (Irland).
+        </li>
+        <li>
+          <strong>Resend</strong> (USA): verschickt die Anmelde-Mails und bekommt dafür die
+          E-Mail-Adresse der Inhaberin. Der Auftragsverarbeitungsvertrag ist noch offen.
+        </li>
+        <li>
+          <strong>Stripe</strong>: Bezahlung, siehe oben.
+        </li>
+        <li>
+          <strong>Vercel</strong> (USA): Hosting, siehe oben.
+        </li>
+        <li>
+          <strong>UptimeRobot</strong> (Slowakei): ruft die öffentliche Adresse der Seite regelmäßig
+          auf und warnt bei Ausfall. Es werden keine Daten von Nutzerinnen übertragen.
+        </li>
+      </ul>
+
+      <h2>Cookies und Speicher im Browser</h2>
+      <p>
+        Die öffentlichen Seiten, auch die Buchungsseite, setzen keine Cookies und speichern nichts im
+        Browser. Nur bei der Anmeldung von Inhaberinnen wird technisch Notwendiges gespeichert: ein
+        kurzlebiger Zugangsschlüssel im lokalen Speicher des Browsers, während der Anmeldung ein
+        einmaliges Geheimnis (damit der Link nur in dem Browser funktioniert, der ihn angefordert
+        hat) und ein Cookie für die Sitzung. Dafür brauchen wir keine Einwilligung (§ 25 Abs. 2
+        TDDDG). Beim Abmelden wird der Zugangsschlüssel entfernt.
+      </p>
 
       {messungAktiv ? (
         <>
@@ -88,12 +147,13 @@ export function DatenschutzText() {
         <li>Löschung,</li>
         <li>Einschränkung der Verarbeitung,</li>
         <li>Widerspruch gegen die Verarbeitung,</li>
+        <li>Übertragung deiner Daten,</li>
         <li>Beschwerde bei einer Datenschutz-Aufsichtsbehörde.</li>
       </ul>
       <p>
-        Für Gütersloh ist die Landesbeauftragte für Datenschutz und Informationsfreiheit
-        Nordrhein-Westfalen zuständig. Schreib uns bei Fragen oder Wünschen an die E-Mail-Adresse
-        oben.
+        Einsicht und Löschung gibt es derzeit auf Anfrage per E-Mail an die Adresse oben. Für
+        Gütersloh ist die Landesbeauftragte für Datenschutz und Informationsfreiheit
+        Nordrhein-Westfalen zuständig.
       </p>
     </>
   );
