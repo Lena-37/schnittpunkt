@@ -109,7 +109,7 @@ Lena hat entschieden: Das Abo darf auch von Einzelpersonen (Verbrauchern) gekauf
 | **Ausdrückliche Zustimmung** zum sofortigen Beginn und zum Verlust des Widerrufsrechts (Checkbox vor dem Kauf-Knopf) | gebaut 13.12.2026: Knopf bleibt ohne Haken aus, das Backend lehnt ohne Zustimmung ab und speichert den Zeitpunkt (`widerrufZugestimmtAm`) |
 | Bestätigung des Vertrags auf einem dauerhaften Datenträger (Mail mit Widerrufsbelehrung) | fehlt (kommt mit F7 Mails, Resend-Absender-Domain nötig) |
 | AGB und Hinweis auf Verbraucherschlichtung | Entwurf auf /agb seit 13.12.2026, im Fuß verlinkt |
-| **Kündigungsbutton** | Knopf „Abo kündigen“ ist gebaut, liegt aber **hinter der Anmeldung**. Nach meinem Kenntnisstand verlangt § 312k BGB für Verbraucherverträge im Internet einen Kündigungsbutton, der **ohne Anmeldung** erreichbar ist (Knopf „Verträge hier kündigen“ plus Bestätigungsseite). **Vermutlich Lücke, prüfen lassen** |
+| **Kündigungsbutton** | Seit 13.12.2026: Link „Verträge hier kündigen“ im Fuß jeder Seite, Seite /kuendigen ohne Anmeldung, Eingangsbestätigung per Mail mit Datum und Uhrzeit, Kündigung wird von Lena geprüft und bei Stripe ausgeführt (nicht automatisch). Frühere Notiz: Knopf „Abo kündigen“ liegt hinter der Anmeldung. Nach meinem Kenntnisstand verlangt § 312k BGB für Verbraucherverträge im Internet einen Kündigungsbutton, der **ohne Anmeldung** erreichbar ist (Knopf „Verträge hier kündigen“ plus Bestätigungsseite). **Vermutlich Lücke, prüfen lassen** |
 
 ## Angaben für den Datenschutz-Generator (Stand 11.12.2026, nur Fakten aus Code und Einstellungen, Unsicheres markiert)
 **Verantwortliche:** wie im Impressum.

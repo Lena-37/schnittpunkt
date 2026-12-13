@@ -25,6 +25,12 @@ export function Fuss() {
           >
             AGB und Widerruf
           </Link>
+          <Link
+            href="/kuendigen"
+            className="inline-flex min-h-12 items-center text-ink underline underline-offset-4 hover:text-violet"
+          >
+            Verträge hier kündigen
+          </Link>
         </nav>
       </div>
     </footer>

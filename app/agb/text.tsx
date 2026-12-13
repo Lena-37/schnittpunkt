@@ -43,8 +43,9 @@ export function AgbText() {
       <h2>5. Laufzeit und Kündigung</h2>
       <p>
         Das Abo läuft monatlich und verlängert sich jeden Monat, bis du kündigst. Du kannst jederzeit
-        zum Ende des bezahlten Monats kündigen: in der App mit dem Knopf „Abo kündigen“ oder per
-        E-Mail an die Adresse oben. Nach der Kündigung kannst du Schnittpunkt bis zum Ende des
+        zum Ende des bezahlten Monats kündigen: in der App mit dem Knopf „Abo kündigen“, ohne
+        Anmeldung über „Verträge hier kündigen“ (Link unten auf jeder Seite) oder per E-Mail an die
+        Adresse oben. Nach der Kündigung kannst du Schnittpunkt bis zum Ende des
         bezahlten Monats weiter nutzen. Das Recht zur Kündigung aus wichtigem Grund bleibt
         unberührt.
       </p>

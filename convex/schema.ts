@@ -28,6 +28,14 @@ export default defineSchema({
     .index("by_owner", ["ownerId"])
     .index("by_stripe_customer", ["stripeCustomerId"]),
 
+  // Kündigungen ohne Anmeldung (/kuendigen). Nur Eingang, Lena prüft und kündigt bei Stripe (convex/kuendigung.ts).
+  kuendigungen: defineTable({
+    name: v.string(),
+    email: v.string(),
+    salon: v.string(),
+    eingegangenAm: v.number(),
+  }),
+
   // Schon verarbeitete Stripe-Ereignisse, damit ein doppelt gesendetes Ereignis nur einmal wirkt.
   stripeEreignisse: defineTable({
     eventId: v.string(),

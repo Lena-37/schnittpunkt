@@ -62,6 +62,14 @@ export function DatenschutzText() {
         ist noch nicht eingebaut, bis dahin löschen wir deine Daten auf Anfrage sofort.
       </p>
 
+      <h2>Kündigung ohne Anmeldung</h2>
+      <p>
+        Wenn du über „Verträge hier kündigen“ kündigst, speichern wir deinen Namen, deine
+        E-Mail-Adresse, die Angabe zum Salon und den Zeitpunkt der Anfrage. Wir schicken dir eine
+        Bestätigung per E-Mail (über Resend, USA). Rechtsgrundlage ist der Vertrag und unsere
+        gesetzliche Pflicht, die Kündigung zu bestätigen (Art. 6 Abs. 1 lit. b und c DSGVO).
+      </p>
+
       <h2>Bezahlung des Abos (Stripe)</h2>
       <p>
         Das Salon-Abo wird über Stripe bezahlt. Deine Zahlungsdaten gibst du direkt bei Stripe ein,

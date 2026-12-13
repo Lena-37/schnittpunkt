@@ -29,7 +29,8 @@ const RESERVIERT = new Set([
   "hilfe",
   "support",
   "buchen",
-  "termin",
+  "agb",
+  "kuendigen",
   "www",
 ]);
 
