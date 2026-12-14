@@ -58,8 +58,8 @@ export function DatenschutzText() {
         erfassen wir nicht. Bitte trage keine ein.
       </p>
       <p>
-        Buchungsdaten sollen nach spätestens 12 Monaten gelöscht werden. Die automatische Löschung
-        ist noch nicht eingebaut, bis dahin löschen wir deine Daten auf Anfrage sofort.
+        Buchungsdaten werden 12 Monate nach dem Termin automatisch gelöscht, auch abgesagte Termine.
+        Auf Anfrage löschen wir deine Daten auch früher.
       </p>
 
       <h2>Kündigung ohne Anmeldung</h2>

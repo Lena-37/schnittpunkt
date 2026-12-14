@@ -9,8 +9,10 @@
  */
 
 import type * as abo from "../abo.js";
+import type * as aufraeumen from "../aufraeumen.js";
 import type * as auth from "../auth.js";
 import type * as buchen from "../buchen.js";
+import type * as crons from "../crons.js";
 import type * as http from "../http.js";
 import type * as kalender from "../kalender.js";
 import type * as kuendigung from "../kuendigung.js";
@@ -33,8 +35,10 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   abo: typeof abo;
+  aufraeumen: typeof aufraeumen;
   auth: typeof auth;
   buchen: typeof buchen;
+  crons: typeof crons;
   http: typeof http;
   kalender: typeof kalender;
   kuendigung: typeof kuendigung;

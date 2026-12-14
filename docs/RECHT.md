@@ -49,7 +49,7 @@ Pro Dienst: Zweck, Land, AVV. „offen“ heißt: noch zu prüfen und abzuschlie
 - Keine Namen und E-Mails an Analyse- oder Fehler-Dienste.
 - Schriften werden selbst gehostet, nicht von Google geladen.
 - **Datenschutz-Wächter** (`scripts/pruefe-datenschutz.mjs`, läuft vor jedem Build und von Hand mit `npm run pruefe`): schlägt fehl bei Cookies, `localStorage`, `sessionStorage`, `iframe`, Video, Google-Schriften, fremden Adressen oder PostHog ohne cookielose Einstellung. Erlaubte Adressen stehen oben im Skript. Ausnahme für eine Zeile: `pruefe-ok` als Kommentar dahinter, und hier begründen. Nach einer Ausnahme zuerst klären, ob ein Cookie-Banner nötig wird.
-- Buchungsdaten werden nach 12 Monaten gelöscht (Vorschlag, bitte bestätigen).
+- Buchungsdaten werden 12 Monate nach dem Termin automatisch gelöscht (bestätigt von Lena 14.12.2026, `convex/aufraeumen.ts`, täglich).
 - Jede Person kann ihre Daten einsehen und löschen lassen.
 
 ## Die vier Listen auf einen Blick (Stand 10.12.2026, nur Fakten aus Code und Live-Seite, Unsicheres ist markiert)
@@ -133,7 +133,7 @@ Lena hat entschieden: Das Abo darf auch von Einzelpersonen (Verbrauchern) gekauf
 
 **Cookies und Browser-Speicher:** Öffentliche Seiten: nichts. Nur Anmeldung und `/app`: `localStorage` mit kurzlebigem Zugangsschlüssel (`__convexAuthJWT_…`) und während der Anmeldung einem einmaligen Geheimnis (`__convexAuthEmailMagicLinkSecret_…`), dazu ein `httpOnly`-Cookie für die Sitzung (Name nicht gemessen). Technisch notwendig.
 
-**Speicherdauer:** Buchungsdaten **12 Monate** (Vorschlag, nicht bestätigt). **Achtung: Die automatische Löschung ist nicht gebaut.** Rechnungs- und Zahlungsdaten: gesetzliche Aufbewahrungsfristen (bei Stripe und in der Buchführung).
+**Speicherdauer:** Buchungsdaten **12 Monate nach dem Termin** (bestätigt 14.12.2026). Automatische Löschung jede Nacht um 03:15 UTC (`convex/crons.ts` → `convex/aufraeumen.ts`), auch abgesagte Termine. Rechnungs- und Zahlungsdaten: gesetzliche Aufbewahrungsfristen (bei Stripe und in der Buchführung).
 
 **Drittländer:** Vercel, Resend und Stripe können Daten in die USA übertragen (Standardvertragsklauseln oder Data Privacy Framework, je Anbieter prüfen).
 

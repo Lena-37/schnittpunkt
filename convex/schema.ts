@@ -89,5 +89,7 @@ export default defineSchema({
   })
     .index("by_salon_and_start", ["salonId", "startsAt"])
     .index("by_staff_and_start", ["staffId", "startsAt"])
-    .index("by_cancel_token", ["cancelToken"]),
+    .index("by_cancel_token", ["cancelToken"])
+    // Für das automatische Löschen 12 Monate nach dem Termin (convex/aufraeumen.ts).
+    .index("by_end", ["endsAt"]),
 });
