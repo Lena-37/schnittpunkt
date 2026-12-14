@@ -8,6 +8,7 @@ import { getAuthUserId } from "@convex-dev/auth/server";
 import { mutation, query } from "./_generated/server";
 import { requireSalonMember, requireUserId } from "./lib/auth";
 import { berlinZuUtc, istEchtesDatum, plusTage } from "./lib/zeit";
+import { kundenMail } from "./lib/kundenMail";
 
 export const tag = query({
   args: { datum: v.string() },
@@ -74,9 +75,22 @@ export const absagen = mutation({
       await requireUserId(ctx);
       throw new Error("Kein Zugriff");
     }
-    await requireSalonMember(ctx, buchung.salonId);
+    const { salon } = await requireSalonMember(ctx, buchung.salonId);
     if (buchung.status !== "abgesagt") {
       await ctx.db.patch(args.bookingId, { status: "abgesagt" });
+      // Mail nur für Termine, die noch nicht vorbei sind.
+      const leistung = await ctx.db.get(buchung.serviceId);
+      if (leistung !== null && buchung.endsAt > Date.now()) {
+        await kundenMail(ctx, "abgesagt_salon", {
+          kontakt: buchung.customerContact,
+          name: buchung.customerName,
+          salon,
+          leistung: leistung.name,
+          startsAt: buchung.startsAt,
+          endsAt: buchung.endsAt,
+          schluessel: buchung.cancelToken,
+        });
+      }
     }
     return null;
   },

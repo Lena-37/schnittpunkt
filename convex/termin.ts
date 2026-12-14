@@ -15,6 +15,7 @@ import {
   leistungDesSalons,
   VERSCHIEBEN_FRIST_MS,
 } from "./lib/termine";
+import { kundenMail } from "./lib/kundenMail";
 
 const SCHLUESSEL = /^[0-9a-f]{64}$/;
 
@@ -145,6 +146,15 @@ export const verschieben = mutation({
       endsAt,
       verschobenAm: jetzt,
     });
+    await kundenMail(ctx, "verschoben", {
+      kontakt: buchung.customerContact,
+      name: buchung.customerName,
+      salon,
+      leistung: leistung.name,
+      startsAt: args.startsAt,
+      endsAt,
+      schluessel: buchung.cancelToken,
+    });
     return { startsAt: args.startsAt, endsAt, leistung: leistung.name };
   },
 });
@@ -189,6 +199,19 @@ export const absagen = mutation({
       throw new ConvexError({ code: "FRIST_VORBEI" });
     }
     await ctx.db.patch(buchung._id, { status: "abgesagt" });
+    const salon = await ctx.db.get(buchung.salonId);
+    const leistung = await ctx.db.get(buchung.serviceId);
+    if (salon !== null && leistung !== null) {
+      await kundenMail(ctx, "abgesagt_kundin", {
+        kontakt: buchung.customerContact,
+        name: buchung.customerName,
+        salon,
+        leistung: leistung.name,
+        startsAt: buchung.startsAt,
+        endsAt: buchung.endsAt,
+        schluessel: buchung.cancelToken,
+      });
+    }
     return null;
   },
 });

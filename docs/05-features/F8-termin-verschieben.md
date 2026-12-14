@@ -70,4 +70,18 @@ Alle neun Sätze im Browser geprüft (Handy 360 px und Laptop), dazu Rechte-Test
 - **Kundin:** „Termin absagen“ mit Rückfrage auf der Termin-Seite, dieselbe 24-Stunden-Frist wie beim Verschieben (danach nur per Anruf). Backend: `termin.absagen`, Status wird `abgesagt`, die Zeit ist sofort wieder frei, der Link gilt danach nicht mehr.
 - **Inhaberin und aktive Mitarbeitende:** Knopf „Termin absagen“ mit Rückfrage im Kalender, jederzeit. Backend: `kalender.absagen` prüft mit `requireSalonMember`, dass die Buchung zu ihrem Salon gehört (fremde und unbekannte IDs: „Kein Zugriff“).
 - **Keine Mails:** weder an die Kundin noch an die Inhaberin (kommt mit F7 und eigener Resend-Domain). Der Kalender sagt der Inhaberin, dass sie die Kundin selbst informieren muss.
+
+## Mails an die Kundin (14.12.2026, gebaut, standardmäßig AUS)
+Lena hat keine eigene Domain (Entscheidung 14.12.2026: „erst mal nicht“). Deshalb fertig gebaut, aber hinter einem Schalter.
+- `convex/lib/kundenMail.ts` schickt Mails bei **gebucht** (F7), **verschoben**, **von der Kundin abgesagt** und **vom Salon abgesagt** (nur für Termine, die noch nicht vorbei sind). Inhalt: Leistung, Tag und Uhrzeit, Salon mit Adresse und Telefon, bei gebucht/verschoben der persönliche Link (`SITE_URL/termin/<schlüssel>`).
+- Nur wenn die Kundin eine **E-Mail-Adresse** angegeben hat (bei Telefonnummer keine Mail) und `KUNDEN_MAILS` = `an` in den Convex-Einstellungen steht. Ohne den Schalter passiert nichts.
+- Der Versand geht über die Warteschlange der Resend-Komponente: scheitert er, bleibt die Buchung trotzdem gespeichert.
+- Keine Mail an die Inhaberin (so entschieden am 10.12.2026).
+- Geprüft: tsc, eslint, Datenschutz-Wächter. **Nicht geprüft:** eine echte Mail (geht erst mit eigener Domain).
+
+**Einschalten, wenn eine Domain da ist** (Reihenfolge):
+1. Domain bei Resend einrichten, `SENDER_EMAIL` in Convex (Dev und Prod) auf die neue Adresse setzen.
+2. Datenschutzerklärung ergänzen: Resend bekommt auch die E-Mail-Adresse der Kundin (Bestätigungs-Mails).
+3. Hinweis im Kalender anpassen („Die Kundin bekommt keine Mail …“ stimmt dann nur noch bei Telefonnummer).
+4. `npx convex env set KUNDEN_MAILS an` (erst Dev testen, dann `--prod`).
 - Geprüft: tsc, eslint, Build, Negativtests im Dev-Backend (falscher Schlüssel, ungültige ID). Nicht geprüft: kompletter Ablauf mit echter Buchung im Browser.

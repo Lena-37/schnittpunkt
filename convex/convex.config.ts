@@ -13,6 +13,9 @@ const app = defineApp({
     SENDER_EMAIL: v.string(),
     SENDER_NAME: v.optional(v.string()),
     SITE_URL: v.optional(v.string()),
+    // Mails an Kundinnen (gebucht/verschoben/abgesagt, convex/lib/kundenMail.ts). Nur "an" schaltet ein.
+    // Erst einschalten mit eigener Resend-Domain und ergänzter Datenschutzerklärung.
+    KUNDEN_MAILS: v.optional(v.string()),
     // Stripe-Testkasse (Sandbox). Optional, damit die App auch ohne Stripe startet.
     STRIPE_API_KEY: v.optional(v.string()),
     STRIPE_WEBHOOK_SECRET: v.optional(v.string()),

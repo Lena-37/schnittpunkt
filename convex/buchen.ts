@@ -8,6 +8,7 @@ import { ConvexError, v } from "convex/values";
 import { mutation, query } from "./_generated/server";
 import type { MutationCtx, QueryCtx } from "./_generated/server";
 import { datumErlaubt, freieStarts, leistungDesSalons, MAX_TAGE_VORAUS } from "./lib/termine";
+import { kundenMail } from "./lib/kundenMail";
 
 const MAX_AKTIVE_TERMINE_PRO_KONTAKT = 3;
 // Schutz vor Massen-Buchungen mit wechselnden Kontaktdaten: höchstens so viele neue Buchungen pro Salon und Stunde.
@@ -157,6 +158,15 @@ export const buchen = mutation({
       customerContact: kontakt,
       status: "bestaetigt",
       cancelToken,
+    });
+    await kundenMail(ctx, "gebucht", {
+      kontakt,
+      name,
+      salon: s,
+      leistung: l.name,
+      startsAt: args.startsAt,
+      endsAt,
+      schluessel: cancelToken,
     });
     return { cancelToken, startsAt: args.startsAt, endsAt, leistung: l.name, salon: s.name };
   },

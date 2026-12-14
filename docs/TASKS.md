@@ -44,6 +44,8 @@ Stand: 10.12.2026 · Aus den Funden in SICHERHEIT.md und RECHT.md.
 - [ ] **Nicht pushen, bevor das erledigt ist:** `/anmelden` und `/app` brauchen bei Vercel die Einstellung `NEXT_PUBLIC_CONVEX_URL`. Ohne sie bricht die Anmeldeseite auf der Live-Seite ab.
 - [ ] **Datenschutzerklärung anpassen** (Konto-Seiten: Cookie und Browser-Speicher, Convex in Irland, Resend in den USA, E-Mail-Adresse der Nutzerinnen). Text und Messwerte: `docs/RECHT.md`, Abschnitt „Messung der Anmeldung“.
 - [ ] **Datenschutzerklärung zusätzlich für die Buchungsseite:** Kundinnen geben Name und E-Mail oder Telefonnummer ein, beides wird in Convex gespeichert (Zweck: dieser Termin). Die Seite baut im Browser eine Verbindung zu Convex auf (ohne Cookie). Aufbewahrungsdauer festlegen und löschen können (Feature F10 ist noch nicht gebaut).
+- [x] **Mails an Kundinnen gebaut** (14.12.2026): gebucht, verschoben, abgesagt. Schalter `KUNDEN_MAILS` steht AUS. Einschalten erst mit eigener Domain, Schritte in docs/05-features/F8-termin-verschieben.md.
+- [ ] **Eigene Domain** (Lena, 14.12.2026: „erst mal nicht“). Danach Resend-Absender, Mailtest /kuendigen, Kunden-Mails einschalten.
 - [x] **Telefonnummer des Salons** (14.12.2026): optionales Feld `phone`, die Inhaberin setzt es unter /app (`salons.telefonSetzen`, nur eigener Salon). Angezeigt als Antipp-Link auf der Buchungsseite, auf der Termin-Seite und im Hinweis „Bitte ruf im Salon an“. Noch nicht von Lena am Handy getestet.
 - [ ] **Datenschutz-Wächter** auf die Konto-Seiten abstimmen (er prüft nur eigenen Code, nicht das Verhalten der Anmelde-Bibliothek).
 - [ ] **Entscheiden:** Soll die Anmeldung schon auf die Live-Seite, solange Resend nur an Lenas Adresse zustellt (Test-Absender, keine eigene Domain)?
