@@ -41,6 +41,7 @@ export const ansehen = query({
     v.object({
       salon: v.string(),
       adresse: v.string(),
+      telefon: v.union(v.null(), v.string()),
       leistung: v.string(),
       leistungId: v.id("services"),
       name: v.string(),
@@ -85,6 +86,7 @@ export const ansehen = query({
     return {
       salon: salon.name,
       adresse: salon.address,
+      telefon: salon.phone ?? null,
       leistung: leistung.name,
       leistungId: leistung._id,
       name: buchung.customerName,

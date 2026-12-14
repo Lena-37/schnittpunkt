@@ -35,6 +35,62 @@ function kuerzelAusName(name: string) {
 
 const feld = "min-h-12 w-full rounded-xl border border-ink/30 bg-white px-4 text-base";
 
+// Telefonnummer des Salons: Kundinnen sehen sie auf der Buchungsseite und bei „Bitte ruf im Salon an“.
+function TelefonBereich({ telefon }: { telefon: string | null }) {
+  const setzen = useMutation(api.salons.telefonSetzen);
+  const [wert, setWert] = useState(telefon ?? "");
+  const [meldung, setMeldung] = useState<string | null>(null);
+  const [sendet, setSendet] = useState(false);
+
+  return (
+    <form
+      className="space-y-2"
+      onSubmit={async (e) => {
+        e.preventDefault();
+        setMeldung(null);
+        setSendet(true);
+        try {
+          await setzen({ telefon: wert });
+          setMeldung(wert.trim() === "" ? "Telefonnummer gelöscht." : "Telefonnummer gespeichert.");
+        } catch (err) {
+          const code =
+            err instanceof ConvexError && typeof err.data?.code === "string" ? err.data.code : "";
+          setMeldung(
+            code === "TELEFON_UNGUELTIG"
+              ? "Bitte gib eine Telefonnummer mit 6 bis 15 Ziffern ein, zum Beispiel 030 123456."
+              : "Das hat nicht geklappt. Bitte versuch es nochmal.",
+          );
+        } finally {
+          setSendet(false);
+        }
+      }}
+    >
+      <label htmlFor="salon-telefon" className="block font-semibold">
+        Telefonnummer des Salons
+      </label>
+      <input
+        id="salon-telefon"
+        type="tel"
+        className={feld}
+        value={wert}
+        onChange={(e) => setWert(e.target.value)}
+        autoComplete="tel"
+        maxLength={30}
+        disabled={sendet}
+      />
+      <p className="text-muted">Kundinnen sehen sie, wenn sie im Salon anrufen sollen. Leer lassen zum Löschen.</p>
+      <Button type="submit" variant="secondary" disabled={sendet}>
+        {sendet ? "Wird gespeichert …" : "Telefonnummer speichern"}
+      </Button>
+      {meldung ? (
+        <p role="status" className="font-semibold">
+          {meldung}
+        </p>
+      ) : null}
+    </form>
+  );
+}
+
 export function SalonBereich() {
   const salon = useQuery(api.salons.mine);
   const anlegen = useMutation(api.salons.create);
@@ -54,6 +110,7 @@ export function SalonBereich() {
       <div className="space-y-4">
         <h2>{salon.name}</h2>
         <p>{salon.address}</p>
+        <TelefonBereich telefon={salon.telefon} />
         <p>
           Dein Buchungslink:{" "}
           <a href={`/${salon.slug}`} className="font-semibold underline underline-offset-4">

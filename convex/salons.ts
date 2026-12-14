@@ -6,6 +6,7 @@ import { ConvexError, v } from "convex/values";
 import { getAuthUserId } from "@convex-dev/auth/server";
 import { mutation, query } from "./_generated/server";
 import { requireUserId } from "./lib/auth";
+import { telefonPruefen } from "./lib/telefon";
 
 // Kürzel, die als Adresse der Seite schon vergeben sind (oder später sein könnten).
 const RESERVIERT = new Set([
@@ -42,6 +43,7 @@ const salonAntwort = v.object({
   name: v.string(),
   address: v.string(),
   slug: v.string(),
+  telefon: v.union(v.null(), v.string()),
   abo: v.union(v.literal("aktiv"), v.literal("kein")),
   kuendigt: v.boolean(),
 });
@@ -100,6 +102,29 @@ export const create = mutation({
   },
 });
 
+// Telefonnummer des EIGENEN Salons setzen oder löschen (leer = löschen). Der Salon kommt aus der
+// Anmeldung (by_owner), nie aus einem Argument, deshalb kann niemand einen fremden Salon ändern.
+export const telefonSetzen = mutation({
+  args: { telefon: v.string() },
+  returns: v.null(),
+  handler: async (ctx, args) => {
+    const userId = await requireUserId(ctx);
+    const telefon = telefonPruefen(args.telefon);
+    if (telefon === null) {
+      throw new ConvexError({ code: "TELEFON_UNGUELTIG" });
+    }
+    const salon = await ctx.db
+      .query("salons")
+      .withIndex("by_owner", (q) => q.eq("ownerId", userId))
+      .first();
+    if (salon === null) {
+      throw new ConvexError({ code: "KEIN_SALON" });
+    }
+    await ctx.db.patch(salon._id, { phone: telefon === "" ? undefined : telefon });
+    return null;
+  },
+});
+
 // Der eigene Salon der angemeldeten Person, sonst null. Abgemeldet: null, kein Fehler,
 // weil die Seite die Abfrage schon stellt, bevor die Anmeldung geladen ist.
 export const mine = query({
@@ -122,6 +147,7 @@ export const mine = query({
       name: salon.name,
       address: salon.address,
       slug: salon.slug,
+      telefon: salon.phone ?? null,
       abo: salon.aboStatus === "aktiv" ? ("aktiv" as const) : ("kein" as const),
       kuendigt: salon.kuendigtZumPeriodenende === true,
     };

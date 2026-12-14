@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
 import { OeffentlichConvex } from "../../_components/oeffentlich-convex";
+import { SalonTelefon } from "../../_components/salon-telefon";
 import { dauerText, euro, heute, langesDatum, plusTage, uhrzeit } from "../../_components/zeit-anzeige";
 
 const feld = "min-h-12 w-full rounded-xl border border-ink/30 bg-white px-4 text-base";
@@ -77,6 +78,11 @@ function Inhalt({ schluessel }: { schluessel: string }) {
         </p>
         <p className="mt-2">{termin.salon}</p>
         <p>{termin.adresse}</p>
+        {termin.telefon !== null ? (
+          <p>
+            Telefon: <SalonTelefon telefon={termin.telefon} />
+          </p>
+        ) : null}
         <p className="mt-2">Gebucht auf den Namen {termin.name}</p>
       </div>
       {termin.verschiebbar ? (
@@ -88,7 +94,14 @@ function Inhalt({ schluessel }: { schluessel: string }) {
         />
       ) : (
         <p className="mt-4 max-w-[62ch] font-semibold" role="note">
-          Bitte ruf im Salon an. Weniger als 24 Stunden vor dem Termin geht das Verschieben oder Absagen nicht mehr
+          Bitte ruf im Salon an
+          {termin.telefon !== null ? (
+            <>
+              {" "}
+              (<SalonTelefon telefon={termin.telefon} />)
+            </>
+          ) : null}
+          . Weniger als 24 Stunden vor dem Termin geht das Verschieben oder Absagen nicht mehr
           online.
         </p>
       )}

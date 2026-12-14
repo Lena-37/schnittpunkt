@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
 import { OeffentlichConvex } from "../_components/oeffentlich-convex";
+import { SalonTelefon } from "../_components/salon-telefon";
 
 const ZEITZONE = "Europe/Berlin";
 
@@ -89,6 +90,11 @@ function Seite({ kuerzel }: { kuerzel: string }) {
     <>
       <h1 className="font-display mt-6 text-[2rem] leading-tight font-bold text-ink">{salon.name}</h1>
       <p className="mt-2">{salon.address}</p>
+      {salon.telefon !== null ? (
+        <p>
+          Telefon: <SalonTelefon telefon={salon.telefon} />
+        </p>
+      ) : null}
       <p className="mt-4 rounded-xl bg-white p-4 text-base" role="note">
         Schnittpunkt ist ein Übungsprojekt. Hier wird kein echter Termin gemacht.
       </p>

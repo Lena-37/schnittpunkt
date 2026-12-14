@@ -15,6 +15,8 @@ export default defineSchema({
     address: v.string(),
     slug: v.string(),
     ownerId: v.id("users"),
+    // Öffentliche Telefonnummer des Salons (Anzeige-Form, convex/lib/telefon.ts). Optional, ältere Salons haben keine.
+    phone: v.optional(v.string()),
     // Salon-Abo (Stripe). Wird NUR vom Webhook gesetzt (convex/abo.ts, interne Funktion), nie vom Browser.
     aboStatus: v.optional(v.union(v.literal("aktiv"), v.literal("beendet"))),
     stripeCustomerId: v.optional(v.string()),

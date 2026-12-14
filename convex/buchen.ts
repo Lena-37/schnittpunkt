@@ -1,6 +1,6 @@
 // F4/F5: Öffentliche Buchungsseite. Diese Funktionen sind OHNE Anmeldung erreichbar (Kundinnen haben kein Konto).
 // Regeln (docs/RECHTE.md, docs/SPEC.md):
-// - Antworten enthalten nur öffentliche Angaben: Salonname, Adresse, aktive Leistungen, freie Zeiten.
+// - Antworten enthalten nur öffentliche Angaben: Salonname, Adresse, Telefon des Salons, aktive Leistungen, freie Zeiten.
 //   Nie Besitzerin, Buchungen oder Kundendaten.
 // - Der Salon wird über das Kürzel gefunden, die Leistung muss zu GENAU diesem Salon gehören und aktiv sein.
 // - Beim Buchen wird alles im Backend noch einmal geprüft, auch ob die Zeit noch frei ist (eine Transaktion).
@@ -28,6 +28,7 @@ export const salon = query({
     v.object({
       name: v.string(),
       address: v.string(),
+      telefon: v.union(v.null(), v.string()),
       leistungen: v.array(
         v.object({
           _id: v.id("services"),
@@ -49,6 +50,7 @@ export const salon = query({
     return {
       name: s.name,
       address: s.address,
+      telefon: s.phone ?? null,
       leistungen: alle
         .filter((l) => l.active)
         .map((l) => ({
