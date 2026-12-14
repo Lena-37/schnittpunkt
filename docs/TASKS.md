@@ -60,10 +60,10 @@ Stand: 10.12.2026 · Aus den Funden in SICHERHEIT.md und RECHT.md.
 - [ ] Live-URL: Convex Production anlegen, Variablen dort und bei Vercel setzen (`NEXT_PUBLIC_CONVEX_URL`), Webhook-Adresse der Production eintragen.
 
 - [x] Preisabschnitt (Variante B) auf der Landingpage gebaut (10.12.2026, lokal): `app/_components/preis.tsx`, Knopf „Abo starten“ führt über `/app` zur Testkasse. Noch zu prüfen: Handy und Laptop durch Lena.
-- [ ] Preisangabe klären: mit oder ohne Umsatzsteuer (Brutto/Netto), Kleinunternehmerregelung, dann Text anpassen.
+- [x] Preisangabe geklärt (13./14.12.2026): Lena ist Kleinunternehmerin, „Endpreis, gemäß § 19 UStG ohne Umsatzsteuer“ steht auf der Landingpage, in /app und in den AGB. Stripe: keine Steuer einstellen.
 
 ## Nachtrag 11.12.2026: Entscheidung „auch Verbraucher“ (siehe RECHT.md)
-- [ ] Preis als Endpreis inklusive Umsatzsteuer anzeigen (Landingpage, /app, Stripe-Produkt prüfen), Umsatzsteuer-Frage klären.
+- [x] Preis als Endpreis anzeigen (Landingpage, /app, AGB), erledigt 14.12.2026 mit Kleinunternehmerhinweis. Stripe-Produkt: ohne Steuer lassen.
 - [ ] Widerrufsbelehrung und Muster-Widerrufsformular aus dem Generator, als Seite einbinden.
 - [ ] Checkbox „Ich stimme dem sofortigen Beginn zu und weiß, dass ich mein Widerrufsrecht bei vollständiger Erfüllung verliere“ vor „Zahlungspflichtig bestellen“, Backend prüft die Zustimmung und speichert Zeitpunkt.
 - [ ] AGB als Seite `/agb` (Platzhalter für Generator-Text), Link im Footer und vor dem Kauf.

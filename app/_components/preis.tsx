@@ -23,7 +23,7 @@ export function Preis() {
           19 € im Monat
         </p>
         <p className="mt-2 max-w-[62ch] text-base text-muted">
-          Keine Provision, jederzeit kündbar.
+          Endpreis, gemäß § 19 UStG ohne Umsatzsteuer. Keine Provision, jederzeit kündbar.
         </p>
 
         <ul className="mt-8 max-w-[62ch] space-y-3 text-base text-ink">

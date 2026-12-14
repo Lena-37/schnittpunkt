@@ -52,8 +52,6 @@ Alle Beträge pro Monat. Rechenweg: Stripe pro Salon = 19 € × 1,5 % + 0,25 �
 | **Dienst, der als Nächstes Geld kostet** | Vercel (Pflicht ab Kunde 1) | Resend ab ca. 30 Kunden, Convex ab ca. 50 Kunden | Resend wächst am stärksten (65 statt 20) |
 | *Mit Convex Professional statt Starter (25 $, tägliche Backups):* Kosten gesamt | 51,68 | 131,80 | 778,00 |
 | *Dann übrig* | 138,32 | 1.768,20 | 18.222,00 |
-| *Falls die 19 € Bruttopreis sind (Umsatzsteuer 19 %, Annahme):* Einnahmen netto | 159,66 | 1.596,64 | 15.966,39 |
-| *Dann übrig netto (mit Convex Starter)* | 132,98 | 1.489,38 | 15.193,11 |
 
 **Limit pro Kunde gegen KI-Kosten:** Schnittpunkt hat **keine KI-Funktion**, deshalb gibt es hier keine KI-Kosten und kein KI-Limit, ich habe nichts erfunden. Schützt heute schon: höchstens 3 kommende Termine pro Kontakt (im Code der Buchungsseite). **Vorschlag, nicht gebaut:** eine Obergrenze für Mails pro Salon und Monat (zum Beispiel 300), falls Mails je teuer werden.
 
@@ -71,5 +69,6 @@ Alle Beträge pro Monat. Rechenweg: Stripe pro Salon = 19 € × 1,5 % + 0,25 �
 - **Resend Free hat ein Tageslimit von 100 Mails.** Bei 10 Kunden (1.000 Mails im Monat) reicht der Durchschnitt, Spitzen an einzelnen Tagen könnten es überschreiten.
 - **Convex-Backups:** Der Plan Free & Starter enthält keine täglichen Backups. Für zahlende Salons ist Professional (25 $) sinnvoll, das zeigt die Zeile „Mit Convex Professional“. Das ist eine Empfehlung, keine Pflicht.
 - **Stripe:** gerechnet ist die günstigste Kartenart (Standardkarten aus dem EWR). Andere Karten, Klarna oder SEPA haben andere Gebühren (SEPA-Lastschrift 0,35 € pro Zahlung laut Preisseite, aber der Checkout nutzt bisher Karten). Rückerstattungen und Streitfälle sind nicht eingerechnet.
-- **Wechselkurs** (1 $ = 1 €) und **Umsatzsteuer** (brutto oder netto) sind offen, siehe PREIS.md.
+- **Wechselkurs** (1 $ = 1 €) ist offen.
+- **Umsatzsteuer, geklärt 13./14.12.2026:** Lena ist Kleinunternehmerin (§ 19 UStG). Die 19 € sind Endpreis ohne Umsatzsteuer, die Einnahmen in der Tabelle bleiben also voll. Kleinunternehmerinnen ziehen keine Vorsteuer ab: Wird auf eine Anbieter-Rechnung Umsatzsteuer erhoben (oder fällt sie per Reverse-Charge bei Lena an), sind die Kosten entsprechend höher als hier gerechnet. Nicht geprüft, mit der Steuerberatung klären.
 - **Nicht dabei:** eigene Domain, Resend-Absender-Domain, PostHog (noch aus), Steuerberatung, Rechtstexte, Support-Zeit.

@@ -39,6 +39,6 @@ Stand: 10.12.2026 · Entwurf. **Alle Zahlen sind Annahmen**, nicht mit echten Sa
 ## Noch offen, bevor echtes Geld fließt
 - **Hosting:** Schnittpunkt läuft bei Vercel im Hobby-Tarif, der nur für private, nicht kommerzielle Nutzung erlaubt ist, und der Vercel-AVV gilt dort nicht (siehe RECHT.md). Vor bezahlter Nutzung auf Pro wechseln (ca. 20 Dollar pro Nutzerin im Monat, Preis nicht nachgeprüft) oder anderen Host wählen. Diese Kosten gehören in die Preisrechnung.
 - Preise der Portale selbst nachsehen und mit zwei bis drei echten Salons sprechen: Würden sie 19 Euro zahlen?
-- Steuer klären (Umsatzsteuer, Kleinunternehmerregelung) und Preise als Brutto- oder Nettopreis angeben.
+- ~~Steuer klären~~ Erledigt 13./14.12.2026: Lena ist Kleinunternehmerin, 19 € sind Endpreis, „gemäß § 19 UStG ohne Umsatzsteuer“.
 - Wie bezahlt der Salon? Dafür braucht es später einen Zahlungsdienst. Das ist nicht gebaut und steht auch nicht in der SPEC.
 - AGB und Kündigungsregeln aufsetzen (nach Vorlage oder Generator, nicht selbst erfinden).
