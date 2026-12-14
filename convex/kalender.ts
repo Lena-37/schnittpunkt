@@ -46,21 +46,22 @@ export const tag = query({
           .lt("startsAt", berlinZuUtc(plusTage(args.datum, 1), 0)),
       )
       .take(200);
-    const aus = [];
-    for (const b of buchungen) {
-      const leistung = await ctx.db.get(b.serviceId);
-      aus.push({
-        _id: b._id,
-        startsAt: b.startsAt,
-        endsAt: b.endsAt,
-        leistung: leistung?.name ?? "Leistung",
-        customerName: b.customerName,
-        customerContact: b.customerContact,
-        status: b.status,
-        verschobenAm: b.verschobenAm,
-      });
-    }
-    return aus;
+    // Leistungen des Salons einmal laden und nachschlagen statt pro Buchung einzeln (Kosten-Wächter 14.12.2026).
+    const leistungen = await ctx.db
+      .query("services")
+      .withIndex("by_salon", (q) => q.eq("salonId", salon._id))
+      .take(200);
+    const leistungsName = new Map(leistungen.map((l) => [l._id, l.name]));
+    return buchungen.map((b) => ({
+      _id: b._id,
+      startsAt: b.startsAt,
+      endsAt: b.endsAt,
+      leistung: leistungsName.get(b.serviceId) ?? "Leistung",
+      customerName: b.customerName,
+      customerContact: b.customerContact,
+      status: b.status,
+      verschobenAm: b.verschobenAm,
+    }));
   },
 });
 
